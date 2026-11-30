@@ -463,3 +463,16 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(fit, 120); });
 })();
+
+/* Hero "I keep it human.": light-blue spotlight under the cursor (text colour only) */
+(() => {
+  const el = document.querySelector('.hero__human');
+  if (!el || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  el.addEventListener('pointermove', e => {
+    const r = el.getBoundingClientRect();
+    el.style.setProperty('--mx', (e.clientX - r.left).toFixed(1) + 'px');
+    el.style.setProperty('--my', (e.clientY - r.top).toFixed(1) + 'px');
+    el.classList.add('is-lit');
+  });
+  el.addEventListener('pointerleave', () => el.classList.remove('is-lit'));
+})();
