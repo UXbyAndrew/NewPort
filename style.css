@@ -731,12 +731,17 @@ button { font: inherit; color: inherit; }
 @media (hover: hover) { .roles-list span:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); transform: translateY(-2px); } }
 .hero--crowd .hero__title .hero__human { line-height: inherit; }
 
-/* "I keep it human.": vertical gradient, lighter blue on top to deep blue at the bottom (lightest stop still ≥3:1 for large text) */
+/* "I keep it human.": brand blue; a light-blue spotlight follows the cursor through the letters */
+@property --spot-r { syntax: "<length>"; inherits: false; initial-value: 0px; }
 .hero--crowd .hero__human {
-  background: linear-gradient(180deg, #2493c4 12%, #05587a 92%);   /* light on top, dark at the bottom */
+  --mx: 50%; --my: 50%;
+  background: radial-gradient(circle var(--spot-r) at var(--mx) var(--my), #7fd6fa 0%, #3aaee0 45%, #066f95 100%);
   -webkit-background-clip: text; background-clip: text;
-  -webkit-text-fill-color: transparent; color: transparent;
-  padding-right: .12em;   /* room for the italic overhang so it isn't clipped */
+  -webkit-text-fill-color: transparent; color: #066f95;
+  padding-right: .12em;   /* room for the italic overhang */
+  transition: --spot-r .45s var(--ease);
 }
+.hero--crowd .hero__human.is-lit { --spot-r: 1.6em; }
+@media (prefers-reduced-motion: reduce) { .hero--crowd .hero__human { transition: none; } }
 /* Selected work + Testimonials headlines match the About statement size */
 #work-title, #kind-title, #exp-title { font-size: clamp(38px, 5.4vw, 84px); max-width: 22ch; text-wrap: balance; }
