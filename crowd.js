@@ -142,47 +142,70 @@
     if (v.extra === 'hair') { g.beginPath(); g.ellipse(sway, 13 + bob, 5.6, 4.6, 0, 0, Math.PI * 2); g.fill(); }
   };
 
-  /* ---------- Sprites ---------- */
-  const FRAMES = 16, RES = 2.2;                       // sprite px per body unit
-  const SPW = Math.ceil(110 * RES), SPH = Math.ceil(156 * RES);
-  const OX = SPW / 2, OY = 128 * RES;                 // body origin in sprite (feet)
-  const BLUR = [4.5, 8, 13, 20];
+  /* ---------- Sprites ----------
+     Each blur level is rendered at its own resolution so the blur is always a
+     few real pixels wide (a true box-blur ≈ gaussian on the alpha channel),
+     then scaled up smoothly when drawn. No blocky upscaling. */
+  const FRAMES = 12;
+  const SIGMA = [2.2, 4.8, 8.5, 13.5, 20];               // blur per level, in body units (body = 100)
+  const LEVELS = SIGMA.length;
+  const RESL = SIGMA.map(s => Math.min(1.25, 3.2 / s)); // sprite px per body unit, per level
+  const geom = SIGMA.map((s, i) => {
+    const r = RESL[i], m = Math.ceil(s * 3);         // margin so the blur fades to nothing
+    const w = Math.ceil((84 + m * 2) * r), h = Math.ceil((112 + m * 2) * r);
+    return { r, w, h, ox: w / 2, oy: Math.round((106 + m) * r) };   // origin = feet
+  });
   const sprites = new Map();
-    const blurInto = (src, k) => {
-    const c = document.createElement('canvas'); c.width = src.width; c.height = src.height;
-    const cg = c.getContext('2d');
-    if (k === 1) { cg.drawImage(src, 0, 0); return c; }
-    // padded so the blur can fade to nothing instead of clamping at the edge
-    const p = 2, t = document.createElement('canvas');
-    t.width = Math.ceil(src.width / k) + p * 2; t.height = Math.ceil(src.height / k) + p * 2;
-    const tg = t.getContext('2d'); tg.imageSmoothingQuality = 'high'; tg.drawImage(src, p, p, src.width / k, src.height / k);
-    cg.imageSmoothingQuality = 'high'; cg.drawImage(t, -p * k, -p * k, t.width * k, t.height * k);
-    const u = document.createElement('canvas'); u.width = c.width; u.height = c.height; u.getContext('2d').drawImage(c, 0, 0);
-    cg.clearRect(0, 0, c.width, c.height); cg.globalAlpha = .5;
-    cg.drawImage(u, -1.5, 0); cg.drawImage(u, 1.5, 0); cg.drawImage(u, 0, -1.5); cg.drawImage(u, 0, 1.5);
-    return c;
+
+  // three box passes over alpha ≈ a gaussian blur; radius in sprite px
+  const blurAlpha = (img, rad) => {
+    const { width: w, height: h, data: d } = img;
+    const a = new Float32Array(w * h), t = new Float32Array(w * h);
+    for (let i = 0; i < w * h; i++) a[i] = d[i * 4 + 3];
+    const pass = (src, dst, len, n, stride, step) => {
+      const div = 1 / (rad * 2 + 1);
+      for (let line = 0; line < n; line++) {
+        const o = line * stride;
+        let acc = 0;
+        for (let k = -rad; k <= rad; k++) acc += src[o + clamp(k, 0, len - 1) * step];
+        for (let i = 0; i < len; i++) {
+          dst[o + i * step] = acc * div;
+          acc += src[o + Math.min(i + rad + 1, len - 1) * step] - src[o + Math.max(i - rad, 0) * step];
+        }
+      }
+    };
+    for (let p = 0; p < 3; p++) { pass(a, t, w, h, w, 1); pass(t, a, h, w, 1, w); }
+    for (let i = 0; i < w * h; i++) d[i * 4 + 3] = a[i];
   };
-  const sprite = (v, frame, blurIdx, colorKey) => {
-    const key = v.id + '|' + frame + '|' + blurIdx + '|' + colorKey;
+
+  const sprite = (v, frame, lvl, colorKey) => {
+    const key = v.id + '|' + frame + '|' + lvl + '|' + colorKey;
     let c = sprites.get(key);
     if (c) return c;
-    const base = document.createElement('canvas'); base.width = SPW; base.height = SPH;
-    const g = base.getContext('2d');
-    g.translate(OX, OY - 100 * RES); g.scale(RES * 1.22, RES);   // a little stockier, like a lens-softened crowd
-    let color = '#1b1b1f';
-    if (colorKey !== 'grey') {
-      const [a, b] = PROJECTS[colorKey].body, gr = g.createLinearGradient(0, 0, 0, 100);
-      gr.addColorStop(0, a); gr.addColorStop(1, b); color = gr;
+    const G = geom[lvl];
+    c = document.createElement('canvas'); c.width = G.w; c.height = G.h;
+    const g = c.getContext('2d', { willReadFrequently: true });
+    g.save();
+    g.translate(G.ox, G.oy - 100 * G.r); g.scale(G.r * 1.22, G.r);   // a little stockier
+    (v.view === 'side' ? SIDE : FRONT)(g, frame / FRAMES, { ...v, color: '#000' });
+    g.restore();
+    const img = g.getImageData(0, 0, G.w, G.h);
+    blurAlpha(img, Math.max(1, Math.round(SIGMA[lvl] * G.r / 1.15)));
+    g.putImageData(img, 0, 0);
+    // colour the blurred mask
+    g.globalCompositeOperation = 'source-in';
+    if (colorKey === 'grey') g.fillStyle = '#1d1d21';
+    else {
+      const [ca, cb] = PROJECTS[colorKey].body, gr = g.createLinearGradient(0, G.oy - 100 * G.r, 0, G.oy);
+      gr.addColorStop(0, ca); gr.addColorStop(1, cb); g.fillStyle = gr;
     }
-    const vv = { ...v, color };
-    (v.view === 'side' ? SIDE : FRONT)(g, frame / FRAMES, vv);
-    c = blurInto(base, BLUR[blurIdx]);
+    g.fillRect(0, 0, G.w, G.h);
     sprites.set(key, c);
     return c;
   };
 
   const VARIANTS = [];
-  ['side', 'front', 'back'].forEach(view => [0, 1, 2].forEach(build => [['pants', ''], ['coat', ''], ['pants', 'bag'], ['skirt', 'hair'], ['pants', 'hair']].forEach(([outfit, extra]) => {
+  ['side', 'front', 'back'].forEach(view => [0, 2].forEach(build => [['pants', ''], ['coat', 'bag'], ['skirt', 'hair']].forEach(([outfit, extra]) => {
     VARIANTS.push({ id: VARIANTS.length, view, build, outfit, extra });
   })));
   const variantFor = view => pick(VARIANTS.filter(v => v.view === view));
@@ -194,8 +217,12 @@
   const phone = () => W < 760;
 
   const depthOf = w => clamp((w.y - top) / Math.max(bottom - top, 1), 0, 1);   // 0 far .. 1 near
-  // focus sits toward the back; people closer to the viewer go softest
-  const blurOf = w => { const d = depthOf(w) - .32; const a = d < 0 ? -d * 1.6 : d; return a < .12 ? 0 : a < .24 ? 1 : a < .4 ? 2 : 3; };
+  // radial focus: sharpest around the middle of the scene, softer toward every edge (continuous 0..LEVELS-1)
+  const blurOf = w => {
+    const cx = W * .5, cy = top + (bottom - top) * .42;
+    const d = Math.hypot((w.x - cx) / (W * .5), (w.y - cy) / ((bottom - top) * .62));
+    return clamp((d - .36) / .74, 0, 1) * (LEVELS - 1);
+  };
   const scaleOf = w => .62 + .62 * depthOf(w);
   const box = w => {
     const s = scaleOf(w), fh = figH * s, fw = fh * (w.v.view === 'side' ? .34 : .3);
@@ -225,7 +252,7 @@
     top = H * (phone() ? .14 : .12) + 50;
     bottom = Math.max(top + 120, copyTop - (phone() ? 24 : 36));
     figH = clamp((bottom - top) * .17, 40, 72);
-    const n = Math.round(clamp(W * (bottom - top) / 9000, 22, 80));
+    const n = Math.round(clamp(W * (bottom - top) / (phone() ? 5200 : 9000), 26, 80));
     if (!walkers.length) walkers = Array.from({ length: n }, () => spawn());
     else {
       walkers.forEach(w => { w.x *= W / oldW; w.y = top + (w.y - oldTop) / Math.max(oldBottom - oldTop, 1) * (bottom - top); });
@@ -251,7 +278,7 @@
   const retag = now => {
     tags.forEach(t => { if (!t.dying) t.dying = now; });
     const count = phone() ? 2 : 3;
-    const pool = walkers.filter(w => blurOf(w) <= 1 && w.x > W * .14 && w.x < W * .86 && depthOf(w) > .15 && depthOf(w) < .85 && w !== (hoverTag && hoverTag.w))
+    const pool = walkers.filter(w => blurOf(w) <= .8 && w.x > W * .14 && w.x < W * .86 && depthOf(w) > .15 && depthOf(w) < .85 && w !== (hoverTag && hoverTag.w))
       .sort(() => rand() - .5);
     const chosen = [];
     for (const w of pool) {
@@ -296,32 +323,36 @@
   };
   const tagAlpha = (t, now) => ease(clamp((now - t.born) / 500, 0, 1)) * (t.dying ? 1 - clamp((now - t.dying) / 450, 0, 1) : 1);
 
-  const blit = (w, img, b, alpha) => {
-    const sc = b.h / (100 * RES);
-    const dw = SPW * sc, dh = SPH * sc;
+  const blit = (w, img, lvl, b, alpha) => {
+    const G = geom[lvl], sc = b.h / (100 * G.r);
+    const dw = G.w * sc, dh = G.h * sc;
     ctx.globalAlpha = alpha;
-    if (w.flip) { ctx.save(); ctx.translate(w.x, 0); ctx.scale(-1, 1); ctx.drawImage(img, -OX * sc, w.y - OY * sc, dw, dh); ctx.restore(); }
-    else ctx.drawImage(img, w.x - OX * sc, w.y - OY * sc, dw, dh);
+    if (w.flip) { ctx.save(); ctx.translate(w.x, 0); ctx.scale(-1, 1); ctx.drawImage(img, -G.ox * sc, w.y - G.oy * sc, dw, dh); ctx.restore(); }
+    else ctx.drawImage(img, w.x - G.ox * sc, w.y - G.oy * sc, dw, dh);
   };
 
   const render = now => {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
+    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'low';
     const tagged = new Map([...tags, hoverTag].filter(Boolean).map(t => [t.w, t]));
     const order = walkers.slice().sort((a, b) => a.y - b.y);
     for (const w of order) {
-      const t = tagged.get(w), b = box(w), bi = blurOf(w);
+      const t = tagged.get(w), b = box(w), bl = blurOf(w);
       const a = t ? tagAlpha(t, now) : 0;
       const frame = Math.floor(w.phase) % FRAMES;
-      const fade = (bi === 3 ? .5 : bi === 2 ? .8 : 1) * w.tone * (1 - a);
+      const fade = w.tone * (1 - .45 * bl / (LEVELS - 1)) * (1 - a);
       if (fade > .01) {
-        const img = sprite(w.v, frame, bi, 'grey');
-        // motion trail: faint copies behind the direction of travel
-        const tx = -w.dx * 2.2 * b.s, ty = -w.dy * 1.6 * b.s;
-        for (let i = 3; i >= 1; i--) blit({ ...w, x: w.x + tx * i, y: w.y + ty * i }, img, b, fade * .16);
-        blit(w, img, b, fade);
+        // cross-fade between the two nearest blur levels so focus changes smoothly
+        const l0 = Math.floor(bl), l1 = Math.min(l0 + 1, LEVELS - 1), f = bl - l0;
+        if (l0 <= 1) {   // short motion trail on the sharper people only
+          const img = sprite(w.v, frame, l0, 'grey'), tx = -w.dx * 2 * b.s, ty = -w.dy * 1.5 * b.s;
+          for (let i = 2; i >= 1; i--) blit({ ...w, x: w.x + tx * i, y: w.y + ty * i }, img, l0, b, fade * .14 * (1 - f));
+        }
+        blit(w, sprite(w.v, frame, l0, 'grey'), l0, b, fade * (1 - f));
+        if (f > .02 && l1 !== l0) blit(w, sprite(w.v, frame, l1, 'grey'), l1, b, fade * f);
       }
-      if (a > 0) blit(w, sprite(w.v, frame, Math.min(bi, 1), t.persona.p), b, a);
+      if (a > 0) { const lt = Math.min(Math.round(bl), 1); blit(w, sprite(w.v, frame, lt, t.persona.p), lt, b, a); }
     }
     ctx.globalAlpha = 1;
     tagged.forEach(t => { const a = tagAlpha(t, now); if (a > 0) drawLinks(t, a, (now - t.born) / 1000); });
