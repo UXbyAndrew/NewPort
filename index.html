@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link href="https://api.fontshare.com/v2/css?f[]=chillax@200,300,400,500,600,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=202611302101">
+  <link rel="stylesheet" href="style.css?v=202611302110">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 
@@ -41,7 +41,6 @@
     <nav class="nav" aria-label="Primary">
       <a href="#work">Work</a>
       <a href="about.html">About</a>
-      <a href="#how" class="nav__opt">How I work</a>
       <a href="#kind-words" class="nav__opt">Testimonials</a>
     </nav>
     <a class="pill-cta" href="#contact" data-magnetic>
@@ -56,7 +55,7 @@
       <p class="visually-hidden">An animated crowd of people walking past each other. Every few seconds a few of them are highlighted with the product that connects them, such as a mover using PODS or a subscriber shopping on Cirkul.</p>
 
       <div class="hero__copy">
-        <h1 id="hero-title" class="hero__title" data-intro>In a world where we're all digitally connected, <em class="hero__human">I keep it human.</em></h1>
+        <h1 id="hero-title" class="hero__title" data-intro data-fit><span class="hl">In a world where we're</span> <span class="hl">all digitally connected,</span> <em class="hl hero__human">I keep it human.</em></h1>
         <div class="hero__side" data-intro>
           <p class="hero__bio">Senior UX designer. Design systems at PODS, and the Cirkul storefront behind $90M+.</p>
           <div class="hero__actions">
@@ -66,21 +65,6 @@
         </div>
       </div>
     </section>
-
-    <!-- MARQUEE -->
-    <div class="marquee" aria-label="Companies and focus areas">
-      <div class="marquee__track" data-marquee>
-        <ul class="marquee__group">
-          <li>PODS</li><li class="star" aria-hidden="true">✳</li>
-          <li>Cirkul</li><li class="star" aria-hidden="true">✳</li>
-          <li>SKILLZ</li><li class="star" aria-hidden="true">✳</li>
-          <li>Cirkul × MrBeast launch</li><li class="star" aria-hidden="true">✳</li>
-          <li>Design Systems</li><li class="star" aria-hidden="true">✳</li>
-          <li>E‑commerce</li><li class="star" aria-hidden="true">✳</li>
-          <li>WCAG Accessibility</li><li class="star" aria-hidden="true">✳</li>
-        </ul>
-      </div>
-    </div>
 
     <!-- WORK -->
     <section id="work" class="work" aria-labelledby="work-title">
@@ -178,7 +162,10 @@
     <section id="about" class="about" aria-labelledby="about-title">
       <p class="eyebrow"><span>(03)</span> About me</p>
       <h2 id="about-title" class="visually-hidden">About Andrew</h2>
-      <p class="about__statement" data-highlight>I'm a designer focused on simple, purposeful, and elegant solutions. Beyond design I'm a dad, husband, son, adventurer, gamer, and collector of experiences.</p>
+      <p class="about__statement">I design simple, purposeful, <em>elegant</em> things.</p>
+      <p class="about__beyond"><span class="about__k">Beyond design, I'm a</span>
+        <span class="roles-list"><span>dad</span><span>husband</span><span>son</span><span>adventurer</span><span>gamer</span><span>collector of experiences</span></span>
+      </p>
 
       <div class="about__grid">
         <figure class="about__portrait" data-reveal>
@@ -200,52 +187,10 @@
       </div>
     </section>
 
-    <!-- HOW I WORK: evidence, not phases -->
-    <section id="how" class="how" aria-labelledby="how-title">
-      <div class="how__in">
-        <div class="how__head">
-          <p class="eyebrow"><span>(04)</span> How I work</p>
-          <h2 id="how-title" class="section-title" data-split>Shown in the work, not a diagram.</h2>
-        </div>
-        <div class="how__grid">
-          <figure class="how__photo" data-reveal>
-            <img src="assets/img/andrew-workshop.webp" alt="Andrew leading a workshop in front of a wall of sticky notes" loading="lazy" width="900" height="789">
-            <figcaption>Somewhere between the sticky notes and the decision.</figcaption>
-          </figure>
-          <ol class="how__list">
-            <li data-reveal>
-              <span class="how__n">01</span>
-              <h3>Decide who owns what, before drawing anything.</h3>
-              <p>At PODS, four design teams had inherited 800+ colors and their own rules. I started the design system with ownership, not components.</p>
-              <a href="pods-design-system.html">PODS Design System <span aria-hidden="true">→</span></a>
-            </li>
-            <li data-reveal>
-              <span class="how__n">02</span>
-              <h3>Make the handoff shorter.</h3>
-              <p>Hour‑long handoff walkthroughs became 15–20 minute implementation conversations once the system was in place.</p>
-              <a href="pods-design-system.html">See the outcome <span aria-hidden="true">→</span></a>
-            </li>
-            <li data-reveal>
-              <span class="how__n">03</span>
-              <h3>Let behavior settle the argument.</h3>
-              <p>For Pre‑Quote, I mapped where quote intent actually lives, then built a decision framework from data and what customers told us.</p>
-              <a href="pods-pre-quote.html">Pre‑Quote Strategy <span aria-hidden="true">→</span></a>
-            </li>
-            <li data-reveal>
-              <span class="how__n">04</span>
-              <h3>Test the structure, then ship it.</h3>
-              <p>A navigation rebuilt around how people actually look for things, validated with first‑click testing: +11% first‑click success.</p>
-              <a href="https://www.andrewarquines.com/work" target="_blank" rel="noopener">Nav Redesign <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
-            </li>
-          </ol>
-        </div>
-      </div>
-    </section>
-
     <!-- EXPERIENCE -->
     <section class="experience" aria-labelledby="exp-title">
       <div class="section-head">
-        <p class="eyebrow"><span>(05)</span> Experience</p>
+        <p class="eyebrow"><span>(04)</span> Experience</p>
         <h2 id="exp-title" class="section-title" data-split>Leaving an impact.</h2>
         <p class="section-sub" data-reveal>I've had the delight of working with, leading, and mentoring some amazing people while improving the metrics that matter.</p>
       </div>
@@ -269,16 +214,11 @@
       </ul>
     </section>
 
-    <div class="band" aria-hidden="true">
-      <div class="band__track" data-marquee data-speed="1.1">
-        <ul class="band__group"><li>Open to new projects</li><li class="star">✳</li><li>Let's build something great</li><li class="star">✳</li></ul>
-      </div>
-    </div>
   </main>
 
   <!-- CONTACT / FOOTER -->
   <footer id="contact" class="contact">
-    <p class="eyebrow"><span>(06)</span> Contact</p>
+    <p class="eyebrow"><span>(05)</span> Contact</p>
     <h2 class="contact__title" data-contact-title><span>Let's</span> <span>talk.</span></h2>
     <p class="contact__sub">Whether you're building a brand, designing a product, or simply want to explore an idea, I'd love to hear from you. No pressure.</p>
 
@@ -306,7 +246,7 @@
 
   <div class="toast" role="status" aria-live="polite"></div>
 
-  <script src="crowd.js?v=202611302101" defer></script>
-  <script src="main.js?v=202611302101" defer></script>
+  <script src="crowd.js?v=202611302110" defer></script>
+  <script src="main.js?v=202611302110" defer></script>
 </body>
 </html>

@@ -708,3 +708,22 @@ button { font: inherit; color: inherit; }
   .hero__side { justify-self: start; }
 }
 @media (prefers-reduced-motion: reduce) { .crowd { opacity: 1; } }
+
+/* Headline: exactly three lines, never more (JS shrinks the size if a line would overflow) */
+.hero--crowd .hero__title { max-width: none; font-size: clamp(30px, 4.1vw, 66px); }
+.hero__title .hl { display: block; width: max-content; white-space: nowrap; }
+
+/* About: one short statement + "beyond design" as light chips, not a wall */
+.about__statement {
+  max-width: 19ch; font: 500 clamp(38px, 5.4vw, 84px)/1 var(--display); letter-spacing: -.035em;
+}
+.about__statement em { font: italic 400 1.1em/1 "Instrument Serif", Georgia, serif; color: var(--accent-ink); letter-spacing: -.01em; }
+.about__beyond { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; margin-top: clamp(28px, 4vw, 48px); max-width: 1040px; }
+.about__k { font-size: 15px; color: var(--muted); margin-right: 4px; }
+.roles-list { display: contents; }
+.roles-list span {
+  display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px;
+  border: 1px solid var(--line); background: #fff; font: 400 clamp(16px, 1.4vw, 19px)/1 var(--display);
+  transition: background .3s, color .3s, border-color .3s, transform .4s var(--ease);
+}
+@media (hover: hover) { .roles-list span:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); transform: translateY(-2px); } }

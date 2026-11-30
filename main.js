@@ -428,3 +428,19 @@
     }
   }));
 })();
+
+/* Keep fitted headlines on their set lines: shrink the font if any line would overflow */
+(() => {
+  const els = [...document.querySelectorAll('[data-fit]')];
+  if (!els.length) return;
+  const fit = () => els.forEach(el => {
+    el.style.fontSize = '';
+    const lines = [...el.querySelectorAll('.hl')];
+    const avail = el.clientWidth;
+    const widest = Math.max(...lines.map(l => l.scrollWidth));
+    if (widest > avail) el.style.fontSize = (parseFloat(getComputedStyle(el).fontSize) * avail / widest * .98).toFixed(1) + 'px';
+  });
+  fit();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(fit, 100); });
+})();
