@@ -444,3 +444,22 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(fit, 100); });
 })();
+
+/* Section headlines never run past their line limit: shrink until they fit */
+(() => {
+  const els = [...document.querySelectorAll('[data-max-lines]')];
+  if (!els.length) return;
+  const fit = () => els.forEach(el => {
+    el.style.fontSize = '';
+    const max = +el.dataset.maxLines;
+    let size = parseFloat(getComputedStyle(el).fontSize);
+    const lineH = () => { const lh = parseFloat(getComputedStyle(el).lineHeight); return isNaN(lh) ? size * 1.1 : lh; };
+    let guard = 40;
+    while (el.getBoundingClientRect().height > lineH() * (max + .6) && size > 22 && guard--) {   // .6 of a line of slack for taller italic words
+      size -= 1.5; el.style.fontSize = size + 'px';
+    }
+  });
+  fit();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(fit, 120); });
+})();
