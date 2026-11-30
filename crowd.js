@@ -144,25 +144,19 @@
 
   /* ---------- Sprites ---------- */
   const FRAMES = 16, RES = 2.2;                       // sprite px per body unit
-  const SPW = Math.ceil(44 * RES), SPH = Math.ceil(118 * RES);
-  const OX = SPW / 2, OY = 108 * RES;                 // body origin in sprite (feet)
-  const BLUR = [1.7, 3, 4.6, 7.2];
+  const SPW = Math.ceil(110 * RES), SPH = Math.ceil(156 * RES);
+  const OX = SPW / 2, OY = 128 * RES;                 // body origin in sprite (feet)
+  const BLUR = [4.5, 8, 13, 20];
   const sprites = new Map();
-    const dots = (c) => {
-    // dot-screen texture: keep a grid of soft dots, thin out the rest
-    const g = c.getContext('2d'), img = g.getImageData(0, 0, c.width, c.height), d = img.data;
-    // stochastic stipple (no moire when scaled), denser toward the edges of the shape
-    for (let i = 3; i < d.length; i += 4) if (d[i]) d[i] = d[i] * (Math.random() < .62 ? 1 : .18);
-    g.putImageData(img, 0, 0);
-  };
-  const blurInto = (src, k) => {
+    const blurInto = (src, k) => {
     const c = document.createElement('canvas'); c.width = src.width; c.height = src.height;
     const cg = c.getContext('2d');
     if (k === 1) { cg.drawImage(src, 0, 0); return c; }
-    const t = document.createElement('canvas');
-    t.width = Math.max(2, Math.round(src.width / k)); t.height = Math.max(2, Math.round(src.height / k));
-    const tg = t.getContext('2d'); tg.imageSmoothingQuality = 'high'; tg.drawImage(src, 0, 0, t.width, t.height);
-    cg.imageSmoothingQuality = 'high'; cg.drawImage(t, 0, 0, c.width, c.height);
+    // padded so the blur can fade to nothing instead of clamping at the edge
+    const p = 2, t = document.createElement('canvas');
+    t.width = Math.ceil(src.width / k) + p * 2; t.height = Math.ceil(src.height / k) + p * 2;
+    const tg = t.getContext('2d'); tg.imageSmoothingQuality = 'high'; tg.drawImage(src, p, p, src.width / k, src.height / k);
+    cg.imageSmoothingQuality = 'high'; cg.drawImage(t, -p * k, -p * k, t.width * k, t.height * k);
     const u = document.createElement('canvas'); u.width = c.width; u.height = c.height; u.getContext('2d').drawImage(c, 0, 0);
     cg.clearRect(0, 0, c.width, c.height); cg.globalAlpha = .5;
     cg.drawImage(u, -1.5, 0); cg.drawImage(u, 1.5, 0); cg.drawImage(u, 0, -1.5); cg.drawImage(u, 0, 1.5);
@@ -174,7 +168,7 @@
     if (c) return c;
     const base = document.createElement('canvas'); base.width = SPW; base.height = SPH;
     const g = base.getContext('2d');
-    g.translate(OX, OY - 100 * RES); g.scale(RES, RES);
+    g.translate(OX, OY - 100 * RES); g.scale(RES * 1.22, RES);   // a little stockier, like a lens-softened crowd
     let color = '#1b1b1f';
     if (colorKey !== 'grey') {
       const [a, b] = PROJECTS[colorKey].body, gr = g.createLinearGradient(0, 0, 0, 100);
@@ -182,7 +176,6 @@
     }
     const vv = { ...v, color };
     (v.view === 'side' ? SIDE : FRONT)(g, frame / FRAMES, vv);
-    dots(base);
     c = blurInto(base, BLUR[blurIdx]);
     sprites.set(key, c);
     return c;
@@ -201,7 +194,8 @@
   const phone = () => W < 760;
 
   const depthOf = w => clamp((w.y - top) / Math.max(bottom - top, 1), 0, 1);   // 0 far .. 1 near
-  const blurOf = w => { const d = Math.abs(depthOf(w) - .5); return d < .12 ? 0 : d < .22 ? 1 : d < .34 ? 2 : 3; };
+  // focus sits toward the back; people closer to the viewer go softest
+  const blurOf = w => { const d = depthOf(w) - .32; const a = d < 0 ? -d * 1.6 : d; return a < .12 ? 0 : a < .24 ? 1 : a < .4 ? 2 : 3; };
   const scaleOf = w => .62 + .62 * depthOf(w);
   const box = w => {
     const s = scaleOf(w), fh = figH * s, fw = fh * (w.v.view === 'side' ? .34 : .3);
