@@ -13,9 +13,10 @@
 
   /* ---------- Content ---------- */
   const PROJECTS = {
-    pods:   { fill: '#8e1c22', text: '#ffffff', ink: '#8e1c22', stroke: '#8e1c22', body: ['#c23a3f', '#7a141a'], label: 'PODS' },
-    cirkul: { fill: '#a6dcf5', text: '#0d0d0f', ink: '#156a94', stroke: '#3aa3d6', body: ['#9fdcf8', '#2f97cc'], label: 'Cirkul' },
-    skillz: { fill: '#1d2f6f', text: '#ffffff', ink: '#1d2f6f', stroke: '#1d2f6f', body: ['#4a62b8', '#15245a'], label: 'SKILLZ' },
+    // neon for people, boxes and lines; label fills and role text stay readable (≥4.5:1)
+    pods:   { fill: '#d4103a', text: '#ffffff', ink: '#b00d30', stroke: '#ff2d55', body: ['#ff5a3c', '#ff1f5a', '#e0127a'], label: 'PODS' },
+    cirkul: { fill: '#45d8ff', text: '#0d0d0f', ink: '#0b6890', stroke: '#14c8ff', body: ['#6ffcff', '#1fc6ff', '#2b7bff'], label: 'Cirkul' },
+    skillz: { fill: '#3b35e6', text: '#ffffff', ink: '#2f2ac2', stroke: '#5b4dff', body: ['#6b8cff', '#5a3dff', '#9b2cff'], label: 'SKILLZ' },
   };
   const PERSONAS = [
     { name: 'Dana K.',   role: 'Mover',                p: 'pods' },
@@ -147,7 +148,7 @@
      few real pixels wide (a true box-blur ≈ gaussian on the alpha channel),
      then scaled up smoothly when drawn. No blocky upscaling. */
   const FRAMES = 12;
-  const SIGMA = [2.2, 4.8, 8.5, 13.5, 20];               // blur per level, in body units (body = 100)
+  const SIGMA = [1.9, 4.1, 7.2, 11.5, 17];  // 15% softer than before               // blur per level, in body units (body = 100)
   const LEVELS = SIGMA.length;
   const RESL = SIGMA.map(s => Math.min(1.25, 3.2 / s)); // sprite px per body unit, per level
   const geom = SIGMA.map((s, i) => {
@@ -196,8 +197,8 @@
     g.globalCompositeOperation = 'source-in';
     if (colorKey === 'grey') g.fillStyle = '#1d1d21';
     else {
-      const [ca, cb] = PROJECTS[colorKey].body, gr = g.createLinearGradient(0, G.oy - 100 * G.r, 0, G.oy);
-      gr.addColorStop(0, ca); gr.addColorStop(1, cb); g.fillStyle = gr;
+      const stops = PROJECTS[colorKey].body, gr = g.createLinearGradient(0, G.oy - 100 * G.r, 0, G.oy);
+      stops.forEach((c, i) => gr.addColorStop(i / (stops.length - 1), c)); g.fillStyle = gr;
     }
     g.fillRect(0, 0, G.w, G.h);
     sprites.set(key, c);
@@ -316,7 +317,7 @@
       const p = ease((age - l.delay) / .9);
       if (p <= 0) return;
       const ob = box(l.to), tx = l.to.x, ty = ob.y + ob.h * .42;
-      ctx.globalAlpha = .3 * a;
+      ctx.globalAlpha = .5 * a;
       ctx.beginPath(); ctx.moveTo(fx, fy); ctx.lineTo(fx + (tx - fx) * p, fy + (ty - fy) * p); ctx.stroke();
     });
     ctx.globalAlpha = 1;
