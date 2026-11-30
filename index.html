@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link href="https://api.fontshare.com/v2/css?f[]=chillax@200,300,400,500,600,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=202611041957">
+  <link rel="stylesheet" href="style.css?v=202611302022">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 
@@ -51,81 +51,20 @@
 
   <main id="top">
     <!-- HERO -->
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero__meta" data-intro>
-        <span class="tag">Senior UX Designer</span>
-        <span class="hero__meta-line">Design systems · Growth UX · Research</span>
+    <section class="hero hero--crowd" aria-labelledby="hero-title">
+      <canvas class="crowd" data-crowd aria-hidden="true"></canvas>
+      <p class="visually-hidden">An animated crowd of people walking past each other. Every few seconds a few of them are highlighted with the product that connects them, such as a mover using PODS or a subscriber shopping on Cirkul.</p>
+
+      <div class="hero__copy">
+        <h1 id="hero-title" class="hero__title" data-intro>In a world where we're all digitally connected, <em class="hero__human">I keep it human.</em></h1>
+        <div class="hero__side" data-intro>
+          <p class="hero__bio">Senior UX designer. Design systems at PODS, and the Cirkul storefront behind $90M+.</p>
+          <div class="hero__actions">
+            <a class="btn-solid" href="#work">See the work</a>
+            <span class="ping"><span class="ping__dot" aria-hidden="true"></span>Open to work</span>
+          </div>
+        </div>
       </div>
-
-      <h1 id="hero-title" class="hero__title">
-        <span class="line"><span class="line__in" data-intro>I design products</span></span>
-        <span class="line"><span class="line__in" data-intro><span class="hero__face"><img src="assets/img/andrew-portrait.webp" alt="" width="200" height="300"></span><span>that <span class="visually-hidden">scale, sell, and ship.</span><em class="rotator" aria-hidden="true" data-rotator><span class="is-on">scale.</span><span>sell.</span><span>ship.</span><span>click.</span></em></span></span></span>
-      </h1>
-
-      <div class="hero__glow" aria-hidden="true"></div>
-      <div class="hero__foot">
-        <p class="hero__lede" data-intro>I'm Andrew, a senior UX designer. I built the design system three PODS product areas share, and led the Cirkul homepage and shopping redesign behind $90M+ in revenue.</p>
-      </div>
-
-      <div class="reel" aria-label="Featured projects">
-        <a class="reel__card" href="pods-pre-quote.html" data-word="ship." data-cursor="View case" style="--i:0">
-          <img src="assets/img/work-prequote.webp" alt="" loading="eager">
-          <span class="reel__shade" aria-hidden="true"></span>
-          <span class="reel__top"><span class="reel__idx">01</span><span class="reel__year">2026</span></span>
-          <span class="reel__body">
-            <span class="reel__title">Pre‑Quote Strategy</span>
-            <span class="reel__stats"><span class="reel__stats-in">
-              <span class="reel__big"><span>Data‑led</span></span>
-              <span class="reel__label">A decision framework built from data and user insights</span>
-              <span class="reel__sub"><span><strong>Shipped</strong>2026</span><span><strong>Built on</strong>data + user insights</span></span>
-            </span></span>
-          </span>
-          <span class="reel__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-        </a>
-        <a class="reel__card" href="pods-design-system.html" data-word="scale." data-cursor="View case" style="--i:1">
-          <img src="assets/img/work-pods.webp" alt="" loading="eager">
-          <span class="reel__shade" aria-hidden="true"></span>
-          <span class="reel__top"><span class="reel__idx">02</span><span class="reel__year">2025</span></span>
-          <span class="reel__body">
-            <span class="reel__title">PODS Design System</span>
-            <span class="reel__stats"><span class="reel__stats-in">
-              <span class="reel__big"><span>0→1</span></span>
-              <span class="reel__label">Pattern library to a governed, scalable product language</span>
-              <span class="reel__sub"><span><strong>Shipped</strong>2025</span><span><strong>Scope</strong>components, layout &amp; interaction patterns</span></span>
-            </span></span>
-          </span>
-          <span class="reel__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-        </a>
-        <a class="reel__card" href="cirkul-homepage.html" data-word="sell." data-cursor="View case" style="--i:2">
-          <img src="assets/img/work-cirkul.webp" alt="" loading="eager">
-          <span class="reel__shade" aria-hidden="true"></span>
-          <span class="reel__top"><span class="reel__idx">03</span><span class="reel__year">2024</span></span>
-          <span class="reel__body">
-            <span class="reel__title">Cirkul Homepage</span>
-            <span class="reel__stats"><span class="reel__stats-in">
-              <span class="reel__big"><span data-to="90" data-pre="$" data-suf="M+">$90M+</span></span>
-              <span class="reel__label">Revenue the homepage &amp; shopping redesign contributed to</span>
-              <span class="reel__sub"><span><strong><span data-to="2" data-suf="M+">2M+</span></strong>products sold</span><span><strong><span data-to="37" data-suf="M+">37M+</span></strong>sessions</span></span>
-            </span></span>
-          </span>
-          <span class="reel__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-        </a>
-        <a class="reel__card" href="https://www.andrewarquines.com/work" data-word="click." target="_blank" rel="noopener" data-cursor="Opens site ↗" style="--i:3">
-          <img src="assets/img/work-nav.webp" alt="" loading="eager">
-          <span class="reel__shade" aria-hidden="true"></span>
-          <span class="reel__top"><span class="reel__idx">04</span><span class="reel__year">External ↗</span></span>
-          <span class="reel__body">
-            <span class="reel__title">Nav Redesign<span class="visually-hidden"> (opens andrewarquines.com in a new tab)</span></span>
-            <span class="reel__stats"><span class="reel__stats-in">
-              <span class="reel__big"><span data-to="11" data-pre="+" data-suf="%">+11%</span></span>
-              <span class="reel__label">First‑click success after rebuilding the IA &amp; navigation</span>
-              <span class="reel__sub"><span><strong>Shipped</strong>2025</span><span><strong>Focus</strong>IA &amp; navigation</span></span>
-            </span></span>
-          </span>
-          <span class="reel__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-        </a>
-      </div>
-
     </section>
 
     <!-- MARQUEE -->
@@ -367,6 +306,7 @@
 
   <div class="toast" role="status" aria-live="polite"></div>
 
-  <script src="main.js?v=202611041957" defer></script>
+  <script src="crowd.js?v=202611302022" defer></script>
+  <script src="main.js?v=202611302022" defer></script>
 </body>
 </html>
