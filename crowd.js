@@ -16,7 +16,8 @@
     // neon for people, boxes and lines; label fills and role text stay readable (≥4.5:1)
     pods:   { fill: '#d4103a', text: '#ffffff', ink: '#b00d30', stroke: '#ff2d55', body: ['#ff5a3c', '#ff1f5a', '#e0127a'], label: 'PODS' },
     cirkul: { fill: '#45d8ff', text: '#0d0d0f', ink: '#0b6890', stroke: '#14c8ff', body: ['#6ffcff', '#1fc6ff', '#2b7bff'], label: 'Cirkul' },
-    skillz: { fill: '#3b35e6', text: '#ffffff', ink: '#2f2ac2', stroke: '#5b4dff', body: ['#6b8cff', '#5a3dff', '#9b2cff'], label: 'SKILLZ' },
+    skillz: { fill: '#2f3fe0', text: '#ffffff', ink: '#2a36c2', stroke: '#3d63ff', body: ['#7aa8ff', '#3d6bff', '#2a3dff'], label: 'SKILLZ' },
+    elari:  { fill: '#7a2be0', text: '#ffffff', ink: '#6a22c4', stroke: '#b04dff', body: ['#e08bff', '#b04dff', '#7b2cff'], label: 'Elari' },
   };
   const PERSONAS = [
     { name: 'Dana K.',   role: 'Mover',                p: 'pods' },
@@ -27,6 +28,9 @@
     { name: 'Ben W.',    role: 'Gift shopper',         p: 'cirkul' },
     { name: 'Carla G.',  role: 'Small Business Owner', p: 'skillz' },
     { name: 'Marcus D.', role: 'Parent',               p: 'skillz' },
+    { name: 'Nadia F.',  role: 'Finance Admin',        p: 'elari' },
+    { name: 'Owen B.',   role: 'Policy Maker',         p: 'elari' },
+    { name: 'Grace L.',  role: 'Healthcare Worker',    p: 'elari' },
   ];
 
   /* ---------- Helpers ---------- */
@@ -264,7 +268,7 @@
   };
 
   /* ---------- Tagging ---------- */
-  const usedPersonas = () => new Set([...tags, hoverTag].filter(Boolean).map(t => t.persona));
+  const usedPersonas = () => new Set([...tags, hoverTag].filter(t => t && !t.dying).map(t => t.persona));
   const choosePersona = () => {
     const used = usedPersonas(), usedP = new Set([...used].map(p => p.p));
     const fresh = PERSONAS.filter(p => !used.has(p) && !usedP.has(p.p));

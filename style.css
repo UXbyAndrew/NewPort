@@ -730,3 +730,13 @@ button { font: inherit; color: inherit; }
 }
 @media (hover: hover) { .roles-list span:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); transform: translateY(-2px); } }
 .hero--crowd .hero__title .hero__human { line-height: inherit; }
+
+/* "I keep it human.": subtle vertical gradient, brand blue to a lighter blue (lightest stop still ≥3:1 for large text) */
+.hero--crowd .hero__human {
+  background: linear-gradient(180deg, #066f95 15%, #1f8ab8 90%);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+  padding-right: .12em;   /* room for the italic overhang so it isn't clipped */
+}
+/* Selected work + Testimonials headlines match the About statement size */
+#work-title, #kind-title { font-size: clamp(38px, 5.4vw, 84px); }
