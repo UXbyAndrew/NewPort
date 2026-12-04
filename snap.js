@@ -18,7 +18,10 @@
   // each section gives one or two resting points: its top, and (if taller than the screen) its bottom edge
   const stops = () => secs.map(s => {
     const t = topOf(s), h = s.offsetHeight;
-    return { top: t, end: h > vh() + 48 ? t + h - vh() : t };      // small overflows don't earn an extra stop
+    const over = h - vh();
+    if (over <= 0) return { top: t, end: t };
+    if (over <= 80) return { top: t + over, end: t + over };        // barely too tall: one stop, showing all of its content
+    return { top: t, end: t + over };                               // tall: arrive at the top, scroll through, leave from the bottom
   });
 
   let animating = false, quietUntil = 0;
@@ -48,12 +51,14 @@
     if (dir > 0) {
       if (cur === last && y >= cur.end - EPS) return null;      // last section -> footer: free scroll
       if (y < cur.end - EPS && y >= cur.top - EPS && cur.end > cur.top) {   // inside a tall section
-        return y + delta > cur.end ? cur.end : null;
+        if (cur.end - cur.top <= vh() * .7) return cur.end;            // moderately tall: one glide shows the rest
+        return y + delta > cur.end ? cur.end : null;                    // very tall: scroll through it normally
       }
       const nxt = S[S.indexOf(cur) + 1];
       return nxt ? nxt.top : null;
     }
     if (y > cur.top + EPS && cur.end > cur.top) {               // inside a tall section going up
+      if (cur.end - cur.top <= vh() * .7) return cur.top;
       return y + delta < cur.top ? cur.top : null;
     }
     if (y > cur.top + EPS) return cur.top;
