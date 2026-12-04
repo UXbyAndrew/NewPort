@@ -34,7 +34,7 @@
   const rows = $$('[data-quotes]');
   if (source.length && rows.length) {
     const half = Math.ceil(source.length / 2);
-    const groups = [source.slice(0, half), source.slice(half)];
+    const groups = rows.length > 1 ? [source.slice(0, half), source.slice(half)] : [source];   // one row = every quote
     rows.forEach((row, r) => {
       const items = groups[r] || source;
       for (let copy = 0; copy < 3; copy++) {
