@@ -13,8 +13,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link href="https://api.fontshare.com/v2/css?f[]=chillax@300,400,500,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="nav.css?v=202612041229">
-  <link rel="stylesheet" href="about.css?v=202612041229">
+  <link rel="stylesheet" href="nav.css?v=202612041238">
+  <link rel="stylesheet" href="about.css?v=202612041238">
 </head>
 
 <body>
@@ -45,25 +45,39 @@
   </section>
 
   <main id="story">
-    <!-- 1 · Beyond design: sticky photo, lines swap it -->
-    <section class="beyond" data-beyond aria-labelledby="by-h">
-      <div class="beyond__stage">
-        <div class="beyond__photos" aria-hidden="true">
-          <img class="on" src="assets/img/andrew-workshop.webp" alt="" width="900" height="789">
-          <img src="assets/img/life-family.webp" alt="" width="1000" height="750">
-          <img src="assets/img/life-rome.webp" alt="" width="1000" height="750">
-          <img src="assets/img/hero-andrew.webp" alt="" width="1600" height="1066">
+    <!-- 1 · Beyond design: pick a side of me, the photo deck answers -->
+    <section class="deck-sec" data-deck aria-labelledby="by-h">
+      <div class="deck-sec__copy">
+        <h2 id="by-h" class="deck-sec__k">Beyond design, I'm a</h2>
+        <div class="roles" role="group" aria-label="Pick a side of me">
+          <button type="button" class="role-btn is-on" aria-pressed="true" data-i="0">designer</button>
+          <button type="button" class="role-btn" aria-pressed="false" data-i="1">dad, husband &amp; son</button>
+          <button type="button" class="role-btn" aria-pressed="false" data-i="2">adventurer &amp; gamer</button>
+          <button type="button" class="role-btn" aria-pressed="false" data-i="3">collector of experiences</button>
         </div>
-        <p class="beyond__cap" aria-hidden="true" data-cap>Running a workshop.</p>
+        <p class="deck-sec__line" aria-live="polite" data-line>Since 2018, across mobile gaming, hydration, moving and storage, and spend management.</p>
+        <p class="deck-sec__hint" aria-hidden="true">Tap a role, or flick the photos <span>→</span></p>
       </div>
-      <div class="beyond__copy">
-        <h2 id="by-h" class="beyond__k">Beyond design, I'm a</h2>
-        <ol class="beyond__list">
-          <li class="on" data-i="0" data-cap="Running a workshop."><b>designer</b><span>since 2018, at a mobile gaming platform, a hydration brand, and a moving and storage company.</span></li>
-          <li data-i="1" data-cap="Rome, with my favorite people."><b>dad, husband &amp; son</b><span>The best co‑op team I've ever been on.</span></li>
-          <li data-i="2" data-cap="The Colosseum, mid‑squint."><b>adventurer &amp; gamer</b><span>Happiest exploring somewhere new, on a trail or on a screen.</span></li>
-          <li data-i="3" data-cap="Out and about."><b>collector of experiences</b><span>And I bring every one of them to the table.</span></li>
-        </ol>
+      <div class="deck" data-stack>
+        <figure class="card" data-i="0" data-line="Since 2018, across mobile gaming, hydration, moving and storage, and spend management.">
+          <img src="assets/img/andrew-workshop.webp" alt="Andrew leading a workshop in front of a wall of sticky notes" width="900" height="789">
+          <figcaption>Running a workshop.</figcaption>
+        </figure>
+        <figure class="card" data-i="1" data-line="The best co‑op team I've ever been on.">
+          <img src="assets/img/life-family.webp" alt="Andrew, his wife and their daughter laughing in a selfie in Rome" width="1000" height="750" loading="lazy">
+          <figcaption>Rome, with my favorite people.</figcaption>
+        </figure>
+        <figure class="card" data-i="2" data-line="Happiest exploring somewhere new, on a trail or on a screen.">
+          <img src="assets/img/life-coast.webp" alt="Two people smiling in a selfie on a rocky coastline" width="960" height="721" loading="lazy">
+          <figcaption>Rocky coast, good company.</figcaption>
+        </figure>
+        <figure class="card" data-i="3" data-line="And I bring every one of them to the table.">
+          <img src="assets/img/life-rome.webp" alt="Andrew in sunglasses taking a selfie at the Colosseum" width="1000" height="750" loading="lazy">
+          <figcaption>The Colosseum, mid‑squint.</figcaption>
+        </figure>
+        <button type="button" class="deck__next" data-next aria-label="Next photo">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg>
+        </button>
       </div>
     </section>
 
@@ -123,6 +137,7 @@
     <section class="chapter chapter--path" aria-labelledby="path-h">
       <h2 id="path-h" class="small-k" data-r>Where I've done it</h2>
       <ol class="path">
+        <li data-r><span class="path__yr">2026–now</span><span class="path__co">Elari</span><span class="path__what">Senior Product Designer. Led product operating model adoption and design across spend management and agentic discovery.</span></li>
         <li data-r><span class="path__yr">2025–26</span><span class="path__co">PODS</span><span class="path__what">Senior UX Designer. Built a design system three product areas share. <a href="pods-design-system.html">Read&nbsp;→</a></span></li>
         <li data-r><span class="path__yr">2023–25</span><span class="path__co">Cirkul</span><span class="path__what">Lead UX Designer. Homepage and shopping experiences behind $90M+ in revenue. <a href="cirkul-homepage.html">Read&nbsp;→</a></span></li>
         <li data-r><span class="path__yr">2018–23</span><span class="path__co">SKILLZ</span><span class="path__what">UX Designer. Simplified the IA and flows of a mobile gaming platform.</span></li>
@@ -142,7 +157,7 @@
   </main>
 
   <footer class="foot"><span>© <span data-year>2026</span> Andrew Arquines</span><a href="https://www.instagram.com/uxbyandrew" target="_blank" rel="noopener">Instagram ↗</a></footer>
-  <script src="nav.js?v=202612041229" defer></script>
-  <script src="about.js?v=202612041229" defer></script>
+  <script src="nav.js?v=202612041238" defer></script>
+  <script src="about.js?v=202612041238" defer></script>
 </body>
 </html>
