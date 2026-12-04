@@ -290,9 +290,9 @@ html:not(.js) .card:not(:first-child), html:not(.js) .deck__next, html:not(.js) 
 
 /* Beyond design spacing on the 8px grid: more air between roles */
 @media (min-width: 861px) {
-  .roles { gap: 24px; margin-top: 24px; }
+  .roles { gap: 40px; margin-top: 32px; }
   .role-btn { padding: 0; line-height: 1; }
   .deck-sec__line { margin-top: 40px; }
-  .deck-nav { margin-top: 24px; }
+  .deck-nav { margin-top: 48px; }
   .deck-sec__hint { margin-top: 16px; }
 }

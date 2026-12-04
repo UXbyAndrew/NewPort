@@ -18,7 +18,7 @@
     const cards = [...deck.querySelectorAll('.card')];
     const btns = [...sec.querySelectorAll('.role-btn')];
     const segs = [...sec.querySelectorAll('.seg')];
-    const line = sec.querySelector('[data-line]');
+    const line = sec.querySelector('.deck-sec__line');   // optional; the description line was removed
     const count = sec.querySelector('[data-count]');
     const playBtn = sec.querySelector('[data-play]');
     const N = cards.length, DUR = 5200;
@@ -52,8 +52,10 @@
       btns.forEach((b, i) => { const on = i === top; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on); });
       segs.forEach((s, i) => { s.classList.toggle('is-on', i === top); s.classList.toggle('is-done', i < top); });
       count.textContent = String(top + 1).padStart(2, '0');
-      line.classList.add('is-swap');
-      setTimeout(() => { line.textContent = cards[top].dataset.line; line.classList.remove('is-swap'); }, reduced ? 0 : 180);
+      if (line) {
+        line.classList.add('is-swap');
+        setTimeout(() => { line.textContent = cards[top].dataset.line; line.classList.remove('is-swap'); }, reduced ? 0 : 180);
+      }
     };
     let busy = false;
     const bringToTop = (ci, dir = 1) => {
