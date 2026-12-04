@@ -148,9 +148,9 @@ button { font: inherit; color: inherit; }
 .nav { display: flex; gap: clamp(16px, 3vw, 40px); font-size: 15px; }
 .nav a { position: relative; padding: 6px 0; overflow: hidden; display: inline-flex; }
 .roll { display: inline-block; position: relative; transition: transform .6s var(--ease); }
-.roll::after { content: attr(data-text); position: absolute; left: 0; top: 100%; color: var(--accent-ink); }
+.roll::after { content: attr(data-text); position: absolute; left: 0; top: calc(100% + 14px); color: var(--accent-ink); }  /* parked fully below the link's clip */
 .on-dark .roll::after { color: var(--accent-hi); }
-.nav a:hover .roll { transform: translateY(-100%); }
+.nav a:hover .roll { transform: translateY(calc(-100% - 14px)); }
 .nav a::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor;
   transform: scaleX(0); transform-origin: right; transition: transform .5s var(--ease);
