@@ -13,8 +13,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link href="https://api.fontshare.com/v2/css?f[]=chillax@300,400,500,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="nav.css?v=202612041238">
-  <link rel="stylesheet" href="about.css?v=202612041238">
+  <link rel="stylesheet" href="nav.css?v=202612041258">
+  <link rel="stylesheet" href="about.css?v=202612041258">
 </head>
 
 <body>
@@ -56,23 +56,40 @@
           <button type="button" class="role-btn" aria-pressed="false" data-i="3">collector of experiences</button>
         </div>
         <p class="deck-sec__line" aria-live="polite" data-line>Since 2018, across mobile gaming, hydration, moving and storage, and spend management.</p>
-        <p class="deck-sec__hint" aria-hidden="true">Tap a role, or flick the photos <span>→</span></p>
+        <div class="deck-nav">
+          <span class="deck-nav__count" aria-hidden="true"><b data-count>01</b> / 04</span>
+          <div class="deck-nav__bar" role="group" aria-label="Photos">
+            <button type="button" class="seg is-on" data-seg="0" aria-label="Photo 1, designer"><i></i></button>
+            <button type="button" class="seg" data-seg="1" aria-label="Photo 2, dad, husband and son"><i></i></button>
+            <button type="button" class="seg" data-seg="2" aria-label="Photo 3, adventurer and gamer"><i></i></button>
+            <button type="button" class="seg" data-seg="3" aria-label="Photo 4, collector of experiences"><i></i></button>
+          </div>
+          <button type="button" class="deck-nav__play" data-play aria-label="Pause slideshow" aria-pressed="false">
+            <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+            <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg>
+          </button>
+        </div>
+        <p class="deck-sec__hint" aria-hidden="true">Hover a role to peek. Tap, drag or flick the photos <span>→</span></p>
       </div>
       <div class="deck" data-stack>
         <figure class="card" data-i="0" data-line="Since 2018, across mobile gaming, hydration, moving and storage, and spend management.">
           <img src="assets/img/andrew-workshop.webp" alt="Andrew leading a workshop in front of a wall of sticky notes" width="900" height="789">
+          <span class="card__glare" aria-hidden="true"></span>
           <figcaption>Running a workshop.</figcaption>
         </figure>
         <figure class="card" data-i="1" data-line="The best co‑op team I've ever been on.">
           <img src="assets/img/life-family.webp" alt="Andrew, his wife and their daughter laughing in a selfie in Rome" width="1000" height="750" loading="lazy">
+          <span class="card__glare" aria-hidden="true"></span>
           <figcaption>Rome, with my favorite people.</figcaption>
         </figure>
         <figure class="card" data-i="2" data-line="Happiest exploring somewhere new, on a trail or on a screen.">
           <img src="assets/img/life-coast.webp" alt="Two people smiling in a selfie on a rocky coastline" width="960" height="721" loading="lazy">
+          <span class="card__glare" aria-hidden="true"></span>
           <figcaption>Rocky coast, good company.</figcaption>
         </figure>
         <figure class="card" data-i="3" data-line="And I bring every one of them to the table.">
           <img src="assets/img/life-rome.webp" alt="Andrew in sunglasses taking a selfie at the Colosseum" width="1000" height="750" loading="lazy">
+          <span class="card__glare" aria-hidden="true"></span>
           <figcaption>The Colosseum, mid‑squint.</figcaption>
         </figure>
         <button type="button" class="deck__next" data-next aria-label="Next photo">
@@ -102,9 +119,12 @@
           </p>
         </div>
         <div class="travel__strip" data-strip>
-          <figure><img src="assets/img/life-rome.webp" alt="Andrew in sunglasses taking a selfie at the Colosseum" width="1000" height="750" loading="lazy"><figcaption>The Colosseum, mid‑squint.</figcaption></figure>
-          <figure><img src="assets/img/life-family.webp" alt="Andrew, his wife, and their daughter laughing in a selfie in front of the Colosseum" width="1000" height="750" loading="lazy"><figcaption>Rome, with my favorite people.</figcaption></figure>
-          <figure><img src="assets/img/life-coast.webp" alt="Two people smiling in a selfie on a rocky coastline" width="960" height="721" loading="lazy"><figcaption>Rocky coast, good company.</figcaption></figure>
+          <figure><img src="assets/img/life-rome.webp" alt="Andrew in sunglasses taking a selfie at the Colosseum" width="1000" height="750" loading="lazy"><span class="card__glare" aria-hidden="true"></span>
+          <figcaption>The Colosseum, mid‑squint.</figcaption></figure>
+          <figure><img src="assets/img/life-family.webp" alt="Andrew, his wife, and their daughter laughing in a selfie in front of the Colosseum" width="1000" height="750" loading="lazy"><span class="card__glare" aria-hidden="true"></span>
+          <figcaption>Rome, with my favorite people.</figcaption></figure>
+          <figure><img src="assets/img/life-coast.webp" alt="Two people smiling in a selfie on a rocky coastline" width="960" height="721" loading="lazy"><span class="card__glare" aria-hidden="true"></span>
+          <figcaption>Rocky coast, good company.</figcaption></figure>
         </div>
       </div>
     </section>
@@ -113,7 +133,8 @@
     <section class="spread spread--work">
       <figure class="ph ph--work" data-r>
         <div class="ph__in" data-drift><img src="assets/img/andrew-workshop.webp" alt="Andrew leading a workshop in front of a wall of sticky notes" width="900" height="789" loading="lazy"></div>
-        <figcaption>Somewhere between the sticky notes and the decision.</figcaption>
+        <span class="card__glare" aria-hidden="true"></span>
+          <figcaption>Somewhere between the sticky notes and the decision.</figcaption>
       </figure>
       <div class="lead" data-r>
         <blockquote class="pull">“Leadership is not about being in charge. Leadership is about taking care of those in your charge.”</blockquote>
@@ -157,7 +178,7 @@
   </main>
 
   <footer class="foot"><span>© <span data-year>2026</span> Andrew Arquines</span><a href="https://www.instagram.com/uxbyandrew" target="_blank" rel="noopener">Instagram ↗</a></footer>
-  <script src="nav.js?v=202612041238" defer></script>
-  <script src="about.js?v=202612041238" defer></script>
+  <script src="nav.js?v=202612041258" defer></script>
+  <script src="about.js?v=202612041258" defer></script>
 </body>
 </html>
