@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SKILLZ Curriculum Platform — Andrew Arquines</title>
+  <meta name="description" content="Redesigning a martial arts curriculum platform with thousands of pages: 19 programs in one flat menu became a sorted mega menu. 28% lifetime value, 30% recurring revenue.">
+  <meta name="theme-color" content="#0b0d12">
+  <meta property="og:title" content="SKILLZ Curriculum Platform — Andrew Arquines">
+  <meta property="og:description" content="19 programs in one flat menu, sorted into something a new member could actually use.">
+  <meta property="og:image" content="assets/img/skillz/hero.webp">
+  <link rel="icon" href="assets/img/memoji.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap"></noscript>
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=chillax@300,400,500,600&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=chillax@300,400,500,600&display=swap"></noscript>
+  <link rel="stylesheet" href="skillz.css?v=202612041620">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+
+<body class="sk">
+  <a class="skip" href="#context">Skip to the story</a>
+
+  <header class="bar">
+    <a class="bar__brand" href="index.html" aria-label="UXbyAndrew, home"><img src="assets/img/memoji.webp" alt="" width="28" height="28"><span>UX<em>by</em>Andrew</span></a>
+    <p class="chip" aria-hidden="true"><i data-belt-dot></i><span data-ch-num>00</span> / 06 · <b data-ch-name>SKILLZ</b></p>
+    <a class="bar__back" href="index.html#work">All work</a>
+  </header>
+
+  <!-- Belt tracker: each chapter earns the next belt -->
+  <nav class="belt" aria-label="Chapters">
+    <a href="#context" data-belt="white"><span>Context</span></a>
+    <a href="#problem" data-belt="yellow"><span>The problem</span></a>
+    <a href="#research" data-belt="orange"><span>Research</span></a>
+    <a href="#design" data-belt="green"><span>Design</span></a>
+    <a href="#results" data-belt="blue"><span>Results</span></a>
+    <a href="#takeaways" data-belt="black"><span>Takeaways</span></a>
+  </nav>
+
+  <main>
+    <!-- TITLE -->
+    <section class="title" aria-labelledby="title-h">
+      <figure class="title__img" aria-hidden="true"><img src="assets/img/skillz/hero.webp" alt="" width="1800" height="1350" fetchpriority="high"></figure>
+      <div class="title__in">
+        <p class="kicker">SKILLZ Worldwide · Curriculum platform redesign · 2023</p>
+        <h1 id="title-h" class="title__h">Thousands of pages.<br><em>One way in.</em></h1>
+        <p class="title__lede">A global martial arts brand had outgrown its own platform. I led the redesign that helped new members find their footing, and long‑time members find their stuff.</p>
+        <dl class="meta">
+          <div><dt>Role</dt><dd>Lead UX Designer</dd></div>
+          <div><dt>Duration</dt><dd>12 weeks</dd></div>
+          <div><dt>Team</dt><dd>CEO, 2 developers</dd></div>
+          <div><dt>Tools</dt><dd>Figma, FigJam, Slack</dd></div>
+        </dl>
+      </div>
+      <ul class="kpis" aria-label="Measured results">
+        <li><b data-count="28" data-suf="%">28%</b><span>Lifetime value</span></li>
+        <li><b data-count="30" data-suf="%">30%</b><span>Recurring revenue</span></li>
+        <li><b data-count="60" data-suf="%">60%</b><span>Time on task</span></li>
+      </ul>
+    </section>
+
+    <!-- 01 · CONTEXT (white belt) -->
+    <section id="context" class="ch" data-ch="1" data-belt="white" data-name="Context" aria-labelledby="ctx-h">
+      <p class="ch__k"><i></i>01 · Context</p>
+      <h2 id="ctx-h" class="h2" data-r>A curriculum platform that grew into a global brand, and kept every page.</h2>
+      <div class="cols">
+        <p class="body" data-r>SKILLZ Worldwide provides age‑specific martial arts training programs, instructor certifications and business strategies, built on child development principles. Schools around the world run their classes from its online curriculum platform.</p>
+        <p class="body" data-r>I worked with the CEO and two developers to redesign that customer‑facing platform: make it far less intimidating for new members, without slowing down the experienced ones, and lift lifetime value and recurring revenue along the way.</p>
+      </div>
+      <div class="two" data-r>
+        <article class="who">
+          <p class="who__k">New members</p>
+          <p class="who__t">Felt overwhelmed by the sheer amount of content, and struggled to get started.</p>
+        </article>
+        <article class="who">
+          <p class="who__k">Long‑time members</p>
+          <p class="who__t">Knew it was in there somewhere, but found it harder and harder to locate.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02 · THE PROBLEM (yellow belt): the old platform, annotated -->
+    <section id="problem" class="ch pin pin--audit" data-ch="2" data-belt="yellow" data-name="The problem" data-scene="audit" aria-labelledby="prob-h">
+      <div class="stage">
+        <div class="audit">
+          <div class="audit__copy">
+            <p class="ch__k"><i></i>02 · The problem</p>
+            <h2 id="prob-h" class="h2 h2--sm">All 19 programs, side by side, for everyone.</h2>
+            <ol class="notes" data-notes>
+              <li data-i="0"><b>User confusion</b><span>Every media deliverable for every program lived in one place: members had to parse 1,000+ files to find one asset.</span></li>
+              <li data-i="1"><b>Feels disjointed</b><span>Key links floated apart from the main navigation instead of living in it.</span></li>
+              <li data-i="2"><b>Off‑brand colour</b><span>The hover and active states weren't on brand, and missed a chance to improve visual accessibility.</span></li>
+              <li data-i="3"><b>Too many clicks</b><span>Open Core SKILLZ, then choose Core SKILLZ again. The 2nd and 3rd options barely got used, and their content was out of date.</span></li>
+              <li data-i="4"><b>Analysis paralysis</b><span>Only the top 30% of members could open all 19 programs, yet every member saw all of them. Every tier said the same thing: they didn't know where to go.</span></li>
+            </ol>
+          </div>
+          <figure class="audit__shot">
+            <div class="audit__frame">
+              <img src="assets/img/skillz/old-site.webp" alt="The original SKILLZ platform: a long row of program links across the top, a nested dropdown, and a planner page listing dozens of weekly classes" width="1600" height="1133" loading="lazy">
+              <span class="hot" style="--x:37.4%;--y:7.3%" data-hot="0"></span>
+              <span class="hot" style="--x:12.5%;--y:12.9%" data-hot="1"></span>
+              <span class="hot" style="--x:46.3%;--y:21.3%" data-hot="2"></span>
+              <span class="hot" style="--x:43.1%;--y:36.3%" data-hot="3"></span>
+              <span class="hot" style="--x:90.3%;--y:26.7%" data-hot="4"></span>
+            </div>
+            <figcaption>The platform before: my audit of the navigation.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 · RESEARCH (orange belt) -->
+    <section id="research" class="ch" data-ch="3" data-belt="orange" data-name="Research" aria-labelledby="res-h">
+      <p class="ch__k"><i></i>03 · Research</p>
+      <h2 id="res-h" class="h2" data-r>Website data told me what people used. Interviews told me why they kept getting lost.</h2>
+      <p class="body body--narrow" data-r>I combined site analytics, Wistia video metrics and user interviews with our two largest customer groups. The most popular content stayed at the top of the new architecture; everything else had to earn its place.</p>
+
+      <div class="voices" aria-label="What members told us">
+        <blockquote class="v" data-r style="--d:0">“It took me a few months of play to figure out what was labeled what.”</blockquote>
+        <blockquote class="v v--b" data-r style="--d:1">“When I joined I did not have any onboarding to understand how all of it works together.”</blockquote>
+        <blockquote class="v v--c" data-r style="--d:2">“Where is this?”</blockquote>
+        <blockquote class="v v--d" data-r style="--d:3">“Am I doing this right?”</blockquote>
+        <blockquote class="v v--e" data-r style="--d:4">“Is there anything new?”</blockquote>
+      </div>
+
+      <figure class="wide" data-r>
+        <img src="assets/img/skillz/survey.webp" alt="Affinity map of survey responses, grouped by theme" width="1600" height="741" loading="lazy">
+        <figcaption>Survey responses, affinity‑mapped into themes.</figcaption>
+      </figure>
+
+      <div class="boards" data-r>
+        <figure><img src="assets/img/skillz/notes-locating.webp" alt="Interview notes grouped under Locating materials" width="1200" height="774" loading="lazy"><figcaption>Locating materials</figcaption></figure>
+        <figure><img src="assets/img/skillz/notes-speed.webp" alt="Interview notes grouped under Speed" width="1200" height="838" loading="lazy"><figcaption>Speed</figcaption></figure>
+        <figure><img src="assets/img/skillz/notes-frustration.webp" alt="Interview notes grouped under Frustration and concern" width="1200" height="825" loading="lazy"><figcaption>Frustration &amp; concern</figcaption></figure>
+      </div>
+
+      <div class="hmw">
+        <h3 class="hmw__h" data-r>Four questions for <em>Joshua</em>, the school owner we designed for</h3>
+        <p class="hmw__sub" data-r>Each one traced back from an insight, through a need and a point of view. Open one to see the chain.</p>
+        <div class="q" data-r>
+          <button type="button" class="q__btn" aria-expanded="false"><span class="q__n">01</span>How might we help Joshua quickly find things, so his job becomes easier and more enjoyable?</button>
+          <div class="q__body" hidden><ol class="chain"><li><b>Insight</b>People often take their best guess as to where to locate something on a website.</li><li><b>Need</b>To know exactly where a file or document is.</li><li><b>POV</b>Joshua needs to know exactly where a file is, because taking more than one guess is frustrating.</li></ol></div>
+        </div>
+        <div class="q" data-r>
+          <button type="button" class="q__btn" aria-expanded="false"><span class="q__n">02</span>How might we increase Joshua's trust in the platform when downloading files?</button>
+          <div class="q__body" hidden><ol class="chain"><li><b>Insight</b>People trust websites more when they don't redirect you.</li><li><b>Need</b>To be sure the files they download are trustworthy.</li><li><b>POV</b>Joshua needs to trust his downloads, and being sent offsite lowers that trust.</li></ol></div>
+        </div>
+        <div class="q" data-r>
+          <button type="button" class="q__btn" aria-expanded="false"><span class="q__n">03</span>How might we give Joshua a more intuitive navigation, one that helps him parse everything SKILLZ offers?</button>
+          <div class="q__body" hidden><ol class="chain"><li><b>Insight</b>Users keep using things that are easy for them to use.</li><li><b>Need</b>To effortlessly get where they need to be on the platform.</li><li><b>POV</b>Joshua needs to navigate effortlessly and build habits that cut his time on task.</li></ol></div>
+        </div>
+        <div class="q" data-r>
+          <button type="button" class="q__btn" aria-expanded="false"><span class="q__n">04</span>How might we create a space Joshua is proud to show off, and use every day?</button>
+          <div class="q__body" hidden><ol class="chain"><li><b>Insight</b>People are proud to be part of a tribe and to show it off to their customers.</li><li><b>Need</b>A professional, modern look they can use and showcase.</li><li><b>POV</b>Joshua needs a platform he's proud of, one that looks professional in front of his customers.</li></ol></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 · DESIGN (green belt) -->
+    <section id="design" class="ch" data-ch="4" data-belt="green" data-name="Design" aria-labelledby="des-h">
+      <p class="ch__k"><i></i>04 · Design</p>
+      <h2 id="des-h" class="h2" data-r>Three moves: surface what's used, cut what confuses, and look the part.</h2>
+      <ol class="moves">
+        <li data-r><span>01</span><b>Information architecture</b>Surface and prioritise exactly what members consume, based on behavioural signals.</li>
+        <li data-r><span>02</span><b>Streamline &amp; clarify</b>Personas and competitive analysis pinpointed the needs that mattered most.</li>
+        <li data-r><span>03</span><b>Define the brand</b>A design system to bring a professional, cohesive look to the whole platform.</li>
+      </ol>
+    </section>
+
+    <!-- THE SORT: 19 programs, card-sorted into a mega menu -->
+    <section class="ch pin pin--sort" data-ch="4" data-belt="green" data-name="Design" data-scene="sort" aria-labelledby="sort-h">
+      <div class="stage">
+        <div class="sort">
+          <div class="sort__copy">
+            <p class="ch__k"><i></i>The card sort</p>
+            <h2 id="sort-h" class="h2 h2--sm"><span data-sort-line="0">One flat row of programs…</span><span data-sort-line="1">…sorted into buckets you can scan.</span></h2>
+            <p class="body" data-sort-cap>I card‑sorted every program and piece of content. The winning design: categories on the left, their contents on the right. Testers found it cut cognitive load and kept time on task low.</p>
+          </div>
+          <div class="sort__board" aria-hidden="true">
+            <div class="mm">
+              <ul class="mm__cats">
+                <li class="is-on">Essential programs</li><li>Black belt programs</li><li>Support programs</li><li>Specialty programs</li>
+              </ul>
+              <div class="mm__cols">
+                <div class="mm__col"><b>Mini SKILLZ</b></div><div class="mm__col"><b>Early SKILLZ</b></div><div class="mm__col"><b>Basic SKILLZ</b></div><div class="mm__col"><b>Core SKILLZ</b></div><div class="mm__col"><b>Extreme SKILLZ</b></div>
+              </div>
+            </div>
+            <div class="pile" data-pile></div>
+          </div>
+        </div>
+        <p class="visually-hidden">The original menu listed 19 programs in one long row. After a card sort, they were grouped into four categories: Essential, Black belt, Support and Specialty programs, with the essential programs Mini, Early, Basic, Core and Extreme SKILLZ shown as columns.</p>
+      </div>
+    </section>
+
+    <!-- FIDELITY: sketch → tested → final -->
+    <section class="ch pin pin--fid" data-ch="4" data-belt="green" data-name="Design" data-scene="fid" aria-labelledby="fid-h">
+      <div class="stage">
+        <div class="fid">
+          <div class="fid__copy">
+            <h2 id="fid-h" class="h2 h2--sm">From pencil to platform.</h2>
+            <ol class="fid__steps">
+              <li data-step="0"><b>Sketch</b>Lo‑fi sketches decided what deserved a place in the new nav, and what didn't.</li>
+              <li data-step="1"><b>Test</b>Mid‑fi wireframes in Figma, with tablet and mobile versions, put the menu in front of real members.</li>
+              <li data-step="2"><b>Ship</b>After a second card sort and testing, the mega menu landed: categories left, contents right.</li>
+            </ol>
+          </div>
+          <div class="fid__frames">
+            <figure class="fr is-on" data-frame="0"><img src="assets/img/skillz/sketch-nav.webp" alt="Pencil sketch of the updated menu style" width="822" height="820" loading="lazy"></figure>
+            <figure class="fr" data-frame="1"><img src="assets/img/skillz/menu-test.webp" alt="Grey wireframes of the menu before and after usability testing" width="1400" height="1045" loading="lazy"></figure>
+            <figure class="fr" data-frame="2"><img src="assets/img/skillz/menu-final.webp" alt="The final SKILLZ mega menu with program categories on the left and program columns on the right" width="964" height="687" loading="lazy"></figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ch ch--tight" data-ch="4" data-belt="green" data-name="Design" aria-label="More sketches">
+      <div class="sketches" data-r>
+        <figure><img src="assets/img/skillz/sketch-programs.webp" alt="Sketch: programs grouped by category with sub-categories" width="900" height="747" loading="lazy"></figure>
+        <figure><img src="assets/img/skillz/sketch-planner.webp" alt="Sketch: a 12-week planner page with collapsible weeks" width="900" height="603" loading="lazy"></figure>
+        <figure><img src="assets/img/skillz/sketch-search.webp" alt="Sketch: search results grid with filters, and an item page" width="900" height="899" loading="lazy"></figure>
+      </div>
+    </section>
+
+    <!-- FINAL SCREENS: horizontal reel -->
+    <section class="ch pin pin--reel" data-ch="4" data-belt="green" data-name="Design" data-scene="reel" aria-labelledby="reel-h">
+      <div class="stage">
+        <h2 id="reel-h" class="h2 h2--sm reel__h">The new platform, built with our two developers, inside their technical constraints.</h2>
+        <div class="reel" data-reel>
+          <figure><img src="assets/img/skillz/screen-home.webp" alt="New SKILLZ dashboard: what's new, getting started, and upcoming events" width="1200" height="1203" loading="lazy"><figcaption>Dashboard: what's new, front and centre</figcaption></figure>
+          <figure><img src="assets/img/skillz/screen-home-menu.webp" alt="Dashboard with the Programs mega menu open" width="1200" height="1182" loading="lazy"><figcaption>The Programs mega menu</figcaption></figure>
+          <figure><img src="assets/img/skillz/screen-search.webp" alt="Search results for Basic SKILLZ with filters" width="1200" height="1334" loading="lazy"><figcaption>Search with real filters</figcaption></figure>
+          <figure><img src="assets/img/skillz/screen-detail.webp" alt="Resource detail page for a Basic SKILLZ poster with download options" width="1200" height="1334" loading="lazy"><figcaption>Downloads, without leaving the site</figcaption></figure>
+          <figure class="tall"><img src="assets/img/skillz/screen-planner.webp" alt="A Basic SKILLZ 12-week planner page" width="900" height="2235" loading="lazy"><figcaption>Planners, one scroll</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 · RESULTS (blue belt) -->
+    <section id="results" class="ch ch--results" data-ch="5" data-belt="blue" data-name="Results" aria-labelledby="out-h">
+      <p class="ch__k"><i></i>05 · Results</p>
+      <h2 id="out-h" class="h2" data-r>By the metrics.</h2>
+      <ul class="big">
+        <li data-r><b data-count="28" data-suf="%">28%</b><span>Lifetime value</span></li>
+        <li data-r><b data-count="30" data-suf="%">30%</b><span>Recurring revenue</span></li>
+        <li data-r><b data-count="60" data-suf="%">60%</b><span>Time on task</span></li>
+      </ul>
+      <p class="body body--narrow" data-r>As UI/UX lead I was also the liaison with the SKILLZ front‑end developers. Together we shipped solutions that were designed well and still worked within the technical constraints they brought to the table.</p>
+    </section>
+
+    <!-- 06 · TAKEAWAYS (black belt) -->
+    <section id="takeaways" class="ch ch--take" data-ch="6" data-belt="black" data-name="Takeaways" aria-labelledby="tk-h">
+      <div class="take">
+        <div>
+          <p class="ch__k"><i></i>06 · Takeaways</p>
+          <h2 id="tk-h" class="h2" data-r>What earned the black belt.</h2>
+          <div class="lessons">
+            <article data-r><b>MVP vs. perfect</b><p>Stakeholders wanted an MVP in market fast to catch industry trends. Even on hard deadlines, the solutions stayed thoughtful and informed, and beat expectations.</p></article>
+            <article data-r><b>Multi‑phase</b><p>So much content needed a rebrand, or got little meaningful engagement, that I worked with stakeholders on a rebranding plan and a funnel for future updates.</p></article>
+          </div>
+        </div>
+        <figure class="ninja" data-r>
+          <img src="assets/img/skillz/andrew-ninja.webp" alt="Andrew in front of a graffiti wall, wearing an Always a Ninja t-shirt" width="817" height="768" loading="lazy">
+          <figcaption>Always a ninja.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- MORE WORK -->
+    <nav class="more" aria-label="More case studies">
+      <p class="more__k">More work</p>
+      <div class="more__grid">
+        <a class="more__card" href="cirkul-homepage.html">
+          <img src="assets/img/work-cirkul-800.webp" alt="" loading="lazy">
+          <span class="more__t">Cirkul Homepage</span><span class="more__m">$90M+ in revenue</span>
+        </a>
+        <a class="more__card" href="pods-design-system.html">
+          <img src="assets/img/work-pods-800.webp" alt="" loading="lazy">
+          <span class="more__t">PODS Design System</span><span class="more__m">3 product areas → 1 language</span>
+        </a>
+      </div>
+    </nav>
+  </main>
+
+  <footer class="foot">
+    <span>© <span data-year>2026</span> Andrew Arquines</span>
+    <span><a href="https://www.linkedin.com/in/andrewarq/" target="_blank" rel="noopener">LinkedIn ↗</a> · <a href="index.html">Home</a></span>
+  </footer>
+
+  <script src="sk.js?v=202612041620" defer></script>
+</body>
+</html>
