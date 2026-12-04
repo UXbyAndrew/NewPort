@@ -361,7 +361,7 @@
     $$('.role[data-img]').forEach(role => {
       role.addEventListener('pointerenter', e => {
         if (!preview.classList.contains('is-on')) { px = e.clientX; py = e.clientY; }
-        pimg.src = role.dataset.img;
+        pimg.removeAttribute('srcset'); pimg.src = role.dataset.img;   // srcset would override src
         preview.classList.add('is-on');
       });
       role.addEventListener('pointerleave', () => preview.classList.remove('is-on'));
