@@ -433,7 +433,8 @@
     let size = parseFloat(getComputedStyle(el).fontSize);
     const lineH = () => { const lh = parseFloat(getComputedStyle(el).lineHeight); return isNaN(lh) ? size * 1.1 : lh; };
     let guard = 40;
-    while (el.getBoundingClientRect().height > lineH() * (max + .6) && size > 22 && guard--) {   // .6 of a line of slack for taller italic words
+    const z = () => el.currentCSSZoom || 1;                         // measure in the element's own (unzoomed) units
+    while (el.getBoundingClientRect().height / z() > lineH() * (max + .6) && size > 22 && guard--) {   // .6 of a line of slack for taller italic words
       size -= 1.5; el.style.fontSize = size + 'px';
     }
   });
@@ -453,4 +454,38 @@
     el.classList.add('is-lit');
   });
   el.addEventListener('pointerleave', () => el.classList.remove('is-lit'));
+})();
+
+/* Testimonials + About: always fit one screen (down to a 640px-tall floor) by scaling their
+   contents proportionally - same layout, just smaller when the screen is short. Desktop/tablet only. */
+(() => {
+  const MIN_H = 640, MIN_ZOOM = .8;                // never shrink text below 80%
+  const secs = [...document.querySelectorAll('[data-fit-screen]')];
+  if (!secs.length || !('zoom' in document.documentElement.style)) return;
+  const inners = secs.map(sec => {
+    const inner = document.createElement('div');
+    inner.className = 'fit-inner';
+    while (sec.firstChild) inner.appendChild(sec.firstChild);
+    sec.appendChild(inner);
+    return inner;
+  });
+  const fit = () => secs.forEach((sec, i) => {
+    const inner = inners[i];
+    inner.style.zoom = '';
+    if (innerWidth <= 760) return;                                   // phones: normal scrolling layout
+    const cs = getComputedStyle(sec);
+    const avail = Math.max(innerHeight, MIN_H) - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    // scaling changes how text wraps, so converge on the right size in a few passes
+    let z = 1;
+    for (let k = 0; k < 6; k++) {
+      const h = inner.getBoundingClientRect().height;
+      if (h <= avail + 1 || z <= MIN_ZOOM) break;
+      z = Math.max(MIN_ZOOM, z * avail / h - .004);
+      inner.style.zoom = z.toFixed(3);
+    }
+  });
+  fit();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => setTimeout(fit, 150));
+  addEventListener('load', fit);
+  let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(fit, 160); });
 })();
