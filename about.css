@@ -161,7 +161,6 @@ html:not(.js) .travel__strip { width: auto; flex-wrap: wrap; }
    Beyond design: interactive role picker + photo deck
    ========================================================================== */
 .deck-sec {
-  overflow-x: clip;          /* flung cards never widen the page */
   max-width: 1440px; margin: 0 auto; padding: clamp(96px, 12vw, 160px) var(--gutter);
   display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 110px); align-items: center;
 }
@@ -211,7 +210,7 @@ html:not(.js) .travel__strip { width: auto; flex-wrap: wrap; }
 html:not(.js) .card:not(:first-child), html:not(.js) .deck__next, html:not(.js) .deck-sec__hint { display: none; }
 
 @media (max-width: 860px) {
-  .deck-sec { grid-template-columns: 1fr; padding-top: 88px; padding-bottom: 88px; }
+  .deck-sec { overflow-x: clip; grid-template-columns: 1fr; padding-top: 88px; padding-bottom: 88px; }
   .deck { order: -1; width: min(100%, 420px); }
   .roles { flex-direction: row; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
   .role-btn { font: 400 17px/1 var(--display); letter-spacing: 0; padding: 11px 16px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: #3a3833; min-height: 20px; }
@@ -226,7 +225,7 @@ html:not(.js) .card:not(:first-child), html:not(.js) .deck__next, html:not(.js) 
 }
 
 /* ---------- deck, round two: peek, tilt, autoplay, first-view nudge ---------- */
-.card.is-peek { --px: 92px; --py: -48px; --pr: 9deg; z-index: 9 !important; box-shadow: 0 40px 70px -30px rgba(20, 20, 20, .55); }
+.card.is-peek { --px: -150px; --py: -32px; --pr: -8deg; z-index: 9 !important; box-shadow: 0 40px 70px -30px rgba(20, 20, 20, .55); }
 .card.is-tilt { transition: transform .18s linear, box-shadow .5s; }
 .card__glare {
   position: absolute; inset: 0; pointer-events: none; border-radius: inherit; opacity: 0; transition: opacity .4s;
