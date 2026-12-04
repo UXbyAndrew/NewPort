@@ -24,7 +24,7 @@
     return { top: t, end: t + over };                               // tall: arrive at the top, scroll through, leave from the bottom
   });
 
-  let animating = false, quietUntil = 0;
+  let animating = false, coasting = false, lastAbs = 0, lastT = 0;
   const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   const glide = to => {
     const from = scrollY, d = to - from;
@@ -35,7 +35,7 @@
       const p = Math.min(1, (now - t0) / DUR);
       scrollTo({ top: from + d * ease(p), behavior: 'instant' });
       if (p < 1) requestAnimationFrame(step);
-      else { animating = false; quietUntil = performance.now() + 260; }
+      else { animating = false; coasting = true; }   // ignore the rest of this swipe's coasting
     };
     requestAnimationFrame(step);
   };
@@ -69,7 +69,13 @@
   addEventListener('wheel', e => {
     if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;   // pinch-zoom / sideways swipes
     const now = performance.now();
-    if (animating || now < quietUntil) { e.preventDefault(); quietUntil = Math.max(quietUntil, now + 140); return; }
+    // A new swipe starts after a pause, or when the scroll speed jumps back up.
+    // Trackpad coasting only ever slows down, so it never counts as a new swipe.
+    const abs = Math.abs(e.deltaY);
+    const fresh = now - lastT > 160 || (abs > lastAbs * 1.5 && abs > 6);
+    lastAbs = abs; lastT = now;
+    if (fresh) coasting = false;
+    if (animating || coasting) { e.preventDefault(); return; }
     const dir = Math.sign(e.deltaY); if (!dir) return;
     const to = target(dir, e.deltaY);
     if (to == null) return;                                     // let the browser scroll normally
