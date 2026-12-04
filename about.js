@@ -4,10 +4,6 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const y = document.querySelector('[data-year]'); if (y) y.textContent = new Date().getFullYear();
 
-  // header turns solid once past the opening photo
-  const top = document.querySelector('.top'), open = document.querySelector('.open');
-  const onScroll = () => top.classList.toggle('solid', scrollY > open.offsetHeight - 80);
-  addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }

@@ -12,24 +12,31 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link href="https://api.fontshare.com/v2/css?f[]=chillax@300,400,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="about.css?v=202612041212">
+  <link href="https://api.fontshare.com/v2/css?f[]=chillax@300,400,500,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="nav.css?v=202612041229">
+  <link rel="stylesheet" href="about.css?v=202612041229">
 </head>
 
 <body>
   <a class="skip" href="#story">Skip to the story</a>
 
-  <header class="top">
-    <a class="top__brand" href="index.html" aria-label="UXbyAndrew, home"><img src="assets/img/memoji.webp" alt="" width="30" height="30"><span>UX<em>by</em>Andrew</span></a>
-    <nav class="top__nav" aria-label="Primary">
+  <header class="header">
+    <a class="brand" href="index.html" aria-label="UXbyAndrew, home">
+      <img src="assets/img/memoji.webp" alt="" width="32" height="32">
+      <span>UX<em>by</em>Andrew</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
       <a href="index.html#work">Work</a>
       <a href="about.html" aria-current="page">About</a>
-      <a href="mailto:uxbyandrew@yahoo.com">Contact</a>
+      <a href="index.html#kind-words" class="nav__opt">Testimonials</a>
     </nav>
+    <a class="pill-cta" href="#contact">
+      <span class="dot" aria-hidden="true"></span> Let's talk
+    </a>
   </header>
 
   <!-- Opening frame -->
-  <section class="open" aria-labelledby="name">
+  <section class="open" data-nav-dark aria-labelledby="name">
     <figure class="open__img"><img src="assets/img/hero-andrew.webp" alt="Andrew sitting on a wide set of outdoor stairs, palm trees behind him" width="1600" height="1066" fetchpriority="high"></figure>
     <div class="open__txt">
       <h1 id="name" class="open__name">Andrew Arquines</h1>
@@ -124,7 +131,7 @@
     </section>
 
     <!-- Close: full-bleed bookend -->
-    <section class="close" aria-labelledby="close-h">
+    <section id="contact" class="close" data-nav-dark aria-labelledby="close-h">
       <figure class="close__img" aria-hidden="true"><img src="assets/img/andrew-steps.webp" alt="" width="1400" height="934" loading="lazy"></figure>
       <div class="close__txt">
         <p class="close__q" data-r>“Working hard for something we love is called passion.” <span>Simon Sinek</span></p>
@@ -135,6 +142,7 @@
   </main>
 
   <footer class="foot"><span>© <span data-year>2026</span> Andrew Arquines</span><a href="https://www.instagram.com/uxbyandrew" target="_blank" rel="noopener">Instagram ↗</a></footer>
-  <script src="about.js?v=202612041212" defer></script>
+  <script src="nav.js?v=202612041229" defer></script>
+  <script src="about.js?v=202612041229" defer></script>
 </body>
 </html>

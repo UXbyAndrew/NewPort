@@ -87,11 +87,6 @@
   $$('[data-reveal], [data-split], .project').forEach(el => io.observe(el));
 
 
-  /* ---------- Header behavior & active nav ---------- */
-  const header = $('.header');
-  const darkSections = $$('.marquee, .how, .contact');
-  const navLinks = $$('.nav a');
-  const sections = navLinks.map(a => $(a.getAttribute('href'))).filter(Boolean);
 
   /* ---------- Scroll-driven frame loop ---------- */
   const progress = $('.progress');
@@ -133,18 +128,6 @@
     const max = document.documentElement.scrollHeight - vh;
     progress.style.setProperty('--p', max > 0 ? (y / max).toFixed(4) : 0);
 
-    // header: hide on scroll down, show on up; dark mode over dark sections
-    header.classList.toggle('is-scrolled', y > 24);
-    if (Math.abs(dy) > 2 && y > vh * 0.6) header.classList.toggle('is-hidden', dy > 0);
-    if (y < vh * 0.6) header.classList.remove('is-hidden');
-    const probe = 30;
-    const onDark = darkSections.some(s => { const r = s.getBoundingClientRect(); return r.top <= probe && r.bottom >= probe; });
-    header.classList.toggle('on-dark', onDark);
-
-    // active nav
-    let active = null;
-    sections.forEach((s, i) => { const r = s.getBoundingClientRect(); if (r.top < vh * 0.4 && r.bottom > vh * 0.4) active = i; });
-    navLinks.forEach((a, i) => a.classList.toggle('is-active', i === active));
 
 
     if (!reduced) {
@@ -285,11 +268,6 @@
     });
   }
 
-  /* ---------- Nav text roll ---------- */
-  $$('.nav a').forEach(a => {
-    const t = a.textContent.trim();
-    a.innerHTML = `<span class="roll" data-text="${t}">${t}</span>`;
-  });
 
 
   /* ---------- Hero glow follows pointer; case images tilt ---------- */

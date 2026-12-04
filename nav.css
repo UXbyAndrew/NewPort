@@ -1,0 +1,68 @@
+/* ==========================================================================
+   Shared site header (homepage + About). Self-contained: its own tokens,
+   so it looks identical whatever stylesheet the page uses.
+   ========================================================================== */
+
+.header {
+  --h-paper: #f2f0eb; --h-ink: #0d0d0f; --h-muted: #6f6c66; --h-muted-ink: #9a978f;
+  --h-line: rgba(13, 13, 15, .12); --h-line-ink: rgba(242, 240, 235, .14);
+  --h-accent-ink: #066f95; --h-accent-hi: #38d1ff; --h-accent-soft: #c9f5ff;
+  --h-display: "Chillax", "Inter", system-ui, sans-serif; --h-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --h-gutter: clamp(16px, 4vw, 56px); --h-height: 72px; --h-ease: cubic-bezier(.22, 1, .36, 1);
+
+  position: fixed; inset: 0 0 auto; z-index: 100; height: var(--h-height);
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  padding: 0 var(--h-gutter); box-sizing: border-box;
+  font-family: var(--h-body); line-height: 1.55; color: var(--h-ink); -webkit-font-smoothing: antialiased;
+  transition: transform .5s var(--h-ease), background .4s, backdrop-filter .4s, color .4s;
+}
+.header a { color: inherit; text-decoration: none; }
+.header.is-scrolled {
+  background: color-mix(in srgb, var(--h-paper) 72%, transparent);
+  backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  border-bottom: 1px solid var(--h-line);
+}
+.header.is-hidden { transform: translateY(-100%); }
+.header.on-dark { color: var(--h-paper); }
+.header.on-dark.is-scrolled { background: color-mix(in srgb, var(--h-ink) 70%, transparent); border-color: var(--h-line-ink); }
+
+.brand { display: flex; align-items: center; gap: 10px; font: 600 18px/1 var(--h-display); letter-spacing: -.01em; }
+.brand img { width: 32px; height: 32px; border-radius: 50%; background: var(--h-accent-soft); transition: transform .4s var(--h-ease); transform-origin: 70% 80%; }
+.brand:hover img { animation: wave 1s var(--h-ease); }
+.brand em { font-style: normal; color: var(--h-muted); font-weight: 300; }
+.on-dark .brand em { color: rgba(242, 240, 235, .72); }
+@keyframes wave { 15% { transform: rotate(14deg); } 30% { transform: rotate(-8deg); } 45% { transform: rotate(14deg); } 60% { transform: rotate(-4deg); } 75%, 100% { transform: rotate(0); } }
+
+.nav { display: flex; gap: clamp(16px, 3vw, 40px); font-size: 15px; }
+.nav a { position: relative; padding: 6px 0; overflow: hidden; display: inline-flex; }
+.roll { display: inline-block; position: relative; transition: transform .6s var(--h-ease); }
+.roll::after { content: attr(data-text); position: absolute; left: 0; top: calc(100% + 14px); color: var(--h-accent-ink); }  /* parked fully below the link's clip */
+.on-dark .roll::after { color: var(--h-accent-hi); }
+.nav a:hover .roll { transform: translateY(calc(-100% - 14px)); }
+.nav a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor;
+  transform: scaleX(0); transform-origin: right; transition: transform .5s var(--h-ease);
+}
+.nav a:hover::after, .nav a.is-active::after, .nav a[aria-current="page"]::after { transform: scaleX(1); transform-origin: left; }
+
+.pill-cta {
+  display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 999px;
+  background: var(--h-ink); color: var(--h-paper) !important; font-size: 15px; font-weight: 500; white-space: nowrap;
+  transition: background .3s, color .3s;
+}
+.on-dark .pill-cta { background: var(--h-paper); color: var(--h-ink) !important; }
+.pill-cta:hover { background: var(--h-accent-ink); color: #fff !important; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: #3ddc84; box-shadow: 0 0 0 0 rgba(61, 220, 132, .6); animation: pulse 2s 3 1.5s; }
+@keyframes pulse { 70% { box-shadow: 0 0 0 10px rgba(61, 220, 132, 0); } 100% { box-shadow: 0 0 0 0 rgba(61, 220, 132, 0); } }
+
+@media (max-width: 760px) {
+  .header { --h-height: 64px; gap: 12px; }
+  .nav { gap: 18px; font-size: 15px; }
+  .nav .nav__opt { display: none; }
+  .nav a { min-height: 44px; align-items: center; }
+  .pill-cta { padding: 12px 16px; min-height: 44px; }
+  .roll::after, .nav a::after { display: none; }
+}
+@media (max-width: 480px) { .brand span { display: none; } }
+@media (prefers-reduced-motion: reduce) { .header, .roll, .nav a::after { transition: none; } .brand:hover img, .dot { animation: none; } }
