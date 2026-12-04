@@ -287,3 +287,12 @@ html:not(.js) .card:not(:first-child), html:not(.js) .deck__next, html:not(.js) 
   .role-btn.is-on { transform: translateX(22px); }
   .role-btn::before { left: -22px; width: 10px; height: 10px; margin-top: -5px; }
 }
+
+/* Beyond design spacing on the 8px grid: more air between roles */
+@media (min-width: 861px) {
+  .roles { gap: 24px; margin-top: 24px; }
+  .role-btn { padding: 0; line-height: 1; }
+  .deck-sec__line { margin-top: 40px; }
+  .deck-nav { margin-top: 24px; }
+  .deck-sec__hint { margin-top: 16px; }
+}
