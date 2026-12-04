@@ -159,6 +159,19 @@
     }), { threshold: [0, .45, .7] }).observe(sec);
 
     layout(); sync(); schedule();
+
+    // keep every role on one line: shrink the role size if the longest won't fit its column
+    const rolesBox = sec.querySelector('.roles');
+    const fitRoles = () => {
+      btns.forEach(b => { b.style.fontSize = ''; });
+      if (innerWidth <= 860) return;
+      const avail = rolesBox.clientWidth - 26;               // room for the active nudge
+      const widest = Math.max(...btns.map(b => b.scrollWidth));
+      if (widest > avail) { const fs = parseFloat(getComputedStyle(btns[0]).fontSize) * avail / widest; btns.forEach(b => { b.style.fontSize = fs.toFixed(1) + 'px'; }); }
+    };
+    fitRoles();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitRoles);
+    let fitT; addEventListener('resize', () => { clearTimeout(fitT); fitT = setTimeout(fitRoles, 120); });
   }
 
   if (reduced) return;

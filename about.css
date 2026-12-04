@@ -277,3 +277,13 @@ html:not(.js) .card:not(:first-child), html:not(.js) .deck__next, html:not(.js) 
   .card.is-nudge { animation: none; }
   .deck-nav__play { display: none; }
 }
+
+/* Roles: one line each, never wrap (JS shrinks the size if the longest one won't fit) */
+@media (min-width: 861px) {
+  .deck-sec { grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); }
+  .deck-sec__copy { min-width: 0; }
+  .roles { width: 100%; }
+  .role-btn { white-space: nowrap; font-size: clamp(32px, 3.5vw, 58px); line-height: 1.12; padding: 2px 0; }
+  .role-btn.is-on { transform: translateX(22px); }
+  .role-btn::before { left: -22px; width: 10px; height: 10px; margin-top: -5px; }
+}
