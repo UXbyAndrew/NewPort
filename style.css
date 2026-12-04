@@ -750,8 +750,9 @@ button { font: inherit; color: inherit; }
    Selected work: the expanding horizontal cards (formerly the hero reel)
    ========================================================================== */
 .reel--work {
-  max-width: var(--max); margin: clamp(40px, 6vw, 72px) auto 0; padding: 0 var(--gutter);
-  height: clamp(440px, 68vh, 640px); gap: 14px;
+  max-width: var(--max); margin: clamp(40px, 6vw, 72px) auto 0; padding: 0 var(--gutter); gap: 14px;
+  /* same proportions as the phone cards: each resting card is 2:3, capped at the phone's 480px */
+  height: clamp(400px, calc((min(100vw, var(--max)) - var(--gutter) * 2 - 42px) / 4 * 1.5), 480px);
 }
 .js .reel--work[data-reveal] { opacity: 1; transform: none; }          /* cards animate, not the row */
 .js .reel--work .reel__card { opacity: 0; translate: 0 60px; }
@@ -762,7 +763,6 @@ button { font: inherit; color: inherit; }
 }
 .reel--work .reel__title { font-size: clamp(22px, 1.9vw, 30px); }
 .reel--work .reel__card:hover .reel__title, .reel--work .reel__card:focus-visible .reel__title { font-size: clamp(28px, 2.6vw, 42px); }
-@media (min-width: 761px) and (max-height: 820px) { .reel--work { height: clamp(400px, 70vh, 560px); margin-top: 40px; } }
 @media (hover: none), (max-width: 760px) {
   .reel--work { height: auto; padding: 0 var(--gutter) 8px; margin-inline: 0; }
   .reel--work .reel__card { height: min(120vw, 480px, calc(100svh - 160px)); min-height: 380px; }
