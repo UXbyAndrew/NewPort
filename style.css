@@ -784,3 +784,13 @@ button { font: inherit; color: inherit; }
   #about .about__portrait { position: relative; }
   #about .about__portrait .parallax { position: absolute; left: 0; right: 0; top: -9%; height: 118%; margin-top: 0; }   /* drift room sized to the photo's height */
 }
+
+/* Footer: sized to the screen so, at the bottom of the page, there's always ~120px of page showing above it */
+@media (min-width: 761px) {
+  .contact { padding-top: clamp(48px, 9svh, 160px); padding-bottom: 24px; }
+  .contact__title { margin-top: clamp(12px, 2svh, 24px); font-size: clamp(64px, min(17vw, 21svh), 280px); }
+  .contact__sub { margin-top: clamp(16px, 3svh, 32px); }
+  .contact__actions { margin-top: clamp(24px, 4.5svh, 56px); }
+  .orb { width: clamp(120px, min(16vw, 18svh), 220px); }
+  .contact__bottom { margin-top: clamp(32px, 6svh, 140px); }
+}
