@@ -14,8 +14,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link href="https://api.fontshare.com/v2/css?f[]=chillax@200,300,400,500,600,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="nav.css?v=202612041229">
-  <link rel="stylesheet" href="style.css?v=202612041229">
+  <link rel="stylesheet" href="nav.css?v=202612041356">
+  <link rel="stylesheet" href="style.css?v=202612041356">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 
@@ -51,7 +51,7 @@
 
   <main id="top">
     <!-- HERO -->
-    <section class="hero hero--crowd" aria-labelledby="hero-title">
+    <section class="hero hero--crowd" data-snap aria-labelledby="hero-title">
       <canvas class="crowd" data-crowd aria-hidden="true"></canvas>
       <p class="visually-hidden">An animated crowd of people walking past each other. Every few seconds a few of them are highlighted with the product that connects them, such as a mover using PODS, a subscriber shopping on Cirkul, or a finance admin using Elari.</p>
 
@@ -67,7 +67,7 @@
     </section>
 
     <!-- WORK -->
-    <section id="work" class="work" aria-labelledby="work-title">
+    <section id="work" class="work" data-snap aria-labelledby="work-title">
       <div class="section-head">
         <p class="eyebrow"><span>(01)</span> Selected work</p>
         <h2 id="work-title" class="section-title" data-split data-max-lines="2">Work that ships, and moves the numbers.</h2>
@@ -132,15 +132,15 @@
           <span class="reel__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
         </a>
       </div>
-<!--
+      <!-- "More work" button hidden for now
       <div class="center">
         <a class="btn" href="https://www.andrewarquines.com/work" target="_blank" rel="noopener" data-magnetic>More work on andrewarquines.com <span aria-hidden="true">↗</span></a>
       </div>
-    </section>
       -->
+    </section>
 
     <!-- TESTIMONIALS -->
-    <section id="kind-words" class="kind" aria-labelledby="kind-title">
+    <section id="kind-words" class="kind" data-snap aria-labelledby="kind-title">
       <div class="section-head">
         <p class="eyebrow"><span>(02)</span> Testimonials</p>
         <h2 id="kind-title" class="section-title" data-split data-max-lines="2">Kind words from great people.</h2>
@@ -154,7 +154,6 @@
       </div>
       <div class="kind__rows">
         <div class="kind__row" data-quotes></div>
-        <div class="kind__row kind__row--rev" data-quotes></div>
       </div>
       <!-- Source list for testimonials; JS lays these out into the marquee rows above. -->
       <ul class="quotes" data-quote-source>
@@ -168,7 +167,7 @@
     </section>
 
     <!-- ABOUT -->
-    <section id="about" class="about" aria-labelledby="about-title">
+    <section id="about" class="about" data-snap aria-labelledby="about-title">
       <p class="eyebrow"><span>(03)</span> About me</p>
       <h2 id="about-title" class="visually-hidden">About Andrew</h2>
       <p class="about__statement" data-max-lines="2">I design simple, purposeful, <em>elegant</em> things.</p>
@@ -197,7 +196,7 @@
     </section>
 
     <!-- EXPERIENCE -->
-    <section class="experience" aria-labelledby="exp-title">
+    <section class="experience" data-snap aria-labelledby="exp-title">
       <div class="section-head">
         <p class="eyebrow"><span>(04)</span> Experience</p>
         <h2 id="exp-title" class="section-title" data-split data-max-lines="2">Leaving an impact.</h2>
@@ -259,8 +258,9 @@
 
   <div class="toast" role="status" aria-live="polite"></div>
 
-  <script src="nav.js?v=202612041229" defer></script>
-  <script src="crowd.js?v=202612041229" defer></script>
-  <script src="main.js?v=202612041229" defer></script>
+  <script src="snap.js?v=202612041356" defer></script>
+  <script src="nav.js?v=202612041356" defer></script>
+  <script src="crowd.js?v=202612041356" defer></script>
+  <script src="main.js?v=202612041356" defer></script>
 </body>
 </html>
