@@ -11,10 +11,14 @@
   <link rel="icon" href="assets/img/memoji.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link href="https://api.fontshare.com/v2/css?f[]=chillax@300,400,500,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="nav.css?v=202612041331">
-  <link rel="stylesheet" href="about.css?v=202612041331">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap"></noscript>
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=chillax@300,400,500,600&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=chillax@300,400,500,600&display=swap"></noscript>
+  <link rel="stylesheet" href="nav.css?v=202612041453">
+  <link rel="stylesheet" href="about.css?v=202612041453">
 </head>
 
 <body>
@@ -37,7 +41,7 @@
 
   <!-- Opening frame -->
   <section class="open" data-nav-dark aria-labelledby="name">
-    <figure class="open__img"><img src="assets/img/hero-andrew.webp" alt="Andrew sitting on a wide set of outdoor stairs, palm trees behind him" width="1600" height="1066" fetchpriority="high"></figure>
+    <figure class="open__img"><img src="assets/img/hero-andrew.webp" srcset="assets/img/hero-andrew-800.webp 800w, assets/img/hero-andrew.webp 1600w" sizes="100vw" alt="Andrew sitting on a wide set of outdoor stairs, palm trees behind him" width="1600" height="1066" fetchpriority="high"></figure>
     <div class="open__txt">
       <h1 id="name" class="open__name">Andrew Arquines</h1>
       <p class="open__role">Senior UX Designer</p>
@@ -77,17 +81,17 @@
           <figcaption>Running a workshop.</figcaption>
         </figure>
         <figure class="card" data-i="1" data-line="The best co‑op team I've ever been on.">
-          <img src="assets/img/life-family.webp" alt="Andrew, his wife and their daughter laughing in a selfie in Rome" width="1000" height="750" loading="lazy">
+          <img src="assets/img/life-family.webp" srcset="assets/img/life-family-800.webp 800w, assets/img/life-family.webp 1000w" sizes="(max-width: 860px) 90vw, 520px" decoding="async" alt="Andrew, his wife and their daughter laughing in a selfie in Rome" width="1000" height="750" loading="lazy">
           <span class="card__glare" aria-hidden="true"></span>
           <figcaption>Rome, with my favorite people.</figcaption>
         </figure>
         <figure class="card" data-i="2" data-line="Happiest exploring somewhere new, on a trail or on a screen.">
-          <img src="assets/img/life-coast.webp" alt="Two people smiling in a selfie on a rocky coastline" width="960" height="721" loading="lazy">
+          <img src="assets/img/life-coast.webp" srcset="assets/img/life-coast-800.webp 800w, assets/img/life-coast.webp 960w" sizes="(max-width: 860px) 90vw, 520px" decoding="async" alt="Two people smiling in a selfie on a rocky coastline" width="960" height="721" loading="lazy">
           <span class="card__glare" aria-hidden="true"></span>
           <figcaption>Rocky coast, good company.</figcaption>
         </figure>
         <figure class="card" data-i="3" data-line="And I bring every one of them to the table.">
-          <img src="assets/img/life-rome.webp" alt="Andrew in sunglasses taking a selfie at the Colosseum" width="1000" height="750" loading="lazy">
+          <img src="assets/img/life-rome.webp" srcset="assets/img/life-rome-800.webp 800w, assets/img/life-rome.webp 1000w" sizes="(max-width: 860px) 90vw, 520px" decoding="async" alt="Andrew in sunglasses taking a selfie at the Colosseum" width="1000" height="750" loading="lazy">
           <span class="card__glare" aria-hidden="true"></span>
           <figcaption>The Colosseum, mid‑squint.</figcaption>
         </figure>
@@ -118,11 +122,11 @@
           </p>
         </div>
         <div class="travel__strip" data-strip>
-          <figure><img src="assets/img/life-rome.webp" alt="Andrew in sunglasses taking a selfie at the Colosseum" width="1000" height="750" loading="lazy"><span class="card__glare" aria-hidden="true"></span>
+          <figure><img src="assets/img/life-rome.webp" srcset="assets/img/life-rome-800.webp 800w, assets/img/life-rome.webp 1000w" sizes="(max-width: 860px) 90vw, 520px" decoding="async" alt="Andrew in sunglasses taking a selfie at the Colosseum" width="1000" height="750" loading="lazy"><span class="card__glare" aria-hidden="true"></span>
           <figcaption>The Colosseum, mid‑squint.</figcaption></figure>
-          <figure><img src="assets/img/life-family.webp" alt="Andrew, his wife, and their daughter laughing in a selfie in front of the Colosseum" width="1000" height="750" loading="lazy"><span class="card__glare" aria-hidden="true"></span>
+          <figure><img src="assets/img/life-family.webp" srcset="assets/img/life-family-800.webp 800w, assets/img/life-family.webp 1000w" sizes="(max-width: 860px) 90vw, 520px" decoding="async" alt="Andrew, his wife, and their daughter laughing in a selfie in front of the Colosseum" width="1000" height="750" loading="lazy"><span class="card__glare" aria-hidden="true"></span>
           <figcaption>Rome, with my favorite people.</figcaption></figure>
-          <figure><img src="assets/img/life-coast.webp" alt="Two people smiling in a selfie on a rocky coastline" width="960" height="721" loading="lazy"><span class="card__glare" aria-hidden="true"></span>
+          <figure><img src="assets/img/life-coast.webp" srcset="assets/img/life-coast-800.webp 800w, assets/img/life-coast.webp 960w" sizes="(max-width: 860px) 90vw, 520px" decoding="async" alt="Two people smiling in a selfie on a rocky coastline" width="960" height="721" loading="lazy"><span class="card__glare" aria-hidden="true"></span>
           <figcaption>Rocky coast, good company.</figcaption></figure>
         </div>
       </div>
@@ -167,7 +171,7 @@
 
     <!-- Close: full-bleed bookend -->
     <section id="contact" class="close" data-nav-dark aria-labelledby="close-h">
-      <figure class="close__img" aria-hidden="true"><img src="assets/img/andrew-steps.webp" alt="" width="1400" height="934" loading="lazy"></figure>
+      <figure class="close__img" aria-hidden="true"><img src="assets/img/andrew-steps.webp" srcset="assets/img/andrew-steps-800.webp 800w, assets/img/andrew-steps.webp 1400w" sizes="100vw" decoding="async" alt="" width="1400" height="934" loading="lazy"></figure>
       <div class="close__txt">
         <p class="close__q" data-r>“Working hard for something we love is called passion.” <span>Simon Sinek</span></p>
         <h2 id="close-h" class="close__h" data-r>If you're building something people should love, I'd like to hear about it.</h2>
@@ -177,7 +181,7 @@
   </main>
 
   <footer class="foot"><span>© <span data-year>2026</span> Andrew Arquines</span><a href="https://www.instagram.com/uxbyandrew" target="_blank" rel="noopener">Instagram ↗</a></footer>
-  <script src="nav.js?v=202612041331" defer></script>
-  <script src="about.js?v=202612041331" defer></script>
+  <script src="nav.js?v=202612041453" defer></script>
+  <script src="about.js?v=202612041453" defer></script>
 </body>
 </html>

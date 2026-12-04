@@ -183,30 +183,85 @@
     for (let i = 0; i < w * h; i++) d[i * 4 + 3] = a[i];
   };
 
-  const sprite = (v, frame, lvl, colorKey) => {
-    const key = v.id + '|' + frame + '|' + lvl + '|' + colorKey;
-    let c = sprites.get(key);
+  // native canvas blur is far faster than blurring pixels in JS; keep the JS path as a fallback
+  const nativeBlur = (() => { try { const t = document.createElement('canvas').getContext('2d'); t.filter = 'blur(2px)'; return t.filter === 'blur(2px)'; } catch (e) { return false; } })();
+  const masks = new Map();
+  let budget = Infinity;                                    // new sprites allowed this frame (set per render)
+  const frameFor = (frame, lvl) => lvl >= 3 ? frame - (frame % 2) : frame;   // very soft figures don't need every pose
+
+  // blurred silhouette (black alpha mask) for one pose at one blur level
+  const mask = (v, frame, lvl) => {
+    const key = v.id + '|' + frame + '|' + lvl;
+    let c = masks.get(key);
     if (c) return c;
     const G = geom[lvl];
-    c = document.createElement('canvas'); c.width = G.w; c.height = G.h;
-    const g = c.getContext('2d', { willReadFrequently: true });
-    g.save();
-    g.translate(G.ox, G.oy - 100 * G.r); g.scale(G.r * 1.22, G.r);   // a little stockier
-    (v.view === 'side' ? SIDE : FRONT)(g, frame / FRAMES, { ...v, color: '#000' });
-    g.restore();
-    const img = g.getImageData(0, 0, G.w, G.h);
-    blurAlpha(img, Math.max(1, Math.round(SIGMA[lvl] * G.r / 1.15)));
-    g.putImageData(img, 0, 0);
-    // colour the blurred mask
+    const shape = document.createElement('canvas'); shape.width = G.w; shape.height = G.h;
+    const sg = shape.getContext('2d');
+    sg.translate(G.ox, G.oy - 100 * G.r); sg.scale(G.r * 1.22, G.r);   // a little stockier
+    (v.view === 'side' ? SIDE : FRONT)(sg, frame / FRAMES, { ...v, color: '#000' });
+    const rad = Math.max(1, Math.round(SIGMA[lvl] * G.r / 1.15));
+    if (nativeBlur) {
+      c = document.createElement('canvas'); c.width = G.w; c.height = G.h;
+      const g = c.getContext('2d');
+      g.filter = `blur(${(rad * 1.05).toFixed(2)}px)`;
+      g.drawImage(shape, 0, 0);
+    } else {
+      const g = shape.getContext('2d', { willReadFrequently: true });
+      const img = g.getImageData(0, 0, G.w, G.h);
+      blurAlpha(img, rad);
+      g.putImageData(img, 0, 0);
+      c = shape;
+    }
+    masks.set(key, c);
+    return c;
+  };
+
+  // coloured sprite = cached mask + one fill (cheap); colour key 'grey' or a project
+  const build = (v, frame, lvl, colorKey) => {
+    const m = mask(v, frame, lvl), G = geom[lvl];
+    const c = document.createElement('canvas'); c.width = G.w; c.height = G.h;
+    const g = c.getContext('2d');
+    g.drawImage(m, 0, 0);
     g.globalCompositeOperation = 'source-in';
     if (colorKey === 'grey') g.fillStyle = '#1d1d21';
     else {
       const stops = PROJECTS[colorKey].body, gr = g.createLinearGradient(0, G.oy - 100 * G.r, 0, G.oy);
-      stops.forEach((c, i) => gr.addColorStop(i / (stops.length - 1), c)); g.fillStyle = gr;
+      stops.forEach((col, i) => gr.addColorStop(i / (stops.length - 1), col)); g.fillStyle = gr;
     }
     g.fillRect(0, 0, G.w, G.h);
+    return c;
+  };
+
+  const sprite = (v, frame, lvl, colorKey) => {
+    frame = frameFor(frame, lvl);
+    const key = v.id + '|' + frame + '|' + lvl + '|' + colorKey;
+    let c = sprites.get(key);
+    if (c) return c;
+    if (budget <= 0) {                                       // out of budget: reuse the nearest pose that's ready
+      for (let d = 1; d < FRAMES; d++) {
+        for (const f of [(frame + d) % FRAMES, (frame - d + FRAMES) % FRAMES]) {
+          const near = sprites.get(v.id + '|' + frameFor(f, lvl) + '|' + lvl + '|' + colorKey);
+          if (near) return near;
+        }
+      }
+      return null;                                           // nothing ready yet: skip this figure for one frame
+    }
+    budget--;
+    c = build(v, frame, lvl, colorKey);
     sprites.set(key, c);
     return c;
+  };
+
+  // pre-build the grey sprites the crowd will need while the browser is idle
+  const idle = window.requestIdleCallback || (fn => setTimeout(() => fn({ timeRemaining: () => 8 }), 40));
+  const warm = queue => {
+    idle(deadline => {
+      while (queue.length && deadline.timeRemaining() > 4) {
+        const [v, f, l] = queue.shift(), key = v.id + '|' + f + '|' + l + '|grey';
+        if (!sprites.has(key)) sprites.set(key, build(v, f, l, 'grey'));
+      }
+      if (queue.length) warm(queue);
+    });
   };
 
   const VARIANTS = [];
@@ -329,6 +384,7 @@
   const tagAlpha = (t, now) => ease(clamp((now - t.born) / 500, 0, 1)) * (t.dying ? 1 - clamp((now - t.dying) / 450, 0, 1) : 1);
 
   const blit = (w, img, lvl, b, alpha) => {
+    if (!img) return;
     const G = geom[lvl], sc = b.h / (100 * G.r);
     const dw = G.w * sc, dh = G.h * sc;
     ctx.globalAlpha = alpha;
@@ -340,6 +396,7 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
     ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'low';
+    budget = still.running ? Infinity : 3;                 // cap new sprite work per animation frame
     const tagged = new Map([...tags, hoverTag].filter(Boolean).map(t => [t.w, t]));
     const order = walkers.slice().sort((a, b) => a.y - b.y);
     for (const w of order) {
@@ -397,7 +454,7 @@
     const now = performance.now();
     tags = []; retag(now - 5000);
     tags.forEach(t => { t.born = now - 5000; t.links.forEach(l => { l.delay = 0; }); });
-    render(now);
+    still.running = true; render(now); still.running = false;   // a single frame: draw every figure
   };
 
   /* ---------- Hover: tag the person under the cursor ---------- */
@@ -415,8 +472,8 @@
       if (hoverTag && !hoverTag.dying) hoverTag.dying = now;
       if (best) {
         hoverTag = makeTag(best, now);
-        if (reduced) { hoverTag.born = now - 5000; hoverTag.links.forEach(l => { l.delay = 0; }); render(now); }
-      } else if (reduced) { hoverTag = null; render(now); }
+        if (reduced) { hoverTag.born = now - 5000; hoverTag.links.forEach(l => { l.delay = 0; }); still.running = true; render(now); still.running = false; }
+      } else if (reduced) { hoverTag = null; still.running = true; render(now); still.running = false; }
     });
     hero.addEventListener('pointerleave', () => { if (hoverTag) hoverTag.dying = performance.now(); if (reduced) { hoverTag = null; render(performance.now()); } });
   }
@@ -425,6 +482,15 @@
   layout();
   new ResizeObserver(() => { layout(); if (reduced) still(); }).observe(canvas);
   if (reduced) still(); else start();
+  // warm the cache with every pose/blur the current crowd uses, nearest-to-focus first
+  {
+    const q = [], seen = new Set();
+    walkers.slice().sort((a, b) => blurOf(a) - blurOf(b)).forEach(w => {
+      const l = Math.floor(blurOf(w));
+      [l, Math.min(l + 1, LEVELS - 1)].forEach(lv => { for (let f = 0; f < FRAMES; f++) { const ff = frameFor(f, lv), k = w.v.id + '|' + ff + '|' + lv; if (!seen.has(k)) { seen.add(k); q.push([w.v, ff, lv]); } } });
+    });
+    warm(q);
+  }
   new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) start(); }).observe(canvas);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) start(); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (reduced) still(); });

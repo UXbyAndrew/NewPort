@@ -12,10 +12,14 @@
   <link rel="icon" href="assets/img/memoji.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link href="https://api.fontshare.com/v2/css?f[]=chillax@200,300,400,500,600,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="nav.css?v=202612041421">
-  <link rel="stylesheet" href="style.css?v=202612041421">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap"></noscript>
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=chillax@300,400,500,600&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=chillax@300,400,500,600&display=swap"></noscript>
+  <link rel="stylesheet" href="nav.css?v=202612041453">
+  <link rel="stylesheet" href="style.css?v=202612041453">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 
@@ -30,7 +34,7 @@
 
   <div class="grain" aria-hidden="true"></div>
   <div class="progress" aria-hidden="true"><span></span></div>
-  <div class="preview" aria-hidden="true"><img src="assets/img/work-pods.webp" alt="" width="320" height="240"></div>
+  <div class="preview" aria-hidden="true"><img src="assets/img/work-pods.webp" srcset="assets/img/work-pods-800.webp 800w, assets/img/work-pods.webp 1600w" sizes="(max-width: 760px) 80vw, 50vw" alt="" width="320" height="240"></div>
   <div class="cursor" aria-hidden="true"><span class="cursor__label">View</span></div>
 
   <!-- Header -->
@@ -90,7 +94,7 @@
           <span class="reel__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
         </a>
         <a class="reel__card" href="pods-design-system.html" data-cursor="View case" style="--i:1">
-          <img src="assets/img/work-pods.webp" alt="Laptop displaying the PODS design system documentation" loading="lazy">
+          <img src="assets/img/work-pods.webp" srcset="assets/img/work-pods-800.webp 800w, assets/img/work-pods.webp 1600w" sizes="(max-width: 760px) 80vw, 50vw" decoding="async" alt="Laptop displaying the PODS design system documentation" loading="lazy">
           <span class="reel__shade" aria-hidden="true"></span>
           <span class="reel__top"><span class="reel__idx">02</span><span class="reel__year">2025</span></span>
           <span class="reel__body">
@@ -104,7 +108,7 @@
           <span class="reel__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
         </a>
         <a class="reel__card" href="cirkul-homepage.html" data-cursor="View case" style="--i:2">
-          <img src="assets/img/work-cirkul.webp" alt="Cirkul homepage shown on a laptop and a phone" loading="lazy">
+          <img src="assets/img/work-cirkul.webp" srcset="assets/img/work-cirkul-800.webp 800w, assets/img/work-cirkul.webp 1376w" sizes="(max-width: 760px) 80vw, 50vw" decoding="async" alt="Cirkul homepage shown on a laptop and a phone" loading="lazy">
           <span class="reel__shade" aria-hidden="true"></span>
           <span class="reel__top"><span class="reel__idx">03</span><span class="reel__year">2024</span></span>
           <span class="reel__body">
@@ -118,7 +122,7 @@
           <span class="reel__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
         </a>
         <a class="reel__card" href="https://www.andrewarquines.com/work" target="_blank" rel="noopener" data-cursor="Opens site ↗" style="--i:3">
-          <img src="assets/img/work-nav.webp" alt="Redesigned Cirkul navigation menu with product categories" loading="lazy">
+          <img src="assets/img/work-nav.webp" srcset="assets/img/work-nav-800.webp 800w, assets/img/work-nav.webp 1600w" sizes="(max-width: 760px) 80vw, 50vw" decoding="async" alt="Redesigned Cirkul navigation menu with product categories" loading="lazy">
           <span class="reel__shade" aria-hidden="true"></span>
           <span class="reel__top"><span class="reel__idx">04</span><span class="reel__year">External ↗</span></span>
           <span class="reel__body">
@@ -178,7 +182,7 @@
 
       <div class="about__grid">
         <figure class="about__portrait" data-reveal>
-          <div class="parallax" data-parallax="0.12"><img src="assets/img/andrew-steps.webp" alt="Andrew sitting on outdoor stone steps" loading="lazy" width="1400" height="934"></div>
+          <div class="parallax" data-parallax="0.12"><img src="assets/img/andrew-steps.webp" srcset="assets/img/andrew-steps-800.webp 800w, assets/img/andrew-steps.webp 1400w" sizes="(max-width: 1080px) 92vw, 50vw" decoding="async" alt="Andrew sitting on outdoor stone steps" loading="lazy" width="1400" height="934"></div>
         </figure>
         <div class="about__copy">
           <p data-reveal>From road trips across America's National Parks to trekking through Iceland, backpacking through Norway, and eating my way through Japan&nbsp;🍣, I bring a world of experiences to the table.</p>
@@ -259,9 +263,9 @@
 
   <div class="toast" role="status" aria-live="polite"></div>
 
-  <script src="snap.js?v=202612041421" defer></script>
-  <script src="nav.js?v=202612041421" defer></script>
-  <script src="crowd.js?v=202612041421" defer></script>
-  <script src="main.js?v=202612041421" defer></script>
+  <script src="snap.js?v=202612041453" defer></script>
+  <script src="nav.js?v=202612041453" defer></script>
+  <script src="crowd.js?v=202612041453" defer></script>
+  <script src="main.js?v=202612041453" defer></script>
 </body>
 </html>
