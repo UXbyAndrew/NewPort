@@ -738,7 +738,8 @@ button { font: inherit; color: inherit; }
   display: flex; flex-direction: column; justify-content: center;
 }
 [data-snap]:not(.hero) { padding-top: calc(var(--header-h) + 24px); padding-bottom: 40px; }
-[data-snap] > :not(.visually-hidden):not(canvas) { width: 100%; }   /* centred blocks keep their full width in the column layout */
+[data-snap] > :not(.visually-hidden):not(canvas) { width: 100%; }
+.hero[data-snap] { justify-content: flex-end; }   /* hero keeps its headline at the bottom; the crowd fills the space above */   /* centred blocks keep their full width in the column layout */
 .has-snap { scroll-behavior: auto; }                 /* the script does its own easing */
 @media (pointer: coarse) and (prefers-reduced-motion: no-preference) {
   html:has([data-snap]) { scroll-snap-type: y mandatory; }
