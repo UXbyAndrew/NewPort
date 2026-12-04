@@ -748,3 +748,9 @@ button { font: inherit; color: inherit; }
   .contact { scroll-snap-align: end; }              /* lets you reach the bottom of the page */
 }
 
+
+/* Hero height floor (like snts.im): stops shrinking below 640px (600px on narrow screens);
+   phones and tablets stay exactly one screen tall */
+.hero--crowd { min-height: max(100svh, 640px); }
+@media (max-width: 899px) { .hero--crowd { min-height: max(100svh, 600px); } }
+@media (pointer: coarse) and (max-width: 899px) { .hero--crowd { min-height: 100svh; } }
