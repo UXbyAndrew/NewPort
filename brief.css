@@ -120,3 +120,47 @@ p { text-wrap: pretty; }
 .cur q.is-on { opacity: 1; transform: none; }
 .cur.is-left q { left: auto; right: -8px; border-radius: 12px 4px 12px 12px; border-left: 0; border-right: 3px solid var(--c); }
 .cur.is-quiet { opacity: .55; }
+
+/* ---------- round three ---------- */
+/* journey index in the left column */
+.stages { margin-top: 28px; display: grid; gap: 2px; counter-reset: s; }
+.stages li { counter-increment: s; display: flex; align-items: center; gap: 10px; padding: 4px 0; font-size: 13px; color: #a7a39b; transition: color .4s; }
+.stages li::before { content: ""; width: 14px; height: 1px; background: currentColor; transition: width .5s var(--ease); }
+.stages li.is-on { color: var(--ink); }
+.stages li.is-on::before { width: 28px; background: var(--red); }
+.stages li.is-done { color: var(--muted); }
+.txt p:not(.lead) { color: #4a4843; }
+
+/* living crops: a slow camera pan as you scroll */
+.win img { transform: translate(var(--tx), calc(var(--ty) + var(--pan, 0%))); will-change: transform; }
+
+/* the shrinking meeting */
+.cal { place-items: center; }
+.cal__card { width: min(78%, 560px); border-radius: 12px; background: #fff; box-shadow: 0 40px 60px -40px rgba(40, 30, 20, .5); overflow: hidden; }
+.cal__head { display: flex; align-items: baseline; gap: 10px; padding: 16px 20px; border-bottom: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+.cal__head b { color: var(--ink); font-weight: 600; }
+.cal__grid { position: relative; height: 300px; margin: 14px 20px 20px 72px; border-left: 1px solid var(--line); }
+.cal__t { position: absolute; left: -56px; top: calc(var(--r) * 25% - 8px); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.cal__t::after { content: ""; position: absolute; left: 56px; top: 8px; width: calc(min(78vw, 560px) - 92px); height: 1px; background: var(--line); }
+.cal__ev { position: absolute; left: 8px; right: 0; top: 0; height: 100%; padding: 12px 14px; border-radius: 8px; background: #fde4e1; border-left: 4px solid var(--red); color: #7a1414;
+  display: grid; align-content: start; gap: 2px; transition: height 1.6s var(--ease), background .8s, border-color .8s, color .8s; }
+.cal__ev b { font-size: 14px; } .cal__dur { font-size: 12px; opacity: .8; }
+.cal__ev .cal__b { display: none; }
+.cal.is-done .cal__ev { height: 29%; background: #dbeefa; border-color: var(--blue); color: #0b4a72; }
+.cal.is-done .cal__ev .cal__a { display: none; } .cal.is-done .cal__ev .cal__b { display: inline; }
+.cal.is-done .cal__ev b.cal__b { display: block; }
+
+/* questions as links */
+.ask a { text-decoration: none; display: block; transition: color .3s, transform .4s var(--ease); }
+.ask li:hover a { color: var(--red); transform: translateX(6px); }
+.ask li { cursor: pointer; }
+.ask::after { content: "Each one opens an email to me."; display: block; margin-top: 14px; font-size: 13px; color: var(--muted); }
+
+@media (max-width: 860px) {
+  .stages { display: none; }
+  .cal__grid { height: 220px; margin-left: 64px; }
+  .cal__t::after { width: calc(78vw - 90px); }
+}
+@media (prefers-reduced-motion: reduce) { .cal__ev { transition: none; } }
+.ask li::before { content: none; }
+.ask a::before { content: "→"; margin-right: 12px; color: var(--red); }

@@ -5,6 +5,28 @@
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
   document.querySelectorAll('.panel, .txt, .ask').forEach(el => io.observe(el));
 
+  // left-column journey index follows the beat you're reading
+  const stages = [...document.querySelectorAll('.stages li')];
+  const beats = [...document.querySelectorAll('[data-stage]')];
+  // the handoff meeting shrinks once it's been on screen for a moment
+  const cal = document.querySelector('[data-cal]');
+  if (cal) new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { setTimeout(() => cal.classList.add('is-done'), reduced ? 0 : 900); o.disconnect(); } }), { threshold: .6 }).observe(cal);
+  // slow camera pan on the cropped screenshots
+  const wins = [...document.querySelectorAll('.win img')];
+  let tick2 = false;
+  const onScroll = () => {
+    tick2 = false;
+    const vh = innerHeight;
+    let cur = -1;
+    beats.forEach(b => { const r = b.getBoundingClientRect(); if (r.top < vh * .6) cur = stages.findIndex(s => s.dataset.for === b.dataset.stage); });
+    stages.forEach((s, i) => { s.classList.toggle('is-on', i === cur); s.classList.toggle('is-done', i < cur); });
+    if (reduced) return;
+    wins.forEach(img => { const r = img.parentElement.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) return;
+      const c = (r.top + r.height / 2 - vh / 2) / vh; img.style.setProperty('--pan', (c * 6).toFixed(2) + '%'); });
+  };
+  addEventListener('scroll', () => { if (!tick2) { tick2 = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  onScroll();
+
   const panel = document.querySelector('[data-talk]');
   if (!panel) return;
   const cur = Object.fromEntries([...panel.querySelectorAll('.cur')].map(c => [c.dataset.who, c]));
