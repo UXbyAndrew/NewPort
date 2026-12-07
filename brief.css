@@ -477,3 +477,42 @@ p { text-wrap: pretty; }
 .t-cust .frames { margin-bottom: -40px; }
 .t-cust .fr2 { padding-bottom: 60px; }
 @container story (min-width: 760px) { .t-cust .fr2 { padding-bottom: 74px; } }
+
+/* ---------- customer cards as real PODS pages (designed at 300px, scaled to fit) ---------- */
+.t-cust .fr2 { padding: 10px 0 0; gap: 8px; justify-items: stretch; overflow: hidden; background: #fff; }
+.t-cust .fr2 > small { padding: 0 12px; }
+.t-cust .fr2 .pg { width: 300px; transform: scale(var(--k, .5)); transform-origin: 0 0; margin-bottom: calc((var(--k, .5) - 1) * 470px); font-family: "Open Sans", "Segoe UI", Inter, system-ui, sans-serif; color: #1c1c1c; }
+.pg { height: 470px; border-top: 1px solid #eee; }
+.pg__bar { display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 12px; border-bottom: 1px solid #ececec; }
+.pg__bar img { width: 66px; height: auto; display: block; }
+.pg__nav { display: flex; gap: 6px; flex: 1; } .pg__nav i { width: 26px; height: 5px; border-radius: 3px; background: #e6e6e6; }
+.t-cust .pg .q { font-size: 11px; padding: 7px 10px; border-radius: 4px; }
+.pg__hero { position: relative; height: 230px; overflow: hidden; }
+.pg__hero img { width: 100%; height: 100%; object-fit: cover; filter: brightness(.82); }
+.pg__hero b { position: absolute; left: 14px; top: 16px; font: 800 24px/1.05 "Open Sans", Inter, sans-serif; color: #fff; letter-spacing: -.01em; max-width: 9ch; text-shadow: 0 2px 10px rgba(0, 0, 0, .3); }
+.pg__widget { position: relative; margin: -46px 12px 0; padding: 12px; border-radius: 8px; background: #fff; box-shadow: 0 10px 24px -10px rgba(0, 0, 0, .35); }
+.pg__widget p { font-size: 11px; font-weight: 700; margin-bottom: 8px; }
+.pg__zip { display: flex; border: 1px solid #ddd; border-radius: 4px; overflow: hidden; }
+.pg__zip span { flex: 1; padding: 9px 10px; font-size: 12px; color: #333; }
+.pg__go { font-style: normal; background: #cc1f2f; color: #fff; font-size: 11px; font-weight: 600; padding: 9px 10px; white-space: nowrap; }
+.pg__body { padding: 16px 14px; display: grid; gap: 8px; }
+.pg__step { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: #7a7a7a; }
+.pg__h { font: 700 17px/1.2 "Open Sans", Inter, sans-serif; margin-bottom: 4px; }
+.pg__opt { display: flex; align-items: center; gap: 12px; padding: 12px; border: 1px solid #e2e2e2; border-radius: 6px; }
+.pg__opt span { font-weight: 700; font-size: 16px; width: 34px; } .pg__opt em { font-style: normal; font-size: 12px; color: #555; }
+.pg__opt.is-sel { border: 2px solid #0f6fa8; background: #f1f8fc; padding: 11px; }
+.pg__note { font-size: 10.5px; color: #8a8a8a; }
+.pg__track { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin: 6px 0 8px; font-size: 9.5px; color: #8a8a8a; }
+.pg__track li { padding-top: 10px; border-top: 4px solid #e6e6e6; }
+.pg__track li.is-done { border-color: #0f6fa8; color: #0f6fa8; }
+.pg__track li.is-now { border-color: #cc1f2f; color: #1c1c1c; font-weight: 700; }
+.pg__card { padding: 12px; border-radius: 6px; background: #f6f6f6; }
+.pg__card p { font-weight: 700; font-size: 13px; } .pg__card span { font-size: 11px; color: #666; }
+.t-cust .fr2 { min-height: 0 !important; padding-bottom: 0 !important; }
+.pg__hero img { object-position: 50% 100%; }
+.pg__why { padding: 18px 14px 0; }
+.pg__why p { font: 700 13px/1 "Open Sans", Inter, sans-serif; margin-bottom: 12px; }
+.pg__why div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.pg__why span { display: grid; gap: 6px; font-size: 10px; color: #555; line-height: 1.3; }
+.pg__why i { width: 26px; height: 26px; border-radius: 50%; background: #fbe3e5; box-shadow: inset 0 0 0 7px #fbe3e5, inset 0 0 0 9px #cc1f2f; }
+.pg__hero { height: 210px; }

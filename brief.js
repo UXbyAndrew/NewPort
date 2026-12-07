@@ -43,6 +43,11 @@
     tileE.addEventListener('focusout', e => { if (!tileE.contains(e.relatedTarget)) { held = false; run(); } });
   }
 
+  // scale each mini PODS page to its card width
+  const fitPages = () => document.querySelectorAll('.t-cust .fr2').forEach(f => f.style.setProperty('--k', (f.clientWidth / 300).toFixed(3)));
+  fitPages(); addEventListener('resize', fitPages);
+  if (window.ResizeObserver) { const ro = new ResizeObserver(fitPages); document.querySelectorAll('.t-cust .fr2').forEach(f => ro.observe(f)); }
+
   const panel = document.querySelector('[data-talk]');
   if (!panel) return;
   const cur = Object.fromEntries([...panel.querySelectorAll('.cur')].map(c => [c.dataset.who, c]));

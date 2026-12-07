@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://api.fontshare.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=chillax@400,500&display=swap" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="brief.css?v=10">
+  <link rel="stylesheet" href="brief.css?v=11">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -91,12 +91,35 @@
           <div class="tile__txt">
             <p class="tile__k">Customers</p>
             <h3 class="tile__h">One PODS, start to finish.</h3>
-            <p class="tile__s">The same button, everywhere a customer meets it. Hover one, they all respond.</p>
+            <p class="tile__s">From the homepage to booking to after the sale, the same header and the same button. Hover one, they all respond.</p>
           </div>
-          <div class="tile__viz frames">
-            <div class="fr2"><small>Discovery</small><span class="sk"></span><span class="sk sk--s"></span><i class="q">Get a quote</i></div>
-            <div class="fr2"><small>Booking</small><span class="sk"></span><span class="sk sk--s"></span><i class="q">Get a quote</i></div>
-            <div class="fr2"><small>Post‑Booking</small><span class="sk"></span><span class="sk sk--s"></span><i class="q">Get a quote</i></div>
+          <div class="tile__viz frames" aria-hidden="true">
+            <div class="fr2"><small>Discovery</small><div class="pg">
+              <div class="pg__bar"><img src="assets/img/pods/logo.webp" alt="" width="158" height="42"><span class="pg__nav"><i></i><i></i><i></i></span><i class="q">Get a quote</i></div>
+              <div class="pg__hero"><img src="assets/img/pods/hero-photo.webp?v=2" alt="" width="640" height="360" loading="lazy"><b>Moving with PODS</b></div>
+              <div class="pg__widget"><p>Where are you moving from?</p><div class="pg__zip"><span>33511</span><i class="pg__go">Start my quote</i></div></div>
+              <div class="pg__why"><p>Why PODS</p><div><span><i></i>Flexible schedule</span><span><i></i>Secure storage</span><span><i></i>Local &amp; long distance</span></div></div>
+            </div></div>
+            <div class="fr2"><small>Booking</small><div class="pg">
+              <div class="pg__bar"><img src="assets/img/pods/logo.webp" alt="" width="158" height="42"><span class="pg__nav"><i></i><i></i><i></i></span><i class="q">Get a quote</i></div>
+              <div class="pg__body">
+                <p class="pg__step">Step 2 of 4</p>
+                <p class="pg__h">Choose your container</p>
+                <div class="pg__opt"><span>8′</span><em>Studio</em></div>
+                <div class="pg__opt is-sel"><span>12′</span><em>1–2 bedrooms</em></div>
+                <div class="pg__opt"><span>16′</span><em>3–4 bedrooms</em></div>
+                <p class="pg__note">Prices shown after your quote</p>
+              </div>
+            </div></div>
+            <div class="fr2"><small>Post‑Booking</small><div class="pg">
+              <div class="pg__bar"><img src="assets/img/pods/logo.webp" alt="" width="158" height="42"><span class="pg__nav"><i></i><i></i><i></i></span><i class="q">Get a quote</i></div>
+              <div class="pg__body">
+                <p class="pg__step">Order #PD‑48213</p>
+                <p class="pg__h">Your container arrives Thu, Jun 12</p>
+                <ol class="pg__track"><li class="is-done">Booked</li><li class="is-now">Delivery</li><li>Pickup</li><li>Destination</li></ol>
+                <div class="pg__card"><p>Need more space?</p><span>Add storage or a second container.</span></div>
+              </div>
+            </div></div>
           </div>
         </article>
         <article class="tile t-biz">
@@ -149,6 +172,6 @@
       </footer>
     </main>
   </div>
-  <script src="brief.js?v=8" defer></script>
+  <script src="brief.js?v=9" defer></script>
 </body>
 </html>
