@@ -473,3 +473,7 @@ p { text-wrap: pretty; }
   .t-des > .tile__k, .t-des > .tile__h, .t-des > .tile__s { grid-column: 1; }
   .t-des .dd { grid-column: 2; grid-row: 1 / 4; align-self: center; margin: 0; }
 }
+/* customer screens run past the tile's bottom edge, so lifting on hover never shows a gap */
+.t-cust .frames { margin-bottom: -40px; }
+.t-cust .fr2 { padding-bottom: 60px; }
+@container story (min-width: 760px) { .t-cust .fr2 { padding-bottom: 74px; } }
