@@ -79,3 +79,9 @@
   .js .shifts .sh { opacity: 1; transform: none; transition: none; }
   .bars__list i, .loop__path li, .loop__qs li { transition: none; }
 }
+/* what shipped */
+.shipped { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); }
+.shipped li { padding: 16px 16px 0 0; font: 500 clamp(15px, 1.2vw, 18px)/1.25 var(--display); }
+.shipped li + li { padding-left: 16px; border-left: 1px solid var(--line); }
+.shipped b { display: block; margin-bottom: 6px; font: 500 11px/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--red); }
+@container story (max-width: 640px) { .shipped { grid-template-columns: 1fr 1fr; row-gap: 16px; } .shipped li:nth-child(3) { padding-left: 0; border-left: 0; } }
