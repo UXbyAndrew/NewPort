@@ -27,3 +27,9 @@
 .js .shot.is-in { opacity: 1; transform: none; }
 .js .shot .panel { opacity: 1 !important; transform: none !important; }
 @media (prefers-reduced-motion: reduce) { .js .shot { opacity: 1; transform: none; transition: none; } }
+
+/* one panel treatment for every image: the images bring the colour */
+.story .panel--blue, .story .panel--sand, .story .panel--red, .story .panel--navy {
+  background: radial-gradient(130% 100% at 50% 0%, #f8f6f1 0%, #ebe6dc 60%, #e2dbcd 100%);
+}
+.story .panel img, .story .panel .win { box-shadow: 0 30px 60px -34px rgba(40, 30, 20, .45), 0 0 0 1px rgba(40, 30, 20, .06); }
