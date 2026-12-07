@@ -339,10 +339,6 @@ p { text-wrap: pretty; }
 .js .four.is-in .tile:nth-child(2) { transition-delay: .08s; } .js .four.is-in .tile:nth-child(3) { transition-delay: .16s; } .js .four.is-in .tile:nth-child(4) { transition-delay: .24s; }
 .coda { padding-top: clamp(48px, 6vw, 80px); }
 
-@media (max-width: 860px) {
-  .four { grid-template-columns: 1fr; }
-  .tile { min-height: 0; }
-}
 @media (prefers-reduced-motion: reduce) { .js .four .tile { opacity: 1; transform: none; transition: none; } }
 
 /* ---------- buttons matched to the PODS system ---------- */
@@ -436,23 +432,44 @@ p { text-wrap: pretty; }
 .t-des .dd span { font-size: 12px; }
 .t-des .dd__dont::after { top: 36px; left: 14%; right: 14%; }
 
-@media (max-width: 1180px) {
-  .four { grid-template-columns: 1fr 1fr; }
-  .t-des { grid-column: 1 / -1; }
-}
-@media (max-width: 860px) {
-  .four { grid-template-columns: 1fr; }
-  .t-cust { grid-template-columns: 1fr; padding: 26px 0 0 24px; }
-  .t-cust .tile__txt { padding-bottom: 8px; padding-right: 24px; }
-  .t-cust .frames { padding-right: 24px; gap: 8px; }
-  .t-cust .fr2 { min-height: 150px; padding: 12px 10px 20px; }
-  .t-cust .fr2 small { font-size: 9px; } .t-cust .q { font-size: 11px; padding: 8px 9px; }
-  .t-des { grid-column: auto; }
-}
 .eng .names { flex-wrap: nowrap; gap: 4px; } .eng .names button { padding: 6px 8px; font-size: 10.5px; }
-@media (max-width: 1340px) and (min-width: 861px) {
-  .four { grid-template-columns: 1fr 1fr; }
-  .t-des { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: 28px; }
+
+/* ---------- tiles size themselves from the story column's width (container queries) ---------- */
+.story { container: story / inline-size; }
+.tile { container: tile / inline-size; min-width: 0; }
+.four { grid-template-columns: 1fr; }
+.tile__h { overflow-wrap: break-word; }
+.four .q { white-space: nowrap; max-width: 100%; }
+
+@container story (min-width: 640px) { .four { grid-template-columns: 1fr 1fr; } .t-cust, .t-des { grid-column: 1 / -1; } }
+@container story (min-width: 1040px) { .four { grid-template-columns: repeat(3, 1fr); } .t-des { grid-column: auto; } }
+
+/* customers */
+.t-cust { grid-template-columns: 1fr; padding: 28px 0 0 26px; row-gap: 18px; }
+.t-cust .tile__txt { padding: 0 26px 0 0; }
+.t-cust .frames { padding-right: 26px; gap: 10px; }
+.t-cust .fr2 { min-height: 150px; padding: 14px 12px 22px; }
+.t-cust .q { font-size: 12px; padding: 9px 11px; }
+@container story (min-width: 760px) {
+  .t-cust { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); column-gap: 28px; padding: 34px 0 0 34px; }
+  .t-cust .tile__txt { padding: 0 0 34px; }
+  .t-cust .frames { padding-right: 34px; gap: 14px; }
+  .t-cust .fr2 { min-height: 220px; padding: 18px 16px 34px; }
+  .t-cust .q { font-size: 13px; padding: 10px 14px; }
+}
+@container story (max-width: 420px) { .t-cust .fr2 small { font-size: 8.5px; letter-spacing: .06em; } .t-cust .q { font-size: 10.5px; padding: 8px; } .t-cust .frames { gap: 6px; } }
+
+/* engineers */
+.eng .names { flex-wrap: wrap; justify-content: center; gap: 5px; max-width: 100%; }
+.t-eng .tile__viz { justify-self: stretch; }
+.t-eng .q { min-width: 0; font-size: 15px; padding: 13px 22px; }
+
+/* designers */
+.t-des .dd > div { min-width: 0; }
+.t-des .q { font-size: 12px; padding: 9px 10px; }
+@container tile (max-width: 330px) { .t-des .dd { grid-template-columns: 1fr; } }
+@container story (min-width: 640px) and (max-width: 1039px) {
+  .t-des { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: 28px; }
   .t-des > .tile__k, .t-des > .tile__h, .t-des > .tile__s { grid-column: 1; }
   .t-des .dd { grid-column: 2; grid-row: 1 / 4; align-self: center; margin: 0; }
 }
