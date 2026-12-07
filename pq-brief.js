@@ -23,5 +23,15 @@
 
   // the hops step in, one page at a time
   const hops = document.querySelector('[data-hops]');
-  watch(hops, () => hops.classList.add('is-in'), .4);
+  if (hops) {
+    const bar = hops.querySelector('.meter__bar i'), n = hops.querySelectorAll('.hops__row li').length;
+    watch(hops, () => {
+      hops.classList.add('is-in');
+      for (let k = 1; k <= n; k++) setTimeout(() => { bar.style.setProperty('--c', (k / n * 100) + '%'); if (k === n) hops.classList.add('is-ready'); }, reduced ? 0 : 350 * (k - 1) + 500);
+    }, .4);
+  }
+
+  // the confidence model rises step by step
+  const stairs = document.querySelector('[data-stairs]');
+  watch(stairs, () => stairs.classList.add('is-in'), .3);
 })();

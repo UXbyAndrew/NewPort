@@ -96,3 +96,41 @@
   .js .hops__row li { opacity: 1; transform: none; transition: none; }
 }
 .model img { height: auto !important; aspect-ratio: 2400 / 1338; object-fit: contain; }
+
+/* ---------- round 3 ---------- */
+.panel--sand { background: radial-gradient(120% 90% at 50% 10%, #f7f3ec 0%, #e6dccb 55%, #d3c5ad 100%); }
+.bars__card { box-shadow: 0 40px 70px -30px rgba(0, 0, 0, .6); }
+
+/* confidence meter */
+.meter { margin-top: 22px; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 6px 14px; }
+.meter__k { font: 500 12px/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: #7a1414; }
+.meter__bar { height: 10px; border-radius: 999px; background: rgba(255, 255, 255, .45); overflow: hidden; }
+.meter__bar i { display: block; height: 100%; width: var(--c, 0%); border-radius: inherit; background: linear-gradient(90deg, #f5a524, #17a35a); transition: width .9s var(--soft, ease); }
+.meter__lbl { grid-column: 2; display: flex; justify-content: space-between; font-size: 12px; color: #6a2a2a; }
+.meter__lbl em { font-style: normal; } .meter__lbl .m1 { font-weight: 600; opacity: .4; transition: opacity .5s; }
+.hops.is-ready .meter__lbl .m1 { opacity: 1; color: #0f5a32; }
+
+/* the confidence model, in code */
+.stairs { aspect-ratio: auto; padding: clamp(20px, 3.5vw, 44px); }
+.stairs__card { width: 100%; padding: 24px 24px 22px; border-radius: 12px; background: #fff; box-shadow: 0 40px 70px -30px rgba(10, 40, 60, .55); }
+.stairs__k { font: 500 11px/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--blue); }
+.stairs__h { margin: 8px 0 22px; font: 500 clamp(20px, 1.8vw, 26px)/1.15 var(--display); letter-spacing: -.02em; max-width: 26ch; }
+.stairs__steps { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; align-items: end; }
+.st { display: grid; align-content: start; gap: 6px; padding: 12px 10px; border-radius: 8px 8px 4px 4px; background: #eef5fa; min-height: calc(120px + var(--n, 0) * 26px); border-top: 3px solid #0f6fa8; }
+.st b { font: 600 12.5px/1.25 var(--body); color: #1c1c1c; }
+.st span { font-size: 11px; line-height: 1.35; color: #5c6670; }
+.st--start { min-height: 110px; background: #f4f1ec; border-top-color: #b9b2a5; }
+.st--start b { color: #6f6c66; }
+.st--end { min-height: calc(120px + 6 * 26px); background: #cc1f2f; border-top-color: #8e1020; }
+.st--end b { color: #fff; font-size: 13.5px; } .st--end span { color: rgba(255, 255, 255, .8); }
+.js .stairs .st { opacity: 0; transform: translateY(18px); transition: opacity .8s var(--soft, ease), transform 1s var(--soft, ease); transition-delay: calc(var(--i, 0) * 160ms); }
+.stairs.is-in .st { opacity: 1; transform: none; }
+.stairs__steps li:nth-child(1) { --i: 0; } .stairs__steps li:nth-child(2) { --i: 1; } .stairs__steps li:nth-child(3) { --i: 2; } .stairs__steps li:nth-child(4) { --i: 3; }
+.stairs__steps li:nth-child(5) { --i: 4; } .stairs__steps li:nth-child(6) { --i: 5; } .stairs__steps li:nth-child(7) { --i: 6; }
+
+@container story (max-width: 760px) {
+  .stairs__steps { grid-template-columns: 1fr; gap: 6px; }
+  .st, .st--start, .st--end { min-height: 0; margin-left: calc(var(--n, 0) * 10px); border-top: 0; border-left: 3px solid #0f6fa8; border-radius: 4px 8px 8px 4px; }
+  .st--start { border-left-color: #b9b2a5; } .st--end { margin-left: 60px; border-left-color: #8e1020; }
+}
+@media (prefers-reduced-motion: reduce) { .js .stairs .st { opacity: 1; transform: none; transition: none; } .meter__bar i { transition: none; } }

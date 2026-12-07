@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=chillax@400,500&display=swap" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="brief.css?v=15">
-  <link rel="stylesheet" href="pq-brief.css?v=4">
+  <link rel="stylesheet" href="pq-brief.css?v=5">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -52,7 +52,7 @@
       </div>
 
       <!-- exhibit A: quote clicks by page; plays itself, then a switch to replay -->
-      <figure class="panel panel--sand bars" data-bars aria-label="Get a quote clicks by page in one week. The homepage led with 43.1 thousand; storage solutions 4.53 thousand; the calculator 4.17 thousand; moving services 3.53 thousand; moving costs 1.42 thousand; storage costs 1.33 thousand; container sizes 1.29 thousand.">
+      <figure class="panel panel--navy bars" data-bars aria-label="Get a quote clicks by page in one week. The homepage led with 43.1 thousand; storage solutions 4.53 thousand; the calculator 4.17 thousand; moving services 3.53 thousand; moving costs 1.42 thousand; storage costs 1.33 thousand; container sizes 1.29 thousand.">
         <div class="bars__card">
           <div class="bars__head">
             <p><b>“Get a quote” clicks</b> by page, one week</p>
@@ -134,6 +134,7 @@
             <li><span class="pgn">Moving costs</span><q>What will this cost me?</q></li>
             <li class="go"><span class="pgn">Get a quote</span><q>OK, I'm ready.</q></li>
           </ol>
+          <div class="meter" aria-hidden="true"><span class="meter__k">Confidence</span><span class="meter__bar"><i></i></span><span class="meter__lbl"><em class="m0">Unsure</em><em class="m1">Ready</em></span></div>
         </div>
       </figure>
 
@@ -142,8 +143,20 @@
         <p>I turned that into a model of what must be true before someone clicks “Get a quote”, and it became the brief for the navigation and page redesign.</p>
       </div>
 
-      <figure class="panel panel--sand model">
-        <img src="assets/img/prequote/decision-model.webp" alt="The PODS pre-quote decision model: five things that must be true before a customer feels confident enough to start a quote" width="2400" height="1338" loading="lazy">
+      <figure class="panel panel--blue stairs" data-stairs aria-labelledby="stairs-h">
+        <div class="stairs__card">
+          <p class="stairs__k">The pre‑quote confidence model</p>
+          <h3 id="stairs-h" class="stairs__h">What must be true before someone clicks “Get a quote”</h3>
+          <ol class="stairs__steps">
+            <li class="st st--start"><b>High uncertainty</b><span>Exploring under stress, afraid of the wrong choice</span></li>
+            <li class="st" style="--n:1"><b>This works for my situation</b><span>Removes: choosing the wrong thing too early</span></li>
+            <li class="st" style="--n:2"><b>I understand how this works</b><span>Removes: not knowing what happens next</span></li>
+            <li class="st" style="--n:3"><b>I'm not locking myself in yet</b><span>Removes: fear of commitment</span></li>
+            <li class="st" style="--n:4"><b>I understand what this will likely cost</b><span>Removes: unclear total cost</span></li>
+            <li class="st" style="--n:5"><b>I can get help if I need it</b><span>Removes: going it alone</span></li>
+            <li class="st st--end"><b>Confident enough to start a quote</b><span>The threshold</span></li>
+          </ol>
+        </div>
       </figure>
 
       <div class="txt">
@@ -183,6 +196,6 @@
     </main>
   </div>
   <script src="brief.js?v=13" defer></script>
-  <script src="pq-brief.js?v=2" defer></script>
+  <script src="pq-brief.js?v=3" defer></script>
 </body>
 </html>
