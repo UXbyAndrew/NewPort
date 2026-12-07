@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=chillax@400,500&display=swap" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="brief.css?v=15">
-  <link rel="stylesheet" href="pq-brief.css?v=5">
+  <link rel="stylesheet" href="pq-brief.css?v=6">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -38,12 +38,8 @@
     </aside>
 
     <main class="story">
-      <!-- hero: the real homepage, in a browser -->
-      <figure class="panel panel--blue hero hero--mock">
-        <div class="browser">
-          <div class="browser__bar"><i></i><i></i><i></i><span class="browser__url">pods.com</span></div>
-          <img src="assets/img/prequote/site-nav.webp" alt="The PODS.com homepage with the Moving menu open" width="2000" height="830">
-        </div>
+      <figure class="panel panel--blue img img--hero">
+        <img src="assets/img/prequote/site-nav.webp" alt="The PODS.com homepage with the Moving menu open" width="2000" height="830">
       </figure>
 
       <div class="txt" data-stage="world">
@@ -51,121 +47,38 @@
         <p>Moving. Storage. Sizes. Costs. Then back again. PODS had no pre‑quote strategy, and the navigation redesign needed to move past opinion‑based structure to behavioral evidence. So I started with where quote intent actually lives.</p>
       </div>
 
-      <!-- exhibit A: quote clicks by page; plays itself, then a switch to replay -->
-      <figure class="panel panel--navy bars" data-bars aria-label="Get a quote clicks by page in one week. The homepage led with 43.1 thousand; storage solutions 4.53 thousand; the calculator 4.17 thousand; moving services 3.53 thousand; moving costs 1.42 thousand; storage costs 1.33 thousand; container sizes 1.29 thousand.">
-        <div class="bars__card">
-          <div class="bars__head">
-            <p><b>“Get a quote” clicks</b> by page, one week</p>
-            <div class="seg2" role="group" aria-label="Chart view">
-              <button type="button" class="is-on" data-view="all" aria-pressed="true">All pages</button>
-              <button type="button" data-view="off" aria-pressed="false">Without homepage</button>
-            </div>
-          </div>
-          <ol class="bars__list" aria-hidden="true">
-            <li class="is-home" style="--v:43.1"><span>/ (homepage)</span><i></i><b>43.1k</b></li>
-            <li style="--v:4.53"><span>/storage-solutions</span><i></i><b>4.53k</b></li>
-            <li style="--v:4.17"><span>/moving-and-storage-calculator</span><i></i><b>4.17k</b></li>
-            <li style="--v:3.53"><span>/moving-services</span><i></i><b>3.53k</b></li>
-            <li style="--v:1.42"><span>/moving-costs</span><i></i><b>1.42k</b></li>
-            <li style="--v:1.33"><span>/storage-costs</span><i></i><b>1.33k</b></li>
-            <li style="--v:1.29"><span>/portable-container-sizes</span><i></i><b>1.29k</b></li>
-          </ol>
-          <p class="bars__note" data-note>The homepage dwarfs everything…</p>
-        </div>
+      <figure class="panel panel--sand img">
+        <img src="assets/img/prequote/quote-pages.webp" alt="“Get a quote” clicks by page over one week: the homepage leads at 43.1k, followed by storage solutions, the calculator and moving services" width="1977" height="1094" loading="lazy">
       </figure>
 
       <div class="txt" data-stage="turn">
         <p class="lead">Before anyone redesigned anything, I asked one question: is that confusion, or confidence being built?</p>
-        <p>I traced four steps before and after every high‑intent page. People weren't moving through a funnel. They anchored on service pages, explored outward, and came back.</p>
+        <p>I traced four steps before and after every high‑intent page. People weren't moving through a funnel. They anchored on service pages, explored outward, and came back. 418 of 948 sessions were already on Moving two steps before returning to it.</p>
       </div>
 
-      <!-- exhibit B: pathing, rebuilt in code -->
-      <figure class="panel panel--sand flow" data-flow aria-label="Pathing into the moving services page. Two steps before: 418 of 948 sessions were already on moving services, 142 on the homepage. One step before: 666 came from the homepage, 197 from the calculator. 2,010 sessions visited moving services.">
-        <div class="flow__card">
-          <svg class="flow__svg" viewBox="0 0 760 400" aria-hidden="true">
-            <defs>
-              <linearGradient id="fg" x1="0" x2="1"><stop offset="0" stop-color="#9cc8e6"/><stop offset="1" stop-color="#7f9ce8"/></linearGradient>
-              <linearGradient id="fh" x1="0" x2="1"><stop offset="0" stop-color="#ffd447"/><stop offset="1" stop-color="#f5a524"/></linearGradient>
-            </defs>
-            <g class="flow__cols">
-              <text x="20" y="22">2 steps before</text><text x="20" y="40" class="sub">948 sessions</text>
-              <text x="300" y="22">1 step before</text><text x="300" y="40" class="sub">2.01k sessions</text>
-              <text x="580" y="22">Visited</text><text x="580" y="40" class="sub">/moving-services</text>
-            </g>
-            <!-- flows (illustrative widths; node counts from the pathing data) -->
-            <g class="flow__links">
-              <path class="lk" d="M40 104 C 170 104, 170 120, 300 120" style="--w:46"/>
-              <path class="lk" d="M40 196 C 170 196, 170 150, 300 150" style="--w:18"/>
-              <path class="lk" d="M40 290 C 170 290, 170 320, 300 320" style="--w:34"/>
-              <path class="lk" d="M320 148 C 450 148, 450 150, 580 150" style="--w:84"/>
-              <path class="lk" d="M320 251 C 450 251, 450 222, 580 222" style="--w:24"/>
-              <path class="lk" d="M320 331 C 450 331, 450 300, 580 300" style="--w:70"/>
-            </g>
-            <!-- the loop: on Moving, off to Home, back to Moving -->
-            <path class="loop-path" d="M40 92 C 170 92, 170 110, 300 110 C 450 110, 450 120, 580 120"/>
-            <circle class="loop-dot" r="6"/>
-            <g class="flow__nodes">
-              <rect x="20" y="60" width="20" height="88" rx="3" class="n n--hot"/><text x="50" y="80" class="nl">/moving-services</text><text x="50" y="98" class="nv">418</text>
-              <rect x="20" y="168" width="20" height="56" rx="3" class="n"/><text x="50" y="188" class="nl">/ (homepage)</text><text x="50" y="206" class="nv">142</text>
-              <rect x="20" y="244" width="20" height="92" rx="3" class="n n--o"/><text x="50" y="264" class="nl">other pages</text><text x="50" y="282" class="nv">388</text>
-              <rect x="300" y="60" width="20" height="156" rx="3" class="n"/><text x="330" y="80" class="nl">/ (homepage)</text><text x="330" y="98" class="nv">666</text>
-              <rect x="300" y="228" width="20" height="46" rx="3" class="n"/><text x="330" y="246" class="nl">calculator</text><text x="330" y="262" class="nv">197</text>
-              <rect x="300" y="286" width="20" height="90" rx="3" class="n n--o"/><text x="330" y="306" class="nl">other</text>
-              <rect x="580" y="60" width="22" height="316" rx="3" class="n n--end"/><text x="612" y="80" class="nl">/moving-services</text><text x="612" y="98" class="nv">2.01k</text>
-            </g>
-          </svg>
-          <p class="flow__call" data-call><b>418 of 948</b> were already on Moving two steps earlier. They left, and came back.</p>
-        </div>
+      <figure class="panel panel--sand img">
+        <img src="assets/img/prequote/path-3.webp" alt="Pathing chart: what people viewed in the four steps before visiting the moving services page" width="2000" height="696" loading="lazy">
       </figure>
 
       <div class="txt" data-stage="ordeal">
         <p class="lead">On a dashboard, that's bounce after bounce.</p>
-        <p>Moderated interviews told a different story. I synthesized them with ChatGPT and Claude and vetted every insight against the behavioral data. Every hop answered a question.</p>
+        <p>Moderated interviews told a different story. I synthesized them with ChatGPT and Claude and vetted every insight against the behavioral data. Every hop answered a question about fit, service, size or price.</p>
       </div>
 
-      <!-- the hops: each page answers a question -->
-      <figure class="panel panel--red hops" data-hops aria-label="A typical path and the question each page answers: Moving services, does this work for my situation; Storage solutions, moving, storage, or both; Container sizes, will my stuff fit; Moving costs, what will this cost; then Get a quote, ready.">
-        <div class="hops__in">
-          <p class="hops__k">One customer's path</p>
-          <ol class="hops__row" aria-hidden="true">
-            <li><span class="pgn">Moving services</span><q>Does this work for my situation?</q></li>
-            <li><span class="pgn">Storage solutions</span><q>Moving, storage, or both?</q></li>
-            <li><span class="pgn">Container sizes</span><q>Will my stuff fit?</q></li>
-            <li><span class="pgn">Moving costs</span><q>What will this cost me?</q></li>
-            <li class="go"><span class="pgn">Get a quote</span><q>OK, I'm ready.</q></li>
-          </ol>
-          <div class="meter" aria-hidden="true"><span class="meter__k">Confidence</span><span class="meter__bar"><i></i></span><span class="meter__lbl"><em class="m0">Unsure</em><em class="m1">Ready</em></span></div>
-        </div>
+      <figure class="panel panel--red img">
+        <img src="assets/img/prequote/decision-model.webp" alt="The PODS pre-quote decision model: five things that must be true before a customer feels confident enough to start a quote" width="2400" height="1338" loading="lazy">
       </figure>
 
       <div class="txt" data-stage="return">
         <p class="lead">The loops weren't friction. They were confidence being built.</p>
-        <p>I turned that into a model of what must be true before someone clicks “Get a quote”, and it became the brief for the navigation and page redesign.</p>
+        <p>That model became the brief for the redesign: pages that answer questions as the customer asks them, with every section mapped to a concern and every CTA matched to how ready the customer feels.</p>
       </div>
 
-      <figure class="panel panel--blue stairs" data-stairs aria-labelledby="stairs-h">
-        <div class="stairs__card">
-          <p class="stairs__k">The pre‑quote confidence model</p>
-          <h3 id="stairs-h" class="stairs__h">What must be true before someone clicks “Get a quote”</h3>
-          <ol class="stairs__steps">
-            <li class="st st--start"><b>High uncertainty</b><span>Exploring under stress, afraid of the wrong choice</span></li>
-            <li class="st" style="--n:1"><b>This works for my situation</b><span>Removes: choosing the wrong thing too early</span></li>
-            <li class="st" style="--n:2"><b>I understand how this works</b><span>Removes: not knowing what happens next</span></li>
-            <li class="st" style="--n:3"><b>I'm not locking myself in yet</b><span>Removes: fear of commitment</span></li>
-            <li class="st" style="--n:4"><b>I understand what this will likely cost</b><span>Removes: unclear total cost</span></li>
-            <li class="st" style="--n:5"><b>I can get help if I need it</b><span>Removes: going it alone</span></li>
-            <li class="st st--end"><b>Confident enough to start a quote</b><span>The threshold</span></li>
-          </ol>
-        </div>
+      <figure class="panel panel--navy img">
+        <img src="assets/img/prequote/page-strategy.webp" alt="Moving page strategy: each section mapped to a customer question, with copy and CTA matched to readiness" width="2321" height="1250" loading="lazy">
       </figure>
-
-      <div class="txt">
-        <p class="lead">Then the model became pages that answer questions as the customer asks them.</p>
-        <p>Interview data set which sections each page needed and in what order. Every section maps to a concern, and every CTA matches how ready the customer feels.</p>
-      </div>
-
-      <figure class="panel panel--navy crop">
-        <div class="win" style="--w:135%;--tx:-6%;--ty:-6%"><img src="assets/img/prequote/page-strategy.webp" alt="Moving page strategy: each section mapped to a customer question, with copy and CTA matched to readiness" width="2321" height="1250" loading="lazy"></div>
+      <figure class="panel panel--sand img">
+        <img src="assets/img/prequote/content-flow.webp" alt="Content flow: the questions customers ask, mapped to the page sections that answer them" width="2237" height="1156" loading="lazy">
       </figure>
 
       <ul class="shipped" aria-label="What shipped">
@@ -196,6 +109,5 @@
     </main>
   </div>
   <script src="brief.js?v=13" defer></script>
-  <script src="pq-brief.js?v=3" defer></script>
 </body>
 </html>
