@@ -13,7 +13,7 @@
     Promise.race(ready).then(() => requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('is-loaded'))));
   }
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
-  document.querySelectorAll('.panel, .txt, .ask, .coda').forEach(el => io.observe(el));
+  document.querySelectorAll('.panel, .txt, .ask, .coda, .shot').forEach(el => io.observe(el));
 
   // left-column journey index follows the beat you're reading
   const stages = [...document.querySelectorAll('.stages li')];

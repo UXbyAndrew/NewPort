@@ -15,3 +15,15 @@
 .shipped li + li { padding-left: 16px; border-left: 1px solid var(--line); }
 .shipped b { display: block; margin-bottom: 6px; font: 500 11px/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--red); }
 @container story (max-width: 640px) { .shipped { grid-template-columns: 1fr 1fr; row-gap: 16px; } .shipped li:nth-child(3) { padding-left: 0; border-left: 0; } }
+
+/* crops + captions */
+.shot { margin: 0; display: grid; gap: 12px; }
+.shot figcaption { font-size: 13px; line-height: 1.5; color: var(--muted); max-width: 70ch; }
+.shot figcaption b { color: var(--ink); font-weight: 600; margin-right: 6px; }
+.shot .crop { aspect-ratio: 16 / 10; }
+.shot .crop .win { width: 90%; height: 86%; }
+.panel--navy .win { box-shadow: 0 40px 60px -30px rgba(0, 0, 0, .7); }
+.js .shot { opacity: 0; transform: translateY(32px); transition: opacity 1.3s var(--soft), transform 1.5s var(--soft); }
+.js .shot.is-in { opacity: 1; transform: none; }
+.js .shot .panel { opacity: 1 !important; transform: none !important; }
+@media (prefers-reduced-motion: reduce) { .js .shot { opacity: 1; transform: none; transition: none; } }
