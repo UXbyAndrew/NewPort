@@ -37,3 +37,55 @@
 .story .shot:nth-of-type(5) .panel { --t1: #deecf7; --t2: #bed8ec; }
 .story .shot:nth-of-type(6) .panel { --t1: #d8e9f6; --t2: #b4d2e9; }
 .story .panel img, .story .panel .win { box-shadow: 0 30px 60px -34px rgba(15, 60, 95, .4), 0 0 0 1px rgba(15, 60, 95, .07); }
+
+/* clouds + dot grid over the soft blue */
+.story .shot .panel { position: relative; isolation: isolate; }
+.story .shot .panel::before, .story .shot .panel::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit; }
+/* dot grid, fading out toward the bottom */
+.story .shot .panel::before {
+  background-image: radial-gradient(circle, rgba(15, 70, 110, .22) 1px, transparent 1.4px);
+  background-size: 18px 18px; background-position: 9px 9px;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, .55) 70%, rgba(0, 0, 0, .25) 100%);
+          mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, .55) 70%, rgba(0, 0, 0, .25) 100%);
+}
+/* soft cloud banks: clusters of overlapping white ellipses, blurred */
+.story .shot .panel::after {
+  filter: blur(14px); opacity: .9;
+  background:
+    radial-gradient(ellipse 22% 14% at var(--c1x, 18%) var(--c1y, 22%), #fff 0 60%, transparent 100%),
+    radial-gradient(ellipse 16% 11% at calc(var(--c1x, 18%) + 11%) calc(var(--c1y, 22%) - 4%), #fff 0 60%, transparent 100%),
+    radial-gradient(ellipse 14% 9% at calc(var(--c1x, 18%) - 9%) calc(var(--c1y, 22%) + 3%), #fff 0 55%, transparent 100%),
+    radial-gradient(ellipse 26% 15% at var(--c2x, 82%) var(--c2y, 84%), #fff 0 60%, transparent 100%),
+    radial-gradient(ellipse 15% 10% at calc(var(--c2x, 82%) - 12%) calc(var(--c2y, 84%) - 5%), #fff 0 55%, transparent 100%),
+    radial-gradient(ellipse 12% 8% at calc(var(--c2x, 82%) + 10%) calc(var(--c2y, 84%) - 3%), #fff 0 55%, transparent 100%);
+}
+.story .shot:nth-of-type(2) .panel { --c1x: 84%; --c1y: 16%; --c2x: 14%; --c2y: 86%; }
+.story .shot:nth-of-type(3) .panel { --c1x: 22%; --c1y: 12%; --c2x: 78%; --c2y: 90%; }
+.story .shot:nth-of-type(4) .panel { --c1x: 80%; --c1y: 20%; --c2x: 20%; --c2y: 82%; }
+.story .shot:nth-of-type(5) .panel { --c1x: 16%; --c1y: 18%; --c2x: 86%; --c2y: 86%; }
+.story .shot:nth-of-type(6) .panel { --c1x: 76%; --c1y: 14%; --c2x: 24%; --c2y: 88%; }
+/* stronger sky so the clouds read */
+.story .shot:nth-of-type(1) .panel { --t1: #dcedf8; --t2: #bcdaef; }
+.story .shot:nth-of-type(2) .panel { --t1: #d6e9f6; --t2: #b4d4ec; }
+.story .shot:nth-of-type(3) .panel { --t1: #d0e5f4; --t2: #accfe9; }
+.story .shot:nth-of-type(4) .panel { --t1: #cae1f2; --t2: #a4c9e6; }
+.story .shot:nth-of-type(5) .panel { --t1: #c4ddf0; --t2: #9cc4e3; }
+.story .shot:nth-of-type(6) .panel { --t1: #bed9ee; --t2: #94bfe0; }
+.story .shot .panel::after {
+  filter: blur(6px); opacity: 1;
+  background:
+    radial-gradient(ellipse 13% 11% at var(--c1x, 18%) var(--c1y, 22%), #fff 0 55%, transparent 72%),
+    radial-gradient(ellipse 10% 9% at calc(var(--c1x, 18%) + 8%) calc(var(--c1y, 22%) - 4%), #fff 0 55%, transparent 72%),
+    radial-gradient(ellipse 9% 7% at calc(var(--c1x, 18%) - 7%) calc(var(--c1y, 22%) + 2%), #fff 0 55%, transparent 72%),
+    radial-gradient(ellipse 22% 6% at calc(var(--c1x, 18%) + 1%) calc(var(--c1y, 22%) + 5%), #fff 0 55%, transparent 72%),
+    radial-gradient(ellipse 15% 12% at var(--c2x, 82%) var(--c2y, 84%), #fff 0 55%, transparent 72%),
+    radial-gradient(ellipse 11% 10% at calc(var(--c2x, 82%) - 9%) calc(var(--c2y, 84%) - 3%), #fff 0 55%, transparent 72%),
+    radial-gradient(ellipse 10% 8% at calc(var(--c2x, 82%) + 9%) calc(var(--c2y, 84%) + 1%), #fff 0 55%, transparent 72%),
+    radial-gradient(ellipse 26% 6% at var(--c2x, 82%) calc(var(--c2y, 84%) + 6%), #fff 0 55%, transparent 72%),
+    radial-gradient(ellipse 8% 5% at var(--c3x, 50%) var(--c3y, 8%), rgba(255,255,255,.85) 0 55%, transparent 72%),
+    radial-gradient(ellipse 6% 4% at calc(var(--c3x, 50%) + 5%) calc(var(--c3y, 8%) + 1%), rgba(255,255,255,.85) 0 55%, transparent 72%);
+}
+.story .shot .panel::before { background-image: radial-gradient(circle, rgba(255, 255, 255, .55) 1.1px, transparent 1.5px); }
+.story .shot:nth-of-type(2) .panel { --c3x: 30%; --c3y: 94%; } .story .shot:nth-of-type(4) .panel { --c3x: 52%; --c3y: 95%; }
+.story .shot:nth-of-type(6) .panel { --c3x: 46%; --c3y: 6%; }
+.story .panel img, .story .panel .win { box-shadow: 0 30px 60px -30px rgba(10, 55, 90, .5), 0 0 0 1px rgba(10, 55, 90, .08); }
