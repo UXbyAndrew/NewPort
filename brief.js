@@ -2,6 +2,16 @@
    each team's cursor moves to the swatch it's talking about, then comments. */
 (() => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // reveal the page only once the hero photo and fonts are ready (never waits more than 1.2s)
+  {
+    const root = document.documentElement, hero = document.querySelector('.story > .hero img');
+    const ready = [new Promise(r => setTimeout(r, 1200))];
+    const waits = [];
+    if (hero) waits.push(hero.decode ? hero.decode().catch(() => {}) : new Promise(r => hero.complete ? r() : hero.addEventListener('load', r, { once: true })));
+    if (document.fonts && document.fonts.ready) waits.push(document.fonts.ready);
+    ready.push(Promise.all(waits));
+    Promise.race(ready).then(() => requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('is-loaded'))));
+  }
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
   document.querySelectorAll('.panel, .txt, .ask, .coda').forEach(el => io.observe(el));
 
