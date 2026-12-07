@@ -164,3 +164,18 @@ p { text-wrap: pretty; }
 @media (prefers-reduced-motion: reduce) { .cal__ev { transition: none; } }
 .ask li::before { content: none; }
 .ask a::before { content: "→"; margin-right: 12px; color: var(--red); }
+
+/* ---------- ending ---------- */
+.coda { padding: clamp(56px, 8vw, 104px) 0 clamp(24px, 3vw, 40px); }
+.coda__h { font: 500 clamp(36px, 4.6vw, 68px)/1.04 var(--display); letter-spacing: -.035em; }
+.coda__h span { display: block; }
+.coda__h span:nth-child(2) { color: var(--muted); }
+.coda__h span:nth-child(3) { color: var(--red); }
+.js .coda__h span { opacity: 0; transform: translateY(18px); transition: opacity .8s var(--ease), transform .9s var(--ease); }
+.js .coda.is-in .coda__h span { opacity: 1; transform: none; }
+.js .coda.is-in .coda__h span:nth-child(2) { transition-delay: .18s; }
+.js .coda.is-in .coda__h span:nth-child(3) { transition-delay: .36s; }
+.ask { margin-top: 0; border-top: 0; padding-top: 8px; }
+.ask h2 { font: 400 clamp(17px, 1.4vw, 20px)/1.4 var(--body); letter-spacing: 0; text-transform: none; color: var(--ink); }
+.ask::after { content: "Each one opens an email to me."; }
+@media (prefers-reduced-motion: reduce) { .js .coda__h span { opacity: 1; transform: none; transition: none; } }
