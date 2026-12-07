@@ -30,11 +30,17 @@
   // four wins: tiles rise in; the engineers' button cycles its states while on screen
   const four = document.querySelector('[data-four]');
   if (four) {
-    const eng = four.querySelector('.eng'); let st = 0, iv = 0;
-    new IntersectionObserver(es => es.forEach(e => {
-      if (e.isIntersecting) { four.classList.add('is-in'); if (!reduced && !iv) iv = setInterval(() => { st = (st + 1) % 5; eng.dataset.s = st; }, 900); }
-      else { clearInterval(iv); iv = 0; }
-    }), { threshold: .25 }).observe(four);
+    const eng = four.querySelector('.eng'); let st = 0, iv = 0, vis = false, held = false;
+    const run = () => { clearInterval(iv); iv = 0; if (vis && !held && !reduced) iv = setInterval(() => { st = (st + 1) % 5; eng.dataset.s = st; }, 1100); };
+    new IntersectionObserver(es => es.forEach(e => { vis = e.isIntersecting; if (vis) four.classList.add('is-in'); run(); }), { threshold: .25 }).observe(four);
+    // pick a state yourself: hovering or clicking a chip holds the cycle on it
+    const tileE = four.querySelector('.t-eng');
+    eng.querySelectorAll('[data-st]').forEach(b => {
+      const pick = () => { held = true; st = +b.dataset.st; eng.dataset.s = st; run(); };
+      b.addEventListener('pointerenter', pick); b.addEventListener('focus', pick); b.addEventListener('click', pick);
+    });
+    tileE.addEventListener('pointerleave', () => { held = false; run(); });
+    tileE.addEventListener('focusout', e => { if (!tileE.contains(e.relatedTarget)) { held = false; run(); } });
   }
 
   const panel = document.querySelector('[data-talk]');

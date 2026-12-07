@@ -344,3 +344,49 @@ p { text-wrap: pretty; }
   .tile { min-height: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .js .four .tile { opacity: 1; transform: none; transition: none; } }
+
+/* ---------- buttons matched to the PODS system ---------- */
+.four .q { font: 600 14px/1 "Open Sans", "Segoe UI", Inter, system-ui, sans-serif; letter-spacing: .01em; border-radius: 4px; padding: 11px 16px; min-width: 0; min-height: 0;
+  background: #cc1f2f; color: #fff; border: 1px solid #b0182a; box-shadow: 0 1px 2px rgba(0, 0, 0, .18); transition: background .2s, border-color .2s, box-shadow .2s; }
+.four .q.is-hov { background: #a81526; border-color: #8e1020; }
+/* customers: one hover, everywhere */
+.t-cust .q { font-size: 12px; padding: 9px 11px; }
+.t-cust .frames:hover .q { background: #a81526; border-color: #8e1020; }
+.t-cust .fr2 { transition: transform .4s var(--ease); }
+.t-cust .fr2:hover { transform: translateY(-4px); }
+/* engineers: real PODS red on the blue tile */
+.t-eng .q { font-size: 16px; padding: 14px 22px; min-width: 160px; min-height: 0; background: #cc1f2f; color: #fff; box-shadow: 0 10px 22px -12px rgba(0, 0, 0, .6); }
+.t-eng .s-hover { background: #a81526 !important; border-color: #8e1020; }
+.t-eng .s-focus { outline: 2px solid #fff; outline-offset: 3px; }
+.t-eng .s-disabled { background: #e8a3aa !important; border-color: #e8a3aa; color: rgba(255, 255, 255, .85) !important; box-shadow: none; }
+.t-eng .spin { border-color: rgba(255, 255, 255, .35); border-top-color: #fff; }
+.eng .names button { all: unset; cursor: pointer; font: 500 12px/1 var(--body); padding: 7px 11px; border-radius: 999px; background: rgba(255, 255, 255, .14); color: rgba(255, 255, 255, .78); transition: background .25s, color .25s; }
+.eng .names button:hover { background: rgba(255, 255, 255, .28); color: #fff; }
+.eng .names button:focus-visible { outline: 2px solid #ffd447; outline-offset: 2px; }
+.eng[data-s="0"] .names button:nth-child(1), .eng[data-s="1"] .names button:nth-child(2), .eng[data-s="2"] .names button:nth-child(3),
+.eng[data-s="3"] .names button:nth-child(4), .eng[data-s="4"] .names button:nth-child(5) { background: #fff; color: #0f6fa8; }
+/* business: tokens appear on hover */
+.road__now { position: relative; }
+.tok { margin-left: auto; display: inline-flex; gap: 6px; align-items: center; opacity: 0; transform: translateX(-6px); transition: opacity .3s, transform .4s var(--ease); }
+.tok .sw { width: 16px; height: 16px; border-radius: 3px; display: block; } .sw-r { background: #cc1f2f; } .sw-b { background: #0f6fa8; }
+.tok .aa { font: 600 13px/1 var(--display); font-style: normal; }
+.t-biz:hover .tok { opacity: 1; transform: none; }
+/* designers: hover the don't to see the documented fix */
+.t-des .q { font-size: 13px; padding: 10px 14px; }
+.dd__dont { cursor: pointer; outline: none; }
+.dd__dont:focus-visible { box-shadow: 0 0 0 2px #ffd447 !important; }
+.swap { display: grid; place-items: center; }
+.swap .q { grid-area: 1 / 1; transition: opacity .3s, transform .4s var(--ease); }
+.q--fixed { opacity: 0; transform: scale(.92); }
+.t-des .q--off { border-radius: 999px; background: #ff5a4f; border-color: #ff5a4f; font: italic 500 13px/1 Georgia, serif; }
+.lbl-good { display: none; color: #5be39a; } .lbl-bad { color: #ff8a80; }
+.dd__dont::after { transition: opacity .25s; }
+.dd__dont:hover .q--off, .dd__dont:focus-visible .q--off { opacity: 0; transform: scale(.92); }
+.dd__dont:hover .q--fixed, .dd__dont:focus-visible .q--fixed { opacity: 1; transform: none; }
+.dd__dont:hover::after, .dd__dont:focus-visible::after { opacity: 0; }
+.dd__dont:hover .lbl-bad, .dd__dont:focus-visible .lbl-bad { display: none; }
+.dd__dont:hover .lbl-good, .dd__dont:focus-visible .lbl-good { display: inline; }
+.dd__dont:hover, .dd__dont:focus-visible { border-color: rgba(52, 211, 120, .5) !important; }
+@media (hover: none) { .tok { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .swap .q, .tok, .t-cust .fr2 { transition: none; } }
+.t-des .dd__dont .lbl-good { color: #5be39a; }

@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://api.fontshare.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=chillax@400,500&display=swap" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="brief.css?v=6">
+  <link rel="stylesheet" href="brief.css?v=7">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -101,7 +101,7 @@
           <p class="tile__k">Business</p>
           <h3 class="tile__h">Consistent, without eating the roadmap.</h3>
           <div class="tile__viz road">
-            <div class="road__now"><b>Now</b><span>Type + colour, everywhere</span></div>
+            <div class="road__now"><b>Now</b><span>Type + colour, everywhere</span><span class="tok" aria-hidden="true"><i class="sw sw-r"></i><i class="sw sw-b"></i><i class="aa">Aa</i></span></div>
             <div class="road__later"><b>Next</b><span>Components, surface by surface</span></div>
           </div>
           <p class="tile__f">No big‑bang rename. No engineers pulled off the roadmap.</p>
@@ -111,7 +111,7 @@
           <h3 class="tile__h">Every state defined before the build.</h3>
           <div class="tile__viz eng" data-s="0">
             <div class="states2" aria-hidden="true"><i class="q s-default">Get a quote</i><i class="q s-hover">Get a quote</i><i class="q s-focus">Get a quote</i><i class="q s-disabled">Get a quote</i><i class="q s-loading"><span class="spin"></span></i></div>
-            <div class="names" aria-hidden="true"><span>Default</span><span>Hover</span><span>Focus</span><span>Disabled</span><span>Loading</span></div>
+            <div class="names" role="group" aria-label="Button states"><button type="button" data-st="0">Default</button><button type="button" data-st="1">Hover</button><button type="button" data-st="2">Focus</button><button type="button" data-st="3">Disabled</button><button type="button" data-st="4">Loading</button></div>
           </div>
           <p class="tile__f">Handoffs: <s>60+ min</s> <b>15–20 min</b></p>
         </article>
@@ -120,7 +120,7 @@
           <h3 class="tile__h">Do's and don'ts replaced tribal knowledge.</h3>
           <div class="tile__viz dd">
             <div class="dd__do"><i class="q">Get a quote</i><span>✓ Do</span></div>
-            <div class="dd__dont"><i class="q q--off">Get A Quote →</i><span>✕ Don't</span></div>
+            <div class="dd__dont" tabindex="0" aria-label="A don't example; hover or focus to see the documented fix"><span class="swap"><i class="q q--off">Get A Quote →</i><i class="q q--fixed">Get a quote</i></span><span class="lbl-bad">✕ Don't</span><span class="lbl-good">✓ Fixed by the docs</span></div>
           </div>
           <p class="tile__f">The docs double as onboarding.</p>
         </article>
@@ -146,6 +146,6 @@
       </footer>
     </main>
   </div>
-  <script src="brief.js?v=6" defer></script>
+  <script src="brief.js?v=7" defer></script>
 </body>
 </html>
