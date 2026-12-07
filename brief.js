@@ -35,6 +35,9 @@
     wins.forEach(img => { const r = img.parentElement.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) return;
       const c = (r.top + r.height / 2 - vh / 2) / vh; img.style.setProperty('--pan', (c * 6).toFixed(2) + '%'); });
   };
+  const veil = document.querySelector('.veil');
+  const veilOn = () => veil && veil.classList.toggle('is-on', scrollY > 8);
+  addEventListener('scroll', veilOn, { passive: true }); veilOn();
   addEventListener('scroll', () => { if (!tick2) { tick2 = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
 
