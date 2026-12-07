@@ -28,8 +28,12 @@
 .js .shot .panel { opacity: 1 !important; transform: none !important; }
 @media (prefers-reduced-motion: reduce) { .js .shot { opacity: 1; transform: none; transition: none; } }
 
-/* one panel treatment for every image: the images bring the colour */
-.story .panel--blue, .story .panel--sand, .story .panel--red, .story .panel--navy {
-  background: radial-gradient(130% 100% at 50% 0%, #f8f6f1 0%, #ebe6dc 60%, #e2dbcd 100%);
-}
-.story .panel img, .story .panel .win { box-shadow: 0 30px 60px -34px rgba(40, 30, 20, .45), 0 0 0 1px rgba(40, 30, 20, .06); }
+/* one PODS blue, softly deepening as the story goes; light gradient lit from the top */
+.story .shot .panel { background: linear-gradient(180deg, var(--t1) 0%, var(--t2) 100%); }
+.story .shot:nth-of-type(1) .panel { --t1: #f4f9fc; --t2: #e3eff7; }
+.story .shot:nth-of-type(2) .panel { --t1: #eff6fb; --t2: #dbeaf5; }
+.story .shot:nth-of-type(3) .panel { --t1: #eaf3fa; --t2: #d2e5f2; }
+.story .shot:nth-of-type(4) .panel { --t1: #e4f0f9; --t2: #c8dfef; }
+.story .shot:nth-of-type(5) .panel { --t1: #deecf7; --t2: #bed8ec; }
+.story .shot:nth-of-type(6) .panel { --t1: #d8e9f6; --t2: #b4d2e9; }
+.story .panel img, .story .panel .win { box-shadow: 0 30px 60px -34px rgba(15, 60, 95, .4), 0 0 0 1px rgba(15, 60, 95, .07); }
