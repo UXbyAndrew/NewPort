@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://api.fontshare.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=chillax@400,500&display=swap" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="brief.css?v=5">
+  <link rel="stylesheet" href="brief.css?v=6">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -85,46 +85,46 @@
         <p>Four weeks in, three product areas spoke one language, and everyone who touched it got something back.</p>
       </div>
 
-      <!-- the payoff: one button, four views -->
-      <figure class="panel panel--sand one" data-one aria-label="What the design system gave customers, the business, engineers and designers">
-        <div class="one__tabs" role="tablist" aria-label="Who it helped">
-          <button role="tab" class="ot is-on" aria-selected="true" aria-controls="sc-c" id="t-c"><span class="ot__k">Customers</span><span class="ot__h">One PODS, start to finish.</span><i class="ot__bar"></i></button>
-          <button role="tab" class="ot" aria-selected="false" aria-controls="sc-b" id="t-b" tabindex="-1"><span class="ot__k">Business</span><span class="ot__h">Consistent, without eating the roadmap.</span><i class="ot__bar"></i></button>
-          <button role="tab" class="ot" aria-selected="false" aria-controls="sc-e" id="t-e" tabindex="-1"><span class="ot__k">Engineers</span><span class="ot__h">Every state defined before the build.</span><i class="ot__bar"></i></button>
-          <button role="tab" class="ot" aria-selected="false" aria-controls="sc-d" id="t-d" tabindex="-1"><span class="ot__k">Designers</span><span class="ot__h">Do's and don'ts replaced tribal knowledge.</span><i class="ot__bar"></i></button>
-        </div>
-        <div class="one__stage">
-          <div class="sc sc-c is-on" role="tabpanel" id="sc-c" aria-labelledby="t-c">
-            <div class="frames">
-              <div class="fr2"><small>Discovery</small><i class="q">Get a quote</i></div>
-              <div class="fr2"><small>Booking</small><i class="q">Get a quote</i></div>
-              <div class="fr2"><small>Post‑Booking</small><i class="q">Get a quote</i></div>
-            </div>
-            <p class="cap">The same button, everywhere a customer meets it.</p>
+      <!-- the payoff: one button, four wins -->
+      <section class="four" data-four aria-label="What the design system gave customers, the business, engineers and designers">
+        <article class="tile t-cust">
+          <p class="tile__k">Customers</p>
+          <h3 class="tile__h">One PODS, start to finish.</h3>
+          <div class="tile__viz frames">
+            <div class="fr2"><small>Discovery</small><i class="q">Get a quote</i></div>
+            <div class="fr2"><small>Booking</small><i class="q">Get a quote</i></div>
+            <div class="fr2"><small>Post‑Booking</small><i class="q">Get a quote</i></div>
           </div>
-          <div class="sc sc-b" role="tabpanel" id="sc-b" aria-labelledby="t-b" hidden>
-            <div class="road">
-              <div class="road__now"><b>Now</b><span>Type + colour, retroactively, everywhere</span></div>
-              <div class="road__later"><b>Next</b><span>Components, as each surface comes up for redesign</span></div>
-            </div>
-            <p class="cap">No big‑bang rename. No engineers pulled off the roadmap.</p>
+          <p class="tile__f">The same button, everywhere a customer meets it.</p>
+        </article>
+        <article class="tile t-biz">
+          <p class="tile__k">Business</p>
+          <h3 class="tile__h">Consistent, without eating the roadmap.</h3>
+          <div class="tile__viz road">
+            <div class="road__now"><b>Now</b><span>Type + colour, everywhere</span></div>
+            <div class="road__later"><b>Next</b><span>Components, surface by surface</span></div>
           </div>
-          <div class="sc sc-e" role="tabpanel" id="sc-e" aria-labelledby="t-e" hidden>
-            <div class="states2" aria-hidden="true">
-              <i class="q s-default">Get a quote</i><i class="q s-hover">Get a quote</i><i class="q s-focus">Get a quote</i><i class="q s-disabled">Get a quote</i><i class="q s-loading"><span class="spin"></span></i>
-            </div>
+          <p class="tile__f">No big‑bang rename. No engineers pulled off the roadmap.</p>
+        </article>
+        <article class="tile t-eng">
+          <p class="tile__k">Engineers</p>
+          <h3 class="tile__h">Every state defined before the build.</h3>
+          <div class="tile__viz eng" data-s="0">
+            <div class="states2" aria-hidden="true"><i class="q s-default">Get a quote</i><i class="q s-hover">Get a quote</i><i class="q s-focus">Get a quote</i><i class="q s-disabled">Get a quote</i><i class="q s-loading"><span class="spin"></span></i></div>
             <div class="names" aria-hidden="true"><span>Default</span><span>Hover</span><span>Focus</span><span>Disabled</span><span>Loading</span></div>
-            <p class="cap">Defined before the build, so handoffs dropped from <s>60+ min</s> to <b>15–20 min</b>.</p>
           </div>
-          <div class="sc sc-d" role="tabpanel" id="sc-d" aria-labelledby="t-d" hidden>
-            <div class="dd">
-              <div class="dd__do"><i class="q">Get a quote</i><span>✓ Primary red drives top‑of‑funnel actions</span></div>
-              <div class="dd__dont"><i class="q q--off">Get A Quote →</i><span>✕ A new red, just for this page</span></div>
-            </div>
-            <p class="cap">Written down once. The docs double as onboarding.</p>
+          <p class="tile__f">Handoffs: <s>60+ min</s> <b>15–20 min</b></p>
+        </article>
+        <article class="tile t-des">
+          <p class="tile__k">Designers</p>
+          <h3 class="tile__h">Do's and don'ts replaced tribal knowledge.</h3>
+          <div class="tile__viz dd">
+            <div class="dd__do"><i class="q">Get a quote</i><span>✓ Do</span></div>
+            <div class="dd__dont"><i class="q q--off">Get A Quote →</i><span>✕ Don't</span></div>
           </div>
-        </div>
-      </figure>
+          <p class="tile__f">The docs double as onboarding.</p>
+        </article>
+      </section>
 
       <div class="coda">
         <p class="coda__h"><span>One owner.</span> <span>One language.</span> <span>Consistent by default.</span></p>
@@ -146,6 +146,6 @@
       </footer>
     </main>
   </div>
-  <script src="brief.js?v=5" defer></script>
+  <script src="brief.js?v=6" defer></script>
 </body>
 </html>

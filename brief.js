@@ -27,41 +27,14 @@
   addEventListener('scroll', () => { if (!tick2) { tick2 = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
 
-  // one button, four views: tabs that autoplay while on screen and untouched
-  const one = document.querySelector('[data-one]');
-  if (one) {
-    const tabs = [...one.querySelectorAll('.ot')], panes = [...one.querySelectorAll('.sc')];
-    const eng = one.querySelector('.sc-e');
-    let i = 0, timer = 0, stTimer = 0, vis = false, held = false, touched = false;
-    const DUR = 4200;
-    const cycleStates = () => { clearInterval(stTimer); let s = 0; eng.dataset.s = 0; if (!reduced) stTimer = setInterval(() => { s = (s + 1) % 5; eng.dataset.s = s; }, DUR / 5.2); };
-    const show = (n, focus) => {
-      i = n;
-      tabs.forEach((t, k) => { const on = k === n; t.classList.toggle('is-on', on); t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
-      panes.forEach((p, k) => { p.hidden = k !== n; p.classList.toggle('is-on', k === n); });
-      if (focus) tabs[n].focus();
-      if (n === 2) cycleStates(); else clearInterval(stTimer);
-      schedule();
-    };
-    const schedule = () => {
-      clearTimeout(timer);
-      const play = vis && !held && !touched && !reduced;
-      one.classList.toggle('is-playing', play);
-      const bar = tabs[i].querySelector('.ot__bar'); bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = '';
-      if (play) timer = setTimeout(() => show((i + 1) % tabs.length), DUR);
-    };
-    tabs.forEach((t, k) => {
-      t.addEventListener('click', () => { touched = true; show(k); });
-      t.addEventListener('keydown', e => {
-        const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-        if (d) { e.preventDefault(); touched = true; show((k + d + tabs.length) % tabs.length, true); }
-      });
-    });
-    one.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { held = true; schedule(); } });
-    one.addEventListener('pointerleave', () => { held = false; schedule(); });
-    new IntersectionObserver(es => { vis = es[0].intersectionRatio > .5; schedule(); }, { threshold: [0, .5, .8] }).observe(one);
-    eng.dataset.s = 0;
-    show(0);
+  // four wins: tiles rise in; the engineers' button cycles its states while on screen
+  const four = document.querySelector('[data-four]');
+  if (four) {
+    const eng = four.querySelector('.eng'); let st = 0, iv = 0;
+    new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { four.classList.add('is-in'); if (!reduced && !iv) iv = setInterval(() => { st = (st + 1) % 5; eng.dataset.s = st; }, 900); }
+      else { clearInterval(iv); iv = 0; }
+    }), { threshold: .25 }).observe(four);
   }
 
   const panel = document.querySelector('[data-talk]');

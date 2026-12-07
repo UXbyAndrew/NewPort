@@ -286,3 +286,61 @@ p { text-wrap: pretty; }
   .dd { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .sc, .fr2 { animation: none !important; } .spin { animation: none; } }
+
+/* ---------- four wins: bold, all visible ---------- */
+.four { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tile { position: relative; overflow: hidden; border-radius: 10px; padding: clamp(24px, 2.6vw, 36px); min-height: clamp(320px, 30vw, 400px);
+  display: grid; grid-template-rows: auto auto 1fr auto; gap: 10px; color: #fff; }
+.tile__k { font: 600 11px/1 var(--body); letter-spacing: .16em; text-transform: uppercase; opacity: .75; }
+.tile__h { margin: 0; font: 500 clamp(24px, 2.3vw, 34px)/1.08 var(--display); letter-spacing: -.025em; max-width: 14ch; }
+.tile__viz { align-self: center; justify-self: center; margin-top: 10px; }
+.tile__f { font-size: 14px; opacity: .85; }
+.tile__f s { opacity: .6; } .tile__f b { font-weight: 600; }
+.t-cust { background: radial-gradient(120% 100% at 0% 0%, #ef4a40 0%, #d42b2b 45%, #a3161c 100%); }
+.t-biz  { background: radial-gradient(120% 100% at 100% 0%, #24465f 0%, #12293b 55%, #0a1a27 100%); }
+.t-eng  { background: radial-gradient(120% 100% at 0% 100%, #2a95d1 0%, #0f6fa8 50%, #0a4f7a 100%); }
+.t-des  { background: radial-gradient(120% 100% at 100% 100%, #2b2a27 0%, #191816 60%, #0f0e0d 100%); }
+
+/* customers */
+.t-cust .frames { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; }
+.t-cust .fr2 { padding: 14px 8px 16px; gap: 10px; box-shadow: 0 20px 30px -18px rgba(60, 0, 0, .6); }
+.t-cust .fr2::before { margin-bottom: 18px; }
+.t-cust .q { font-size: 12px; padding: 9px 10px; }
+/* business */
+.t-biz .road { width: 100%; }
+.t-biz .road > div { padding: 14px 16px; font-size: 14px; }
+.t-biz .road__now { background: #ffd447; color: #1a1606; box-shadow: none; }
+.t-biz .road__now b { color: #1a1606; }
+.t-biz .road__later { border-color: rgba(255, 255, 255, .35); color: rgba(255, 255, 255, .8); }
+.t-biz .road__later b { color: rgba(255, 255, 255, .6); }
+/* engineers */
+.eng { display: grid; justify-items: center; gap: 18px; }
+.t-eng .q { background: #fff; color: #0f6fa8; box-shadow: 0 16px 30px -14px rgba(0, 20, 40, .6); font-size: 17px; min-width: 170px; min-height: 52px; }
+.t-eng .s-hover { background: #dff1fb !important; }
+.t-eng .s-focus { outline: 3px solid #ffd447; outline-offset: 4px; }
+.t-eng .s-disabled { background: rgba(255, 255, 255, .25) !important; color: rgba(255, 255, 255, .6) !important; }
+.t-eng .spin { border-color: rgba(15, 111, 168, .3); border-top-color: #0f6fa8; }
+.eng .names span { background: rgba(255, 255, 255, .14); color: rgba(255, 255, 255, .75); }
+.eng[data-s="0"] .s-default, .eng[data-s="1"] .s-hover, .eng[data-s="2"] .s-focus, .eng[data-s="3"] .s-disabled, .eng[data-s="4"] .s-loading { opacity: 1; }
+.eng[data-s="0"] .names span:nth-child(1), .eng[data-s="1"] .names span:nth-child(2), .eng[data-s="2"] .names span:nth-child(3),
+.eng[data-s="3"] .names span:nth-child(4), .eng[data-s="4"] .names span:nth-child(5) { background: #fff; color: #0f6fa8; }
+.states2 .q { transition: opacity .25s; }
+/* designers */
+.t-des .dd { width: 100%; grid-template-columns: 1fr 1fr; gap: 10px; }
+.t-des .dd > div { padding: 22px 10px 16px; background: rgba(255, 255, 255, .06); box-shadow: none; border: 1px solid rgba(255, 255, 255, .1); }
+.t-des .dd__do { border-color: rgba(52, 211, 120, .5) !important; }
+.t-des .dd__do span { color: #5be39a; } .t-des .dd__dont span { color: #ff8a80; }
+.t-des .q { font-size: 13px; padding: 11px 14px; min-width: 0; }
+.t-des .dd__dont::after { top: 40px; background: #ff8a80; }
+
+/* entrance */
+.js .four .tile { opacity: 0; transform: translateY(26px) scale(.98); transition: opacity .8s var(--ease), transform 1s var(--ease); }
+.js .four.is-in .tile { opacity: 1; transform: none; }
+.js .four.is-in .tile:nth-child(2) { transition-delay: .08s; } .js .four.is-in .tile:nth-child(3) { transition-delay: .16s; } .js .four.is-in .tile:nth-child(4) { transition-delay: .24s; }
+.coda { padding-top: clamp(48px, 6vw, 80px); }
+
+@media (max-width: 860px) {
+  .four { grid-template-columns: 1fr; }
+  .tile { min-height: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .js .four .tile { opacity: 1; transform: none; transition: none; } }
