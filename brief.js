@@ -19,6 +19,7 @@
     const vh = innerHeight;
     let cur = -1;
     beats.forEach(b => { const r = b.getBoundingClientRect(); if (r.top < vh * .6) cur = stages.findIndex(s => s.dataset.for === b.dataset.stage); });
+    if (scrollY + vh >= document.documentElement.scrollHeight - 4) cur = stages.length - 1;   // at the bottom, the last stage is the one you're on
     stages.forEach((s, i) => { s.classList.toggle('is-on', i === cur); s.classList.toggle('is-done', i < cur); });
     if (reduced) return;
     wins.forEach(img => { const r = img.parentElement.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) return;
