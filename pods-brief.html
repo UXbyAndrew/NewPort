@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://api.fontshare.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=chillax@400,500&display=swap" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="brief.css?v=3">
+  <link rel="stylesheet" href="brief.css?v=4">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -81,28 +81,47 @@
       </figure>
 
       <div class="txt" data-stage="return">
-        <p class="lead">Four weeks later, three product areas spoke one language.</p>
-        <p>Reviews got faster, the documentation doubled as onboarding for new designers, and the meeting that used to eat an hour got a lot shorter.</p>
+        <p class="lead">Consistency stopped depending on who touched the file last.</p>
+        <p>Four weeks in, three product areas spoke one language, and everyone who touched it got something back.</p>
       </div>
 
-      <!-- the payoff: the handoff meeting shrinks -->
-      <figure class="panel panel--sand cal" data-cal aria-label="Handoff walkthroughs went from over an hour to 15 to 20 minute implementation conversations">
-        <div class="cal__card">
-          <div class="cal__head"><span>Thu</span><b>Handoff</b></div>
-          <div class="cal__grid">
-            <span class="cal__t" style="--r:0">10:00</span><span class="cal__t" style="--r:1">10:15</span><span class="cal__t" style="--r:2">10:30</span><span class="cal__t" style="--r:3">10:45</span><span class="cal__t" style="--r:4">11:00</span>
-            <div class="cal__ev" aria-hidden="true">
-              <b class="cal__a">Handoff walkthrough</b><b class="cal__b">Implementation chat</b>
-              <span class="cal__dur"><span class="cal__a">60+ min</span><span class="cal__b">15–20 min</span></span>
+      <!-- the payoff: value for everyone who touches the system -->
+      <figure class="panel panel--sand value" data-value aria-label="What the design system gave customers, the business, engineers and designers">
+        <div class="vgrid">
+          <article class="vc">
+            <p class="vc__k">Customers</p>
+            <p class="vc__h">One PODS, start to finish.</p>
+            <div class="vc__viz viz-cust" aria-hidden="true">
+              <span><small>Discovery</small><i>Get a quote</i></span><span><small>Booking</small><i>Get a quote</i></span><span><small>Post‑Booking</small><i>Get a quote</i></span>
             </div>
-          </div>
+          </article>
+          <article class="vc">
+            <p class="vc__k">Business</p>
+            <p class="vc__h">Consistent, without eating the roadmap.</p>
+            <div class="vc__viz viz-biz" aria-hidden="true">
+              <span class="now"><b>Now</b>Type + colour, everywhere</span><span class="later"><b>Later</b>Components, surface by surface</span>
+            </div>
+          </article>
+          <article class="vc">
+            <p class="vc__k">Engineers</p>
+            <p class="vc__h">Every state defined before the build.</p>
+            <div class="vc__viz viz-eng" aria-hidden="true">
+              <div class="states"><i>Default</i><i>Hover</i><i>Focus</i><i>Disabled</i><i>Loading</i></div>
+              <div class="handoff"><span class="bar"></span><span class="lbl"><b class="ha">Handoff: 60+ min</b><b class="hb">Handoff: 15–20 min</b></span></div>
+            </div>
+          </article>
+          <article class="vc">
+            <p class="vc__k">Designers</p>
+            <p class="vc__h">Do's and don'ts replaced tribal knowledge.</p>
+            <div class="vc__viz viz-des" aria-hidden="true">
+              <span class="do">✓ Red for top‑of‑funnel actions</span><span class="dont">✕ A new red, just for this page</span><span class="ob">The docs double as onboarding</span>
+            </div>
+          </article>
         </div>
       </figure>
 
-
-      <!-- Conversation starters -->
       <div class="coda">
-        <p class="coda__h"><span>One owner.</span> <span>One language.</span> <span>Handoffs under 20 minutes.</span></p>
+        <p class="coda__h"><span>One owner.</span> <span>One language.</span> <span>Consistent by default.</span></p>
       </div>
 
       <section class="ask" data-stage="ask" aria-labelledby="ask-h">
@@ -121,6 +140,6 @@
       </footer>
     </main>
   </div>
-  <script src="brief.js?v=3" defer></script>
+  <script src="brief.js?v=4" defer></script>
 </body>
 </html>

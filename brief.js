@@ -9,7 +9,7 @@
   const stages = [...document.querySelectorAll('.stages li')];
   const beats = [...document.querySelectorAll('[data-stage]')];
   // the handoff meeting shrinks once it's been on screen for a moment
-  const cal = document.querySelector('[data-cal]');
+  const cal = document.querySelector('[data-value]');
   if (cal) new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { setTimeout(() => cal.classList.add('is-done'), reduced ? 0 : 900); o.disconnect(); } }), { threshold: .6 }).observe(cal);
   // slow camera pan on the cropped screenshots
   const wins = [...document.querySelectorAll('.win img')];
