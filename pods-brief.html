@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>PODS Design System — Andrew Arquines</title>
+  <meta name="description" content="A design system that existed on paper, until it had an owner.">
+  <meta name="theme-color" content="#f2f0eb">
+  <link rel="icon" href="assets/img/memoji.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=chillax@400,500&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="brief.css?v=0">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+  <div class="brief">
+    <!-- Left: sticky identity -->
+    <aside class="side">
+      <a class="close" href="index.html#work" aria-label="Close and go back to the work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
+      <div class="side__id">
+        <h1 class="name"><span class="mark" aria-hidden="true"></span>PODS Design System</h1>
+        <p class="pitch">A design system that existed on paper, until it had an owner.</p>
+        <dl class="facts">
+          <div><dt>Field</dt><dd>Design systems</dd></div>
+          <div><dt>Role</dt><dd>Senior UX Designer</dd></div>
+          <div><dt>Timeline</dt><dd>4 weeks</dd></div>
+          <div><dt>Year</dt><dd>2026</dd></div>
+        </dl>
+      </div>
+    </aside>
+
+    <!-- Right: the story, mostly pictures -->
+    <main class="story">
+      <!-- 1 · The ordinary world: same button, different every time -->
+      <figure class="panel panel--red chaos" aria-label="The same Get a quote button, styled a dozen different ways">
+        <span style="--x:8%;--y:14%;--r:-4deg" class="b b1">Get a quote</span>
+        <span style="--x:46%;--y:9%;--r:3deg" class="b b2">GET A QUOTE</span>
+        <span style="--x:70%;--y:24%;--r:-2deg" class="b b3">Get a Quote →</span>
+        <span style="--x:18%;--y:36%;--r:2deg" class="b b4">Request a quote</span>
+        <span style="--x:52%;--y:40%;--r:-5deg" class="b b5">Get quote</span>
+        <span style="--x:6%;--y:60%;--r:-1deg" class="b b6">GET QUOTE ›</span>
+        <span style="--x:38%;--y:66%;--r:4deg" class="b b7">Get A Quote</span>
+        <span style="--x:68%;--y:58%;--r:-3deg" class="b b8">Quote</span>
+        <span style="--x:24%;--y:82%;--r:-2deg" class="b b9">Get a quote →</span>
+        <span style="--x:60%;--y:80%;--r:2deg" class="b b10">Get a quote</span>
+      </figure>
+
+      <div class="txt">
+        <p class="lead">PODS had a design system. On paper.</p>
+        <p>In practice there were four design teams, each with its own type set and its own rules, and more than 800 colours between them. The same button showed up a dozen different ways. Engineers filled the gaps, handoffs ran past an hour, and consistency depended on whoever touched the file last.</p>
+      </div>
+
+      <figure class="panel panel--sand shot">
+        <img src="assets/img/work-pods.webp" alt="Laptop showing the PODS design system documentation" width="1600" height="1200" loading="lazy">
+      </figure>
+
+      <div class="txt">
+        <p>Everyone expected me to start with components. I started with who owns what. Before touching a single button, I put tech leads, PMs, engineers and designers in one room. Discovery design took ownership of the system's direction, engineering became the implementation partner, and Booking and Post‑Booking brought real needs and QA.</p>
+      </div>
+
+      <figure class="panel panel--blue crop crop--color" aria-label="The PODS colour palette, with four teams' cursors moving across it">
+        <div class="win" style="--w:230%;--tx:-18%;--ty:-28%"><img src="assets/img/pods/full-color.webp" alt="" width="3033" height="1910" loading="lazy"></div>
+        <span class="cur cur--a" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M1 1l13 5-6 2-2 6z"/></svg><b>Discovery</b></span>
+        <span class="cur cur--b" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M1 1l13 5-6 2-2 6z"/></svg><b>Engineering</b></span>
+        <span class="cur cur--c" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M1 1l13 5-6 2-2 6z"/></svg><b>Booking</b></span>
+        <span class="cur cur--d" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M1 1l13 5-6 2-2 6z"/></svg><b>Post‑Booking</b></span>
+      </figure>
+
+      <div class="txt">
+        <p>The hardest conversation wasn't about design. Product worried that renaming everything would pull engineers off the roadmap. So we didn't ship it all at once: type and colour went everywhere straight away, and components followed as each surface came up for redesign. Consistency, without eating engineering hours.</p>
+      </div>
+
+      <figure class="panel panel--red crop crop--buttons">
+        <div class="win" style="--w:190%;--tx:-12%;--ty:-14%"><img src="assets/img/pods/full-buttons.webp" alt="Every button style, size and state in one matrix" width="2341" height="1449" loading="lazy"></div>
+      </figure>
+
+      <figure class="panel panel--sand resolved" aria-label="One Get a quote button, the same in all three product areas">
+        <div class="trio">
+          <div><small>Discovery</small><span class="b b-one">Get a quote</span></div>
+          <div><small>Booking</small><span class="b b-one">Get a quote</span></div>
+          <div><small>Post‑Booking</small><span class="b b-one">Get a quote</span></div>
+        </div>
+      </figure>
+
+      <div class="txt">
+        <p>Four weeks later, three product areas spoke one language. Hour‑long handoff walkthroughs became 15–20 minute implementation conversations, and the documentation doubled as onboarding for new designers.</p>
+      </div>
+
+      <figure class="panel panel--blue crop crop--docs">
+        <div class="win" style="--w:210%;--tx:-40%;--ty:-6%"><img src="assets/img/pods/full-docs.webp" alt="Button guidelines: types, usage, do's and don'ts" width="2816" height="1200" loading="lazy"></div>
+      </figure>
+
+      <!-- Conversation starters -->
+      <section class="ask" aria-labelledby="ask-h">
+        <h2 id="ask-h">Ask me about</h2>
+        <ul>
+          <li>How you get four teams to give up their own rules</li>
+          <li>What we deliberately didn't ship, and why</li>
+          <li>Turning 800+ colours into seven ramps</li>
+          <li>What I'd do differently with more than four weeks</li>
+        </ul>
+      </section>
+
+      <footer class="end">
+        <a class="next" href="pods-pre-quote.html">next: pods pre‑quote <span aria-hidden="true">→</span></a>
+        <p>Want the full story? <a href="pods-design-system.html">Read the full case study</a> or <a href="mailto:uxbyandrew@yahoo.com">email me</a>.</p>
+      </footer>
+    </main>
+  </div>
+  <script src="brief.js?v=0" defer></script>
+</body>
+</html>
