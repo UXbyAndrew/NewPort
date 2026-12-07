@@ -1,37 +1,27 @@
-/* Pre-Quote brief: the homepage toggle, the looping path, the shifts reveal. */
+/* Pre-Quote brief: the chart plays itself, the flow draws and traces the loop, the hops step in. */
 (() => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const watch = (el, fn, threshold = .4) => el && new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { fn(); o.disconnect(); } }), { threshold }).observe(el);
+  const watch = (el, fn, threshold = .45) => el && new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { fn(); o.disconnect(); } }), { threshold }).observe(el);
 
-  // exhibit A: bars grow in; one button takes the homepage off the scale
+  // exhibit A: bars grow, then the homepage drops off the scale on its own; a switch to flip back and forth
   const bars = document.querySelector('[data-bars]');
   if (bars) {
-    watch(bars, () => bars.classList.add('is-in'));
-    const tog = bars.querySelector('[data-tog]'), note = bars.querySelector('[data-note]');
-    tog.addEventListener('click', () => {
-      const off = bars.classList.toggle('is-off');
-      tog.setAttribute('aria-pressed', off);
-      tog.textContent = off ? 'Show the homepage' : 'Hide the homepage';
-      note.textContent = off ? 'Without it, a tight cluster appears: services, the calculator, costs, sizes.' : 'The homepage dwarfs everything.';
-    });
+    const btns = [...bars.querySelectorAll('[data-view]')], note = bars.querySelector('[data-note]');
+    let touched = false;
+    const set = off => {
+      bars.classList.toggle('is-off', off);
+      btns.forEach(b => { const on = (b.dataset.view === 'off') === off; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on); });
+      note.textContent = off ? 'Take it off the scale, and a tight cluster appears: services, the calculator, costs, sizes.' : 'The homepage dwarfs everything…';
+    };
+    btns.forEach(b => b.addEventListener('click', () => { touched = true; set(b.dataset.view === 'off'); }));
+    watch(bars, () => { bars.classList.add('is-in'); if (!touched) setTimeout(() => { if (!touched) set(true); }, reduced ? 0 : 2600); });
   }
 
-  // the loop: walk the path once, ticking a question off at each meaningful hop
-  const loop = document.querySelector('[data-loop]');
-  if (loop) {
-    const steps = [...loop.querySelectorAll('.loop__path li')], qs = [...loop.querySelectorAll('.loop__qs li')];
-    const finish = () => { steps.forEach(s => s.classList.add('is-past')); steps[steps.length - 1].classList.add('is-on'); qs.forEach(q => q.classList.add('is-done')); loop.classList.add('is-done'); };
-    watch(loop, () => {
-      if (reduced) { finish(); return; }
-      steps.forEach((s, i) => setTimeout(() => {
-        steps.forEach((x, k) => { x.classList.toggle('is-on', k === i); x.classList.toggle('is-past', k < i); });
-        if (s.dataset.q) qs[+s.dataset.q].classList.add('is-done');
-        if (i === steps.length - 1) setTimeout(() => loop.classList.add('is-done'), 500);
-      }, 400 + i * 750));
-    }, .55);
-  }
+  // exhibit B: links draw in, then the loop lights up
+  const flow = document.querySelector('[data-flow]');
+  watch(flow, () => { flow.classList.add('is-in'); setTimeout(() => flow.classList.add('is-loop'), reduced ? 0 : 2100); });
 
-  // shifts: rise in together
-  const shifts = document.querySelector('[data-shifts]');
-  watch(shifts, () => shifts.classList.add('is-in'), .15);
+  // the hops step in, one page at a time
+  const hops = document.querySelector('[data-hops]');
+  watch(hops, () => hops.classList.add('is-in'), .4);
 })();
