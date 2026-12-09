@@ -19,9 +19,11 @@
   });
 })();
 
-// hero: the laptop opens once when it first comes into view, then rests on its last frame (poster shows it for reduced motion)
+// hero: the laptop opens once, then its screen loops the menu walkthrough; paused while off screen.
+// Reduced motion: no autoplay, the poster shows the open laptop with the site on screen.
 document.querySelectorAll('.hero-vid').forEach(v => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { v.play().catch(() => {}); io.disconnect(); } }), { threshold: .4 });
-  io.observe(v);
+  const LOOP_FROM = 5.3; // seconds: the end of the opening, where the screen recording starts
+  v.addEventListener('ended', () => { v.currentTime = LOOP_FROM; v.play().catch(() => {}); });
+  new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }), { threshold: .4 }).observe(v);
 });
