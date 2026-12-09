@@ -46,7 +46,7 @@
 /* B: two bars on one scale. Products above the fold vs share of sales, with the fold marked */
 .cat { padding-bottom: 34px !important; }
 .cb__h { font: 500 clamp(20px, 2.6vw, 30px)/1.15 var(--display); color: var(--dd-ink); margin: 4px 0 clamp(20px, 3vw, 32px); }
-.cb { --k: 16.5em; --v: 3.4em; font-size: clamp(12px, 1.3vw, 14px); }
+.cb { --k: 9em; --v: 3.4em; font-size: clamp(12px, 1.3vw, 14px); }
 .cb__row { display: grid; grid-template-columns: var(--k) 1fr var(--v); align-items: center; gap: 12px; color: #6b7480; }
 .cb__bar { position: relative; display: flex; height: clamp(22px, 3vw, 34px); border-radius: 3px; }
 .cb__s { background: #e6ebf0; } .cb__s:first-child { border-radius: 3px 0 0 3px; } .cb__s:nth-child(2) { border-radius: 0 3px 3px 0; }
