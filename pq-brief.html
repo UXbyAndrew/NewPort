@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Open+Sans:wght@400;600&display=swap" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=chillax@400,500&display=swap" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="brief.css?v=15">
-  <link rel="stylesheet" href="pq-brief.css?v=14">
+  <link rel="stylesheet" href="pq-brief.css?v=15">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -101,17 +101,27 @@
 
       <div class="txt" data-stage="ordeal">
         <p class="lead">The site made every check a round trip.</p>
-        <p>24 moderated interviews gave me the why. I synthesized them with ChatGPT and Claude and vetted every insight against the behavioral data. The questions were fair. The answers were scattered, and the words got in the way.</p>
+        <p>24 moderated interviews gave me the why. I synthesized them with ChatGPT and Claude and vetted every insight against the behavioral data. The answers were scattered across the site, and the words themselves got in the way.</p>
       </div>
 
-      <blockquote class="voice">
-        <p>“When you say ‘delivered,’ I don't know if you mean delivered to my house now or delivered to the final place later.”</p>
-        <ul aria-label="From 24 interviews">
-          <li><b>88%</b>confused by delivery wording</li>
-          <li><b>0/24</b>understood “redelivery”</li>
-          <li><b>71%</b>misread “when do you want your container delivered?”</li>
-        </ul>
-      </blockquote>
+      <figure class="shot shot--v">
+        <div class="panel img"><div class="ddg ddg--voice">
+          <div class="ddg__head"><span class="ddg__pill"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3h10v7H7l-3 3v-3H3z"/></svg>Interview synthesis</span><span class="ddg__range"><b>24</b>Moderated sessions</span></div>
+          <blockquote class="voice"><p>“When you say ‘delivered,’ I don't know if you mean delivered to my house now or delivered to the final place later.”</p></blockquote>
+          <ul class="voice__n" aria-label="From 24 interviews">
+            <li style="--i:0"><b>88%</b>confused by delivery wording</li>
+            <li style="--i:1"><b>0/24</b>understood “redelivery”</li>
+            <li style="--i:2"><b>71%</b>misread “when do you want your container delivered?”</li>
+          </ul>
+          <span class="src src--plain">Source · 24 interviews</span>
+        </div></div>
+        <figcaption><b>Exhibit C</b> One line from 24 interviews, and how widely it was shared.</figcaption>
+      </figure>
+
+      <div class="txt">
+        <p class="lead">Customers weren't price‑averse. They were ambiguity‑averse.</p>
+        <p>Datadog put a number on it. Quotes started on pages that leave cost unexplained progressed about ten points less often than quotes started where the context was richest.</p>
+      </div>
 
       <figure class="shot shot--a shot--c">
         <div class="panel img"><div class="ddg" role="img" aria-label="Datadog: quote start to quote retrieval by page, desktop, 30 days. Homepage 54.2%, calculator 53.2%, storage solutions 52.1%, container sizes 51.3%, moving services 44.6%, storage costs 44.4%, moving costs 41.8%">
@@ -121,17 +131,12 @@
           <span class="ddg__key" aria-hidden="true"><i></i>Cost &amp; moving‑intent pages</span>
           <span class="src">Source · Datadog</span>
         </div></div>
-        <figcaption><b>Exhibit C</b> The cost of ambiguity. Pages that leave cost unexplained stall in the low 40s; the pages that give the most context clear 51–54%.</figcaption>
+        <figcaption><b>Exhibit D</b> The cost of ambiguity. Pages that leave cost unexplained stall in the low 40s; the pages that give the most context clear 51–54%.</figcaption>
       </figure>
-
-      <div class="txt">
-        <p class="lead">Customers weren't price‑averse. They were ambiguity‑averse.</p>
-        <p>The obvious fix was a funnel: fewer choices, one path, push to quote. The evidence said no. Every interviewee treated the quote as exploratory, and most feared committing too early. Forcing a path would raise the exact risk they were trying to lower.</p>
-      </div>
 
       <div class="txt" data-stage="return">
         <p class="lead">So I didn't force a funnel. I shortened the loop.</p>
-        <p>Four menus with deep dropdowns became three destinations, each answering how it works, what size, what drives the cost and how flexible it is, in one place. And the bar itself was rebuilt around the intents people arrive with.</p>
+        <p>A funnel was the obvious fix, and the evidence ruled it out: every interviewee treated the quote as exploratory, and most feared committing too early. So four menus with deep dropdowns became three destinations, each answering how it works, what size, what drives the cost and how flexible it is, in one place. Then I rebuilt the bar itself around the intents people arrive with.</p>
       </div>
 
       <figure class="shot shot--d">
@@ -169,7 +174,7 @@
             <li style="--i:3"><b>I want to act.</b>Log in, talk to a person, get a quote</li>
           </ol>
         </div></div>
-        <figcaption><b>Exhibit D</b> One bar, four jobs. Each zone answers an intent customers arrive with, so the next answer is one step away, not a lap of the site.</figcaption>
+        <figcaption><b>Exhibit E</b> One bar, four jobs. Each zone answers an intent customers arrive with, so the next answer is one step away, not a lap of the site.</figcaption>
       </figure>
 
       <figure class="shot">
@@ -191,10 +196,10 @@
       <section class="ask" data-stage="ask" aria-labelledby="ask-h">
         <h2 id="ask-h">That's the short version. Pick a thread:</h2>
         <ul>
-          <li><a href="mailto:uxbyandrew@yahoo.com?subject=PODS%20pre-quote%3A%20Why%20I%20didn%27t%20build%20a%20funnel">Why I didn't build a funnel</a></li>
-          <li><a href="mailto:uxbyandrew@yahoo.com?subject=PODS%20pre-quote%3A%20Why%20I%20didn%27t%20trust%20the%20bounce%20rate">Why I didn't trust the bounce rate</a></li>
-          <li><a href="mailto:uxbyandrew@yahoo.com?subject=PODS%20pre-quote%3A%20Talk%20with%20an%20expert">21 of 24 thought “Talk with an expert” meant a bot</a></li>
-          <li><a href="mailto:uxbyandrew@yahoo.com?subject=PODS%20pre-quote%3A%20Segmenting%20by%20mindset">Segmenting by mindset, not by label</a></li>
+          <li><a href="mailto:uxbyandrew@yahoo.com?subject=PODS%20pre-quote%3A%20Why%20I%20talked%20the%20team%20out%20of%20a%20funnel">Why I talked the team out of a funnel</a></li>
+          <li><a href="mailto:uxbyandrew@yahoo.com?subject=PODS%20pre-quote%3A%20Showing%20cost%20drivers%20without%20a%20price">Showing what drives the cost when you can't show the price</a></li>
+          <li><a href="mailto:uxbyandrew@yahoo.com?subject=PODS%20pre-quote%3A%20Bounce%20vs.%20confidence">When the dashboard says bounce and customers say confidence</a></li>
+          <li><a href="mailto:uxbyandrew@yahoo.com?subject=PODS%20pre-quote%3A%20If%20quote%20starts%20go%20down">What I'll do if quote starts go down</a></li>
         </ul>
       </section>
 
