@@ -801,7 +801,7 @@ button { font: inherit; color: inherit; }
    html.is-intro is set in <head> (skipped for reduced motion).
    ========================================================================== */
 .intro { display: none; }
-.is-intro .intro, .intro.is-out { display: block; }
+.is-intro .intro, .intro.is-live, .intro.is-out { display: block; }
 .intro {
   position: absolute; inset: 0; z-index: 2; overflow: hidden; pointer-events: none;
   transition: opacity .8s var(--ease);
