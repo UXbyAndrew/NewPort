@@ -808,6 +808,6 @@ button { font: inherit; color: inherit; }
 }
 .intro.is-out { opacity: 0; }
 .intro__globe { position: absolute; inset: 0; width: 100%; height: 100%; }
-.is-intro .hero [data-intro], .is-intro .crowd { opacity: 0 !important; transition: none !important; }
+.is-intro .hero [data-intro], .is-intro:not(.intro-crowd) .crowd { opacity: 0 !important; transition: none !important; }
 @media (prefers-reduced-motion: reduce) { .intro { display: none !important; } }
 .is-intro .loader { display: none !important; }   /* the globe is the loader */

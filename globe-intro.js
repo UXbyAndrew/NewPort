@@ -24,7 +24,10 @@
     const n = v[0], off = v[1] / 2, la = DATA.lat0 + i * DATA.dlat;
     const land = new Uint8Array(n);
     for (let k = 2; k < v.length; k += 2) land.fill(1, v[k], v[k] + v[k + 1]);
-    for (let j = 0; j < n; j++) { pLat.push(la); pLon.push(-180 + (j + off) * 360 / n); pLand.push(land[j]); }
+    for (let j = 0; j < n; j++) {
+      if (!land[j] && (i % 2 || j % 2)) continue;           // ocean lattice at a quarter density: texture, not load
+      pLat.push(la); pLon.push(-180 + (j + off) * 360 / n); pLand.push(land[j]);
+    }
   });
   const N = pLat.length;
   const sinP = new Float32Array(N), cosP = new Float32Array(N), lam = new Float32Array(N), isLand = Uint8Array.from(pLand);
@@ -33,7 +36,7 @@
 
   /* ---------- Look ---------- */
   const STOPS = [[62, 214, 190], [76, 184, 222], [108, 132, 236]];  // teal → sky → periwinkle, top to bottom
-  const BUCKETS = 24, SPR = 128;
+  const BUCKETS = 16, SPR = 64;
   const mix = (a, b, t) => a.map((v, k) => Math.round(v + (b[k] - v) * t));
   const colorAt = t => t < .5 ? mix(STOPS[0], STOPS[1], t * 2) : mix(STOPS[1], STOPS[2], (t - .5) * 2);
   const hexPath = (g, c, r) => {
@@ -52,8 +55,14 @@
     }
     return c;
   };
-  const LAND = Array.from({ length: BUCKETS }, (_, b) => sprite(`rgb(${colorAt(b / (BUCKETS - 1)).join(',')})`, true));
-  const SEA = sprite('rgba(255,255,255,.55)', false);
+  const FILLS = Array.from({ length: BUCKETS }, (_, b) => `rgb(${colorAt(b / (BUCKETS - 1)).join(',')})`);
+  const LAND = FILLS.map(f => sprite(f, true));
+  // when many dots are on screen they are small: draw them as one batched path per colour (fast);
+  // when few are on screen they are large: draw bevelled sprites (the bevel only reads at size)
+  const HX = [], HY = [];
+  for (let k = 0; k < 6; k++) { const a = Math.PI / 6 + k * Math.PI / 3; HX.push(Math.cos(a)); HY.push(Math.sin(a)); }
+  const qx = Array.from({ length: BUCKETS + 1 }, () => []);   // last list is the ocean lattice
+  const hex = (x, y, r) => { ctx.moveTo(x + r * HX[0], y + r * HY[0]); for (let k = 1; k < 6; k++) ctx.lineTo(x + r * HX[k], y + r * HY[k]); ctx.closePath(); };
 
   // pins in the project colours, all connected to Tampa Bay, where the dive lands
   const HOME = { lat: 27.95, lon: -82.46 };
@@ -87,8 +96,8 @@
   let w = 0, h = 0, dpr = 1;
   const size = () => {
     const r = box.getBoundingClientRect();
-    dpr = Math.min(2, window.devicePixelRatio || 1);
     w = r.width; h = r.height;
+    dpr = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(2.6e6 / Math.max(1, w * h)));   // cap the backing store near 2.6 MP
     canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
   };
   size();
@@ -120,11 +129,14 @@
     const top = cy - R, bot = cy + R;
     const ocean = ctx.createLinearGradient(0, Math.max(top, -h), 0, Math.min(bot, 2 * h));
     ocean.addColorStop(0, '#d6f6ec'); ocean.addColorStop(.55, '#d3ecf6'); ocean.addColorStop(1, '#bcd8fa');
-    ctx.save();
-    ctx.shadowColor = 'rgba(110, 200, 215, .32)'; ctx.shadowBlur = Math.min(90, R * .16);
+    if (R < 2 * Math.max(w, h)) {
+      const g = ctx.createRadialGradient(cx, cy, R * .96, cx, cy, R * 1.12);
+      g.addColorStop(0, 'rgba(110, 200, 215, .28)'); g.addColorStop(1, 'rgba(110, 200, 215, 0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R * 1.12, 0, Math.PI * 2); ctx.fill();
+    }
     ctx.fillStyle = ocean;
-    ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill();
-    ctx.restore();
+    if (R > 3 * Math.max(w, h)) ctx.fillRect(0, 0, w, h);
+    else { ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill(); }
     if (R < 4 * Math.max(w, h)) {
       const rim = ctx.createRadialGradient(cx - R * .25, cy - R * .3, R * .1, cx, cy, R);
       rim.addColorStop(0, 'rgba(255,255,255,.35)'); rim.addColorStop(.75, 'rgba(255,255,255,0)'); rim.addColorStop(1, 'rgba(120,170,230,.18)');
@@ -136,14 +148,16 @@
     const base = SPACING * R * .5 * .94;
     ctx.globalAlpha = 1;
     for (let i = 0; i < N; i++) {
-      const p = project(sinP[i], cosP[i], lam[i]);
-      if (p.z <= .02) continue;
+      const dl = lam[i] - lon0, cl = Math.cos(dl);
+      const pz = s0 * sinP[i] + c0 * cosP[i] * cl;
+      if (pz <= .02) continue;
+      const p = { z: pz, x: cx + R * cosP[i] * Math.sin(dl), y: cy - R * (c0 * sinP[i] - s0 * cosP[i] * cl) };
       let { x, y } = p;
       const land = isLand[i];
       let r = base * (.45 + .55 * Math.sqrt(p.z)) * (land ? 1 : .55);
       if (x < -r * 2 || x > w + r * 2 || y < -r * 2 || y > h + r * 2) continue;
       const dx = x - cx, dy = y - cy, d = Math.hypot(dx, dy) || 1, k = d / maxD;
-      const pop = seg(t, .04 + .5 * k, .6 + .5 * k);
+      const pop = seg(t, .3 * k, .45 + .3 * k);
       if (pop <= 0) continue;
       r *= back(pop);
       if (rp > 0) {
@@ -153,12 +167,27 @@
         r *= (1 + .4 * env * Math.cos(u / WAVE * Math.PI)) * clamp(u / 120 + 1, 0, 1);
         if (r <= .3) continue;
       }
-      if (land) {
-        const b = clamp(Math.round((y - span0) / spanH * (BUCKETS - 1)), 0, BUCKETS - 1);
-        ctx.drawImage(LAND[b], x - r, y - r, r * 2, r * 2);
+      qx[land ? clamp(Math.round((y - span0) / spanH * (BUCKETS - 1)), 0, BUCKETS - 1) : BUCKETS].push(x, y, r);
+    }
+    let landCount = 0;
+    for (let b = 0; b < BUCKETS; b++) landCount += qx[b].length / 3;
+    const sea = qx[BUCKETS];
+    if (sea.length) {
+      ctx.globalAlpha = .28; ctx.fillStyle = '#fff'; ctx.beginPath();
+      for (let k = 0; k < sea.length; k += 3) hex(sea[k], sea[k + 1], sea[k + 2] * .96);
+      ctx.fill(); ctx.globalAlpha = 1; sea.length = 0;
+    }
+    for (let b = 0; b < BUCKETS; b++) {
+      const q = qx[b];
+      if (!q.length) continue;
+      if (landCount > 900) {
+        ctx.fillStyle = FILLS[b]; ctx.beginPath();
+        for (let k = 0; k < q.length; k += 3) hex(q[k], q[k + 1], q[k + 2] * .97);
+        ctx.fill();
       } else {
-        ctx.globalAlpha = .5; ctx.drawImage(SEA, x - r, y - r, r * 2, r * 2); ctx.globalAlpha = 1;
+        for (let k = 0; k < q.length; k += 3) ctx.drawImage(LAND[b], q[k] - q[k + 2], q[k + 1] - q[k + 2], q[k + 2] * 2, q[k + 2] * 2);
       }
+      q.length = 0;
     }
 
     // arcs from each city to Tampa Bay, then the pins themselves
@@ -228,20 +257,24 @@
   /* ---------- Run ---------- */
   const SKIP = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
   let revealed = false, done = false, t0 = 0;
-  const reveal = () => {                       // crowd and headline start fading in underneath
+  const reveal = () => {                       // the crowd starts fading in under the ripple
     if (revealed) return;
     revealed = true;
-    root.classList.remove('is-intro');
+    root.classList.add('intro-crowd');
+  };
+  const release = () => {                      // headline and copy animate in once the ripple has cleared
+    root.classList.remove('is-intro', 'intro-crowd');
   };
   const cleanup = () => {
     if (done) return;
     done = true;
     SKIP.forEach(e => removeEventListener(e, skip));
     removeEventListener('resize', size);
+    release();
     box.remove();
   };
   const skip = () => {
-    reveal();
+    reveal(); release();
     box.classList.add('is-out');
     setTimeout(cleanup, 900);
     done = done || false;
