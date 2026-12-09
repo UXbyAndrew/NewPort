@@ -57,3 +57,65 @@
 }
 .story .shot .img { padding: clamp(32px, 6vw, 80px); }
 .story .shot .crop .win { width: 84%; height: 80%; }
+
+/* ---------- Datadog-styled exhibits (A: top list, B: pathing) ---------- */
+.ddg { --dd-ink: #1d2a3a; --dd-mute: #8a94a3; --dd-bar: #c3dff9; --dd-blue: #1f43d6;
+  position: relative; width: 100%; background: #fff; border-radius: 12px; padding: clamp(14px, 2.4vw, 26px) clamp(14px, 2.6vw, 30px) 34px;
+  font-family: "Open Sans", "Segoe UI", system-ui, sans-serif; color: var(--dd-ink); text-align: left;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .9), 0 0 0 12px rgba(255, 255, 255, .38), 0 0 0 13px rgba(255, 255, 255, .7), 0 40px 70px -30px rgba(20, 70, 110, .45); }
+.ddg__head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: clamp(14px, 2vw, 22px); font-size: 13px; }
+.ddg__pill { display: inline-flex; align-items: center; gap: 7px; padding: 6px 11px; border: 1px solid #dfe3e8; border-radius: 4px; }
+.ddg__pill svg { width: 14px; height: 14px; fill: none; stroke: #5b3fd6; stroke-width: 1.8; stroke-linecap: round; }
+.ddg__range { display: inline-flex; align-items: center; gap: 8px; padding: 5px 10px 5px 5px; border: 1px solid #dfe3e8; border-radius: 4px; }
+.ddg__range b { font-weight: 400; color: var(--dd-mute); background: #eef1f4; border-radius: 3px; padding: 1px 7px; }
+.ddg__list { list-style: none; margin: 0 0 0 18px; padding: 0; display: grid; gap: clamp(4px, .6vw, 7px); }
+.ddg__list li { display: grid; grid-template-columns: 4.6em 1fr; align-items: center; gap: 10px; font-size: clamp(11px, 1.35vw, 16px); }
+.ddg__n { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+.ddg__t { position: relative; display: flex; align-items: center; min-height: clamp(22px, 2.9vw, 34px); padding-left: 8px; min-width: 0; }
+.ddg__t i { position: absolute; inset: 0 auto 0 0; width: calc(var(--v) * 100%); min-width: 3px; background: var(--dd-bar); transform-origin: left; }
+.ddg__t span { position: relative; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ddg__axis { position: absolute; left: clamp(6px, 1.2vw, 12px); bottom: 50px; writing-mode: vertical-rl; transform: rotate(180deg); font-size: 10px; color: var(--dd-mute); }
+.src { position: absolute; right: 14px; bottom: 11px; font: 500 10px/1 var(--body, system-ui); letter-spacing: .08em; text-transform: uppercase; color: #9aa3ae; }
+.src::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 6px; border-radius: 50%; background: #632ca6; vertical-align: 1px; opacity: .8; }
+
+/* A: bars grow from the left, one after another; paths and values follow */
+.js .shot--a .ddg__t i { transform: scaleX(0); transition: transform 1.1s cubic-bezier(.2, .7, .1, 1) calc(.35s + var(--i) * .09s); }
+.js .shot--a .ddg__n, .js .shot--a .ddg__t span { opacity: 0; transition: opacity .6s ease calc(.55s + var(--i) * .09s); }
+.js .shot--a.is-in .ddg__t i { transform: none; }
+.js .shot--a.is-in .ddg__n, .js .shot--a.is-in .ddg__t span { opacity: 1; }
+
+/* B: pathing redrawn; flows wash in column by column, the anchoring loop lands last */
+.ddg--paths { padding: clamp(12px, 2vw, 22px) clamp(10px, 2vw, 22px) 34px; }
+.ddg__scroll { overflow-x: auto; scrollbar-width: thin; }
+.paths { display: block; width: 100%; min-width: 640px; height: auto; }
+.paths text { font-family: inherit; }
+.paths .ct { font-size: 17px; font-weight: 600; fill: var(--dd-ink); }
+.paths .cs { font-size: 13px; fill: var(--dd-mute); }
+.paths .rule { stroke: #edf0f3; stroke-width: 1; }
+.paths .fl { fill: #b9d4f5; opacity: .32; }
+.paths .fl--hi { fill: #4a6ae4; opacity: .3; }
+.paths .nd rect { fill: #a9d2f8; }
+.paths .nd--o rect { fill: #c7ccdd; }
+.paths .nd--hi rect, .paths .nd--a rect { fill: var(--dd-blue); }
+.paths .lbl { font-size: 13.5px; font-weight: 600; fill: var(--dd-ink); }
+.paths .lbl--a { font-size: 21px; }
+.paths .num { font-size: 12.5px; fill: var(--dd-mute); }
+.paths .nd--a .num { font-size: 14px; }
+.paths .call text { font-size: 12.5px; font-style: italic; fill: var(--dd-blue); }
+.js .shot--b .fl, .js .shot--b .nd, .js .shot--b .col, .js .shot--b .call { opacity: 0; transition: opacity 1s ease calc(.3s + var(--d) * .45s); }
+.js .shot--b .nd rect { transform-box: fill-box; transform-origin: top; transform: scaleY(0); transition: transform 1s cubic-bezier(.2, .7, .1, 1) calc(.2s + var(--d) * .45s); }
+.js .shot--b .call { transition-delay: 2.2s; }
+.js .shot--b.is-in .col, .js .shot--b.is-in .nd, .js .shot--b.is-in .call { opacity: 1; }
+.js .shot--b.is-in .fl { opacity: .32; }
+.js .shot--b.is-in .fl--hi { opacity: .3; animation: hi 1.8s ease 2s both; }
+.js .shot--b.is-in .nd rect { transform: none; }
+@keyframes hi { 0% { opacity: .3; } 45% { opacity: .6; } 100% { opacity: .5; } }
+.story .shot--a .img, .story .shot--b .img { padding: clamp(28px, 5.5vw, 72px); }
+@media (prefers-reduced-motion: reduce) {
+  .js .shot--a .ddg__t i, .js .shot--b .nd rect { transform: none; transition: none; }
+  .js .shot--a .ddg__n, .js .shot--a .ddg__t span, .js .shot--b .fl, .js .shot--b .nd, .js .shot--b .col, .js .shot--b .call { opacity: 1; transition: none; animation: none; }
+}
+@container story (max-width: 640px) {
+  .ddg__scroll { -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
+  .ddg__scroll.is-end { -webkit-mask-image: none; mask-image: none; }
+}
