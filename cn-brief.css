@@ -5,7 +5,7 @@
 
 /* images: phones stay a sensible size, the wide flow gets the room */
 .story .shot--pair .img img { max-width: 620px; margin-inline: auto; }
-.story .shot--hero .img img { background: #000; }
+.story .shot--hero .hero-vid { display: block; width: 100%; height: auto; border-radius: 12px; background: #f5f5f5; }
 .story .shot--wide .img { padding: clamp(24px, 4.5vw, 60px) clamp(16px, 3.5vw, 48px); }
 .story .shot--video .img video { display: block; width: 100%; height: auto; border-radius: 12px; background: #fff;
   box-shadow: 0 0 0 1px rgba(255, 255, 255, .9), 0 0 0 12px rgba(255, 255, 255, .38), 0 0 0 13px rgba(255, 255, 255, .7), 0 40px 70px -30px rgba(20, 70, 110, .45); }
@@ -80,12 +80,19 @@
 
 /* C: principles as an exhibit, each tied to the decision it settled */
 .pr__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid #edf0f3; }
-.pr__list li { display: grid; align-content: start; gap: 8px; padding: clamp(16px, 2.4vw, 26px) clamp(12px, 2vw, 22px) 6px 0; }
+.pr__list li { display: flex; flex-direction: column; gap: 8px; padding: clamp(16px, 2.4vw, 26px) clamp(12px, 2vw, 22px) 6px 0; }
 .pr__list li + li { padding-left: clamp(12px, 2vw, 22px); border-left: 1px solid #edf0f3; }
 .pr__n { font: 600 12px/1 "Open Sans", system-ui, sans-serif; letter-spacing: .1em; color: var(--cirkul); }
 .pr__list b { font: 500 clamp(20px, 2.3vw, 30px)/1.1 var(--display); color: var(--dd-ink); letter-spacing: -.01em; }
 .pr__d { font-size: 13.5px; line-height: 1.45; color: #6b7480; }
-.pr__to { margin-top: 6px; padding-top: 10px; border-top: 1px dashed #dfe3e8; font-size: 12.5px; font-weight: 600; color: var(--dd-ink); }
+.pr__to { margin-top: auto; padding-top: 10px; border-top: 1px dashed #dfe3e8; font-size: 12.5px; font-weight: 600; color: var(--dd-ink); }
+@supports (grid-template-rows: subgrid) {
+  @container story (min-width: 621px) {
+    .pr__list { grid-template-rows: repeat(4, auto); row-gap: 0; }
+    .pr__list li { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 8px; }
+    .pr__list .pr__to { align-self: start; margin-top: 6px; }
+  }
+}
 @container story (max-width: 620px) { .pr__list { grid-template-columns: 1fr; } .pr__list li + li { padding-left: 0; border-left: 0; border-top: 1px solid #edf0f3; } .pr__list li { padding-right: 0; } }
 .js .shot--pr .pr__list li { opacity: 0; transform: translateY(10px); transition: opacity .7s ease calc(.4s + var(--i) * .3s), transform .9s var(--soft) calc(.4s + var(--i) * .3s); }
 .js .shot--pr .pr__to { opacity: 0; transition: opacity .7s ease calc(1.6s + var(--i) * .3s); }

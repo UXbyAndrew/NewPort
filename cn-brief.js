@@ -18,3 +18,10 @@
     new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); }), { threshold: .35 }).observe(v);
   });
 })();
+
+// hero: the laptop opens once when it first comes into view, then rests on its last frame (poster shows it for reduced motion)
+document.querySelectorAll('.hero-vid').forEach(v => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { v.play().catch(() => {}); io.disconnect(); } }), { threshold: .4 });
+  io.observe(v);
+});
