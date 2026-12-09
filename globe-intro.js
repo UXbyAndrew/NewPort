@@ -36,29 +36,10 @@
 
   /* ---------- Look ---------- */
   const STOPS = [[62, 214, 190], [76, 184, 222], [108, 132, 236]];  // teal → sky → periwinkle, top to bottom
-  const BUCKETS = 16, SPR = 64;
+  const BUCKETS = 16;
   const mix = (a, b, t) => a.map((v, k) => Math.round(v + (b[k] - v) * t));
   const colorAt = t => t < .5 ? mix(STOPS[0], STOPS[1], t * 2) : mix(STOPS[1], STOPS[2], (t - .5) * 2);
-  const hexPath = (g, c, r) => {
-    g.beginPath();
-    for (let k = 0; k < 6; k++) { const a = Math.PI / 6 + k * Math.PI / 3; g.lineTo(c + r * Math.cos(a), c + r * Math.sin(a)); }
-    g.closePath();
-  };
-  const sprite = (fill, bevel) => {
-    const c = document.createElement('canvas'); c.width = c.height = SPR;
-    const g = c.getContext('2d'), r = SPR / 2 - 2;
-    hexPath(g, SPR / 2, r); g.fillStyle = fill; g.fill();
-    if (bevel) {   // soft light from the top left, a touch of shade below
-      const sh = g.createLinearGradient(0, 0, SPR * .6, SPR);
-      sh.addColorStop(0, 'rgba(255,255,255,.42)'); sh.addColorStop(.45, 'rgba(255,255,255,.06)'); sh.addColorStop(1, 'rgba(20,40,120,.16)');
-      g.fillStyle = sh; g.fill();
-    }
-    return c;
-  };
   const FILLS = Array.from({ length: BUCKETS }, (_, b) => `rgb(${colorAt(b / (BUCKETS - 1)).join(',')})`);
-  const LAND = FILLS.map(f => sprite(f, true));
-  // when many dots are on screen they are small: draw them as one batched path per colour (fast);
-  // when few are on screen they are large: draw bevelled sprites (the bevel only reads at size)
   const HX = [], HY = [];
   for (let k = 0; k < 6; k++) { const a = Math.PI / 6 + k * Math.PI / 3; HX.push(Math.cos(a)); HY.push(Math.sin(a)); }
   const qx = Array.from({ length: BUCKETS + 1 }, () => []);   // last list is the ocean lattice
@@ -169,26 +150,27 @@
       }
       qx[land ? clamp(Math.round((y - span0) / spanH * (BUCKETS - 1)), 0, BUCKETS - 1) : BUCKETS].push(x, y, r);
     }
-    let landCount = 0;
-    for (let b = 0; b < BUCKETS; b++) landCount += qx[b].length / 3;
     const sea = qx[BUCKETS];
     if (sea.length) {
       ctx.globalAlpha = .28; ctx.fillStyle = '#fff'; ctx.beginPath();
       for (let k = 0; k < sea.length; k += 3) hex(sea[k], sea[k + 1], sea[k + 2] * .96);
       ctx.fill(); ctx.globalAlpha = 1; sea.length = 0;
     }
+    // one drawing method at every size: a batched path per colour, then one soft highlight pass
     for (let b = 0; b < BUCKETS; b++) {
       const q = qx[b];
       if (!q.length) continue;
-      if (landCount > 900) {
-        ctx.fillStyle = FILLS[b]; ctx.beginPath();
-        for (let k = 0; k < q.length; k += 3) hex(q[k], q[k + 1], q[k + 2] * .97);
-        ctx.fill();
-      } else {
-        for (let k = 0; k < q.length; k += 3) ctx.drawImage(LAND[b], q[k] - q[k + 2], q[k + 1] - q[k + 2], q[k + 2] * 2, q[k + 2] * 2);
-      }
+      ctx.fillStyle = FILLS[b]; ctx.beginPath();
+      for (let k = 0; k < q.length; k += 3) hex(q[k], q[k + 1], q[k + 2] * .97);
+      ctx.fill();
+    }
+    ctx.fillStyle = 'rgba(255,255,255,.2)'; ctx.beginPath();
+    for (let b = 0; b < BUCKETS; b++) {
+      const q = qx[b];
+      for (let k = 0; k < q.length; k += 3) hex(q[k] - q[k + 2] * .16, q[k + 1] - q[k + 2] * .18, q[k + 2] * .55);
       q.length = 0;
     }
+    ctx.fill();
 
     // arcs from each city to Tampa Bay, then the pins themselves
     const fade = 1 - seg(t, 2.1, 2.6);
@@ -246,11 +228,16 @@
     }
     ctx.globalAlpha = 1;
 
-    // behind the wave the ocean opens onto the crowd
+    // behind the wave the ocean opens onto the crowd: cut the hole in the canvas itself
     if (rp > 0) {
       const hole = Math.max(0, front - 110);
-      const m = `radial-gradient(circle at 50% 50%, transparent ${hole.toFixed(0)}px, #000 ${(hole + 140).toFixed(0)}px)`;
-      box.style.webkitMaskImage = m; box.style.maskImage = m;
+      const cut = ctx.createRadialGradient(cx, cy, hole, cx, cy, hole + 140);
+      cut.addColorStop(0, 'rgba(0,0,0,1)'); cut.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.fillStyle = cut;
+      if (hole > 0) { ctx.beginPath(); ctx.arc(cx, cy, hole + 1, 0, Math.PI * 2); ctx.fill(); }
+      ctx.fillRect(0, 0, w, h);
+      ctx.globalCompositeOperation = 'source-over';
     }
   };
 
