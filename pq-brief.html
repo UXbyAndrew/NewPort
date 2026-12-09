@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PODS Pre‑Quote Strategy — Andrew Arquines</title>
+  <meta name="description" content="PODS made customers hunt for certainty. I put it where they already look.">
+  <meta name="theme-color" content="#f2f0eb">
+  <link rel="icon" href="assets/img/memoji.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Open+Sans:wght@400;600&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=chillax@400,500&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="brief.css?v=15">
+  <link rel="stylesheet" href="pq-brief.css?v=16">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+  <div class="veil" aria-hidden="true"><i></i><i></i></div>
+  <div class="brief">
+    <aside class="side">
+      <a class="close" href="index.html#work" aria-label="Close and go back to the work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
+      <div class="side__id">
+        <h1 class="name"><span class="mark mark--pq" aria-hidden="true"></span>PODS Pre‑Quote Strategy</h1>
+        <p class="pitch">PODS made customers hunt for certainty. I put it where they already look.</p>
+        <ol class="stages" aria-label="The story">
+          <li data-for="world">The world</li><li data-for="turn">The turn</li><li data-for="ordeal">The ordeal</li><li data-for="return">The return</li><li data-for="ask">Ask me</li>
+        </ol>
+        <dl class="facts">
+          <div><dt>Field</dt><dd>Research &amp; strategy</dd></div>
+          <div><dt>Role</dt><dd>Senior UX Designer</dd></div>
+          <div><dt>Timeline</dt><dd>4 weeks</dd></div>
+          <div><dt>Year</dt><dd>2026</dd></div>
+        </dl>
+      </div>
+    </aside>
+
+    <main class="story">
+      <figure class="shot">
+        <div class="panel panel--blue img img--hero"><img src="assets/img/prequote/site-nav.webp" alt="The PODS.com homepage with the Moving menu open" width="2000" height="830"></div>
+        <figcaption>PODS.com, before the redesign.</figcaption>
+      </figure>
+
+      <div class="txt" data-stage="world">
+        <p class="lead">To get a quote, customers had to go on a scavenger hunt.</p>
+        <p>Moving. Storage. Sizes. Costs. Then back again. PODS had no pre‑quote strategy, and the nav redesign was running on opinion. So before anyone redrew a menu, I went looking for where quote intent actually lives.</p>
+      </div>
+
+      <figure class="shot shot--a">
+        <div class="panel img"><div class="ddg" role="img" aria-label="Datadog top list of “Get a quote” clicks by page, past week: homepage 43.10k, storage solutions 4.53k, calculator 4.17k, moving services 3.53k, moving costs 1.42k, storage costs 1.33k, container sizes 1.29k">
+          <div class="ddg__head"><span class="ddg__pill"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h8M2 12h5"/></svg>Top list</span><span class="ddg__range"><b>1w</b>Past 1 week</span></div>
+          <ol class="ddg__list" aria-hidden="true"><li style="--v:1.0000;--i:0"><span class="ddg__n">43.10k</span><span class="ddg__t"><i></i><span>/</span></span></li><li style="--v:0.1051;--i:1"><span class="ddg__n">4.53k</span><span class="ddg__t"><i></i><span>/storage-solutions</span></span></li><li style="--v:0.0968;--i:2"><span class="ddg__n">4.17k</span><span class="ddg__t"><i></i><span>/resource-center/moving-and-storage-calculator</span></span></li><li style="--v:0.0819;--i:3"><span class="ddg__n">3.53k</span><span class="ddg__t"><i></i><span>/moving-services</span></span></li><li style="--v:0.0329;--i:4"><span class="ddg__n">1.42k</span><span class="ddg__t"><i></i><span>/moving-services/moving-costs</span></span></li><li style="--v:0.0309;--i:5"><span class="ddg__n">1.33k</span><span class="ddg__t"><i></i><span>/storage-solutions/storage-costs</span></span></li><li style="--v:0.0299;--i:6"><span class="ddg__n">1.29k</span><span class="ddg__t"><i></i><span>/portable-container-sizes</span></span></li><li style="--v:0.0276;--i:7"><span class="ddg__n">1.19k</span><span class="ddg__t"><i></i><span>/partners/costco</span></span></li><li style="--v:0.0176;--i:8"><span class="ddg__n">0.76k</span><span class="ddg__t"><i></i><span>/moving-services/long-distance-moving</span></span></li><li style="--v:0.0146;--i:9"><span class="ddg__n">0.63k</span><span class="ddg__t"><i></i><span>/storage-solutions/on-site-self-storage-containers</span></span></li></ol>
+          <span class="ddg__axis" aria-hidden="true">Sessions</span>
+          <span class="src">Source · Datadog</span>
+        </div></div>
+        <figcaption><b>Exhibit A</b> “Get a quote” clicks by page, one week. The homepage leads; behind it, a tight cluster of storage, sizing, cost and calculator pages.</figcaption>
+      </figure>
+
+      <div class="txt" data-stage="turn">
+        <p class="lead">Everyone read the loops as confusion. They were customers checking their work.</p>
+        <p>I traced four steps before and after every high‑intent page. Nobody went Home → Service → Quote. They anchored on a service page, looped out to sizes, costs and the calculator, and came back, until they felt sure enough to commit.</p>
+      </div>
+
+      <figure class="shot shot--b">
+        <div class="panel img"><div class="ddg ddg--paths"><div class="ddg__scroll"><svg class="paths" viewBox="0 0 1110 500" role="img" aria-labelledby="pt">
+<title id="pt">Pathing around /moving-services: what people viewed before and after it</title>
+<g class="cols">
+<g class="col" style="--d:0"><text class="ct" x="20" y="26">2 steps before</text><text class="cs" x="20" y="46">948 sessions</text></g>
+<g class="col" style="--d:1"><text class="ct" x="290" y="26">1 step before</text><text class="cs" x="290" y="46">2.01k sessions</text></g>
+<line class="rule" x1="278" y1="8" x2="278" y2="492"/>
+<g class="col" style="--d:2"><text class="ct" x="560" y="26">Visited “/moving-services”</text><text class="cs" x="560" y="46">2.01k sessions</text></g>
+<line class="rule" x1="548" y1="8" x2="548" y2="492"/>
+<g class="col" style="--d:3"><text class="ct" x="820" y="26">1 step after</text><text class="cs" x="820" y="46">4.18k kept exploring</text></g>
+<line class="rule" x1="808" y1="8" x2="808" y2="492"/>
+</g><g class="flows"><path class="fl fl--hi" style="--d:0" d="M30,78.0 C160.0,78.0 160.0,78.0 290,78.0 L290,173.6 C160.0,173.6 160.0,174.0 30,174.0Z"/><path class="fl" style="--d:0" d="M30,174.0 C160.0,174.0 160.0,333.0 290,333.0 L290,358.7 C160.0,358.7 160.0,199.8 30,199.8Z"/><path class="fl" style="--d:0" d="M30,199.8 C160.0,199.8 160.0,415.5 290,415.5 L290,447.8 C160.0,447.8 160.0,232.3 30,232.3Z"/><path class="fl" style="--d:0" d="M30,242.3 C160.0,242.3 160.0,173.6 290,173.6 L290,206.8 C160.0,206.8 160.0,275.6 30,275.6Z"/><path class="fl" style="--d:0" d="M30,275.6 C160.0,275.6 160.0,358.7 290,358.7 L290,369.8 C160.0,369.8 160.0,286.6 30,286.6Z"/><path class="fl" style="--d:0" d="M30,286.6 C160.0,286.6 160.0,447.8 290,447.8 L290,455.9 C160.0,455.9 160.0,294.8 30,294.8Z"/><path class="fl" style="--d:0" d="M30,304.8 C160.0,304.8 160.0,206.8 290,206.8 L290,221.5 C160.0,221.5 160.0,319.5 30,319.5Z"/><path class="fl" style="--d:0" d="M30,319.5 C160.0,319.5 160.0,369.8 290,369.8 L290,377.1 C160.0,377.1 160.0,326.9 30,326.9Z"/><path class="fl" style="--d:0" d="M30,326.9 C160.0,326.9 160.0,455.9 290,455.9 L290,459.6 C160.0,459.6 160.0,330.6 30,330.6Z"/><path class="fl" style="--d:0" d="M30,340.6 C160.0,340.6 160.0,377.1 290,377.1 L290,386.3 C160.0,386.3 160.0,349.8 30,349.8Z"/><path class="fl" style="--d:0" d="M30,349.8 C160.0,349.8 160.0,221.5 290,221.5 L290,228.8 C160.0,228.8 160.0,357.2 30,357.2Z"/><path class="fl" style="--d:0" d="M30,367.2 C160.0,367.2 160.0,228.8 290,228.8 L290,236.2 C160.0,236.2 160.0,374.6 30,374.6Z"/><path class="fl" style="--d:0" d="M30,374.6 C160.0,374.6 160.0,459.6 290,459.6 L290,465.1 C160.0,465.1 160.0,380.1 30,380.1Z"/><path class="fl" style="--d:0" d="M30,390.1 C160.0,390.1 160.0,236.2 290,236.2 L290,291.4 C160.0,291.4 160.0,445.5 30,445.5Z"/><path class="fl" style="--d:0" d="M30,445.5 C160.0,445.5 160.0,386.3 290,386.3 L290,401.0 C160.0,401.0 160.0,460.3 30,460.3Z"/><path class="fl" style="--d:0" d="M30,460.3 C160.0,460.3 160.0,465.1 290,465.1 L290,476.2 C160.0,476.2 160.0,471.4 30,471.4Z"/><path class="fl fl--hi" style="--d:1" d="M300,78.0 C430.0,78.0 430.0,78.0 560,78.0 L560,178.7 C430.0,178.7 430.0,173.6 300,173.6Z"/><path class="fl" style="--d:1" d="M300,173.6 C430.0,173.6 430.0,178.7 560,178.7 L560,335.9 C430.0,335.9 430.0,323.0 300,323.0Z"/><path class="fl" style="--d:1" d="M300,333.0 C430.0,333.0 430.0,335.9 560,335.9 L560,412.2 C430.0,412.2 430.0,405.5 300,405.5Z"/><path class="fl" style="--d:1" d="M300,415.5 C430.0,415.5 430.0,412.2 560,412.2 L560,478.0 C430.0,478.0 430.0,478.0 300,478.0Z"/><path class="fl" style="--d:2" d="M570,78.0 C695.0,78.0 695.0,78.0 820,78.0 L820,179.7 C695.0,179.7 695.0,194.2 570,194.2Z"/><path class="fl" style="--d:2" d="M570,194.2 C695.0,194.2 695.0,189.7 820,189.7 L820,219.6 C695.0,219.6 695.0,228.4 570,228.4Z"/><path class="fl" style="--d:2" d="M570,228.4 C695.0,228.4 695.0,229.6 820,229.6 L820,254.6 C695.0,254.6 695.0,256.9 570,256.9Z"/><path class="fl" style="--d:2" d="M570,256.9 C695.0,256.9 695.0,264.6 820,264.6 L820,279.5 C695.0,279.5 695.0,274.0 570,274.0Z"/><path class="fl" style="--d:2" d="M570,274.0 C695.0,274.0 695.0,289.5 820,289.5 L820,304.5 C695.0,304.5 695.0,291.1 570,291.1Z"/><path class="fl" style="--d:2" d="M570,291.1 C695.0,291.1 695.0,314.5 820,314.5 L820,478.0 C695.0,478.0 695.0,478.0 570,478.0Z"/></g><g class="nodes">
+<g class="nd nd--hi" style="--d:0"><rect x="20" y="78.0" width="10" height="154.3" rx="1.5"/><text class="lbl" x="36" y="92.0">/moving-services</text><text class="num" x="36" y="109.0">418</text></g>
+<g class="nd" style="--d:0"><rect x="20" y="242.3" width="10" height="52.4" rx="1.5"/><text class="lbl" x="36" y="256.3">/</text><text class="num" x="36" y="273.3">142</text></g>
+<g class="nd" style="--d:0"><rect x="20" y="304.8" width="10" height="25.8" rx="1.5"/><text class="lbl" x="36" y="318.8">/portable-container-sizes</text></g>
+<g class="nd" style="--d:0"><rect x="20" y="340.6" width="10" height="16.6" rx="1.5"/><text class="lbl" x="36" y="354.6">/moving-services/moving-costs</text></g>
+<g class="nd" style="--d:0"><rect x="20" y="367.2" width="10" height="12.9" rx="1.5"/><text class="lbl" x="36" y="381.2">/storage-solutions</text></g>
+<g class="nd nd--o" style="--d:0"><rect x="20" y="390.1" width="10" height="87.9" rx="1.5"/><text class="lbl" x="36" y="404.1">other views</text></g>
+<g class="nd" style="--d:1"><rect x="290" y="78.0" width="10" height="245.0" rx="1.5"/><text class="lbl" x="306" y="92.0">/</text><text class="num" x="306" y="109.0">666</text></g>
+<g class="nd" style="--d:1"><rect x="290" y="333.0" width="10" height="72.5" rx="1.5"/><text class="lbl" x="306" y="347.0">/resource-center/…-calculator</text><text class="num" x="306" y="364.0">197</text></g>
+<g class="nd nd--o" style="--d:1"><rect x="290" y="415.5" width="10" height="62.5" rx="1.5"/><text class="lbl" x="306" y="429.5">other views</text></g>
+<g class="nd nd--a" style="--d:2"><rect x="560" y="78.0" width="10" height="400.0" rx="1.5"/><text class="lbl lbl--a" x="576" y="100.0">/moving-services</text><text class="num" x="576" y="120.0">2.01k</text></g>
+<g class="nd" style="--d:3"><rect x="820" y="78.0" width="10" height="101.7" rx="1.5"/><text class="lbl" x="836" y="92.0">/portable-container-sizes</text><text class="num" x="836" y="109.0">1.02k</text></g>
+<g class="nd" style="--d:3"><rect x="820" y="189.7" width="10" height="29.9" rx="1.5"/><text class="lbl" x="836" y="203.7">/moving-services/long-dist…moving</text></g>
+<g class="nd" style="--d:3"><rect x="820" y="229.6" width="10" height="24.9" rx="1.5"/><text class="lbl" x="836" y="243.6">/</text></g>
+<g class="nd" style="--d:3"><rect x="820" y="264.6" width="10" height="15.0" rx="1.5"/><text class="lbl" x="836" y="278.6">/resource-center/pods-vs-…trucks</text></g>
+<g class="nd" style="--d:3"><rect x="820" y="289.5" width="10" height="15.0" rx="1.5"/><text class="lbl" x="836" y="303.5">/resource-center/…-calculator</text></g>
+<g class="nd nd--o" style="--d:3"><rect x="820" y="314.5" width="10" height="163.5" rx="1.5"/><text class="lbl" x="836" y="328.5">95 other views</text><text class="num" x="836" y="345.5">1.64k</text></g>
+</g>
+<g class="call"><text x="36" y="134.0">already here</text><text x="36" y="150.0">two steps ago</text></g>
+</svg>
+
+</div><span class="src">Source · Datadog</span></div></div>
+        <figcaption><b>Exhibit B</b> Pathing around /moving-services, redrawn. People arrive from the homepage and the calculator, leave for sizes and costs, and come back. 418 of 948 sessions were already on it two steps earlier.</figcaption>
+      </figure>
+
+      <div class="txt" data-stage="ordeal">
+        <p class="lead">The site made every check a round trip.</p>
+        <p>24 moderated interviews gave me the why. I synthesized them with ChatGPT and Claude and vetted every insight against the behavioral data. The answers were scattered across the site, and the words themselves got in the way.</p>
+      </div>
+
+      <figure class="shot shot--v">
+        <div class="panel img"><div class="ddg ddg--voice">
+          <div class="ddg__head"><span class="ddg__pill"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3h10v7H7l-3 3v-3H3z"/></svg>Interview synthesis</span><span class="ddg__range"><b>24</b>Moderated sessions</span></div>
+          <blockquote class="voice"><p>“When you say ‘delivered,’ I don't know if you mean delivered to my house now or delivered to the final place later.”</p></blockquote>
+          <ul class="voice__n" aria-label="From 24 interviews">
+            <li style="--i:0"><b>88%</b>confused by delivery wording</li>
+            <li style="--i:1"><b>0/24</b>understood “redelivery”</li>
+            <li style="--i:2"><b>71%</b>misread “when do you want your container delivered?”</li>
+          </ul>
+          <span class="src src--plain">Source · 24 interviews</span>
+        </div></div>
+        <figcaption><b>Exhibit C</b> One line from 24 interviews, and how widely it was shared.</figcaption>
+      </figure>
+
+      <div class="txt">
+        <p class="lead">Customers weren't price‑averse. They were ambiguity‑averse.</p>
+        <p>Datadog put a number on it. Quotes started on pages that leave cost unexplained progressed about ten points less often than quotes started where the context was richest.</p>
+      </div>
+
+      <figure class="shot shot--a shot--c">
+        <div class="panel img"><div class="ddg" role="img" aria-label="Datadog: quote start to quote retrieval by page, desktop, 30 days. Homepage 54.2%, calculator 53.2%, storage solutions 52.1%, container sizes 51.3%, moving services 44.6%, storage costs 44.4%, moving costs 41.8%">
+          <div class="ddg__head"><span class="ddg__pill"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h8M2 12h5"/></svg>Quote start → retrieval</span><span class="ddg__range"><b>30d</b>Desktop</span></div>
+          <ol class="ddg__list" aria-hidden="true"><li class="" style="--v:0.9033;--i:0"><span class="ddg__n">54.2%</span><span class="ddg__t"><i></i><span>Homepage</span></span></li><li class="" style="--v:0.8867;--i:1"><span class="ddg__n">53.2%</span><span class="ddg__t"><i></i><span>Calculator</span></span></li><li class="" style="--v:0.8683;--i:2"><span class="ddg__n">52.1%</span><span class="ddg__t"><i></i><span>Storage Solutions</span></span></li><li class="" style="--v:0.8550;--i:3"><span class="ddg__n">51.3%</span><span class="ddg__t"><i></i><span>Container Sizes</span></span></li><li class="is-low" style="--v:0.7433;--i:4"><span class="ddg__n">44.6%</span><span class="ddg__t"><i></i><span>Moving Services</span></span></li><li class="is-low" style="--v:0.7400;--i:5"><span class="ddg__n">44.4%</span><span class="ddg__t"><i></i><span>Storage Costs</span></span></li><li class="is-low" style="--v:0.6967;--i:6"><span class="ddg__n">41.8%</span><span class="ddg__t"><i></i><span>Moving Costs</span></span></li></ol>
+          <div class="ddg__scale" aria-hidden="true"><span>0%</span><span>30%</span><span>60%</span></div>
+          <span class="ddg__key" aria-hidden="true"><i></i>Cost &amp; moving‑intent pages</span>
+          <span class="src">Source · Datadog</span>
+        </div></div>
+        <figcaption><b>Exhibit D</b> The cost of ambiguity. Pages that leave cost unexplained stall in the low 40s; the pages that give the most context clear 51–54%.</figcaption>
+      </figure>
+
+      <div class="txt" data-stage="return">
+        <p class="lead">So I didn't force a funnel. I shortened the loop.</p>
+        <p>A funnel was the obvious fix, and the evidence ruled it out: every interviewee treated the quote as exploratory, and most feared committing too early. So four menus with deep dropdowns became three destinations, each answering how it works, what size, what drives the cost and how flexible it is, in one place. Then I rebuilt the bar itself around the intents people arrive with.</p>
+      </div>
+
+      <figure class="shot shot--d">
+        <div class="panel img"><div class="anat">
+          <div class="anat__bar">
+            <svg viewBox="0 0 1000 146" role="img" aria-label="The redesigned PODS navigation bar: a promo banner, the logo with Moving, Storage and Business Solutions, a quick search field, and Log in, chat and Get a Quote">
+              <rect x="0" y="0" width="1000" height="40" rx="10" fill="#08394a"/>
+              <text x="500" y="25.5" text-anchor="middle" fill="#fff" font-size="14.5"><tspan font-weight="700">Save up to 25%</tspan> when you get a quote!</text>
+              <rect x="24" y="52" width="952" height="58" rx="10" fill="#fff" stroke="#e3e7ec"/>
+              <image href="assets/img/pods/logo.webp" x="44" y="66" width="113" height="30"/>
+              <text x="182" y="86" font-size="15" fill="#0a6bb3" font-weight="600">Moving</text>
+              <text x="250" y="86" font-size="15" fill="#4a5563">Storage</text>
+              <text x="320" y="86" font-size="15" fill="#4a5563">Business Solutions</text>
+              <rect x="490" y="65" width="230" height="32" rx="6" fill="#f2f4f7"/>
+              <circle cx="508" cy="80" r="5.5" fill="none" stroke="#8a94a3" stroke-width="1.6"/><path d="M512 84l4 4" stroke="#8a94a3" stroke-width="1.6" stroke-linecap="round"/>
+              <text x="524" y="86" font-size="14" fill="#8a94a3">Quick search…</text>
+              <rect x="742" y="65" width="80" height="32" rx="5" fill="#fff" stroke="#dfe3e8"/>
+              <text x="782" y="86" text-anchor="middle" font-size="14" fill="#4a5563">Log In</text>
+              <rect x="830" y="65" width="32" height="32" rx="5" fill="#fff" stroke="#dfe3e8"/>
+              <path d="M839 76h14v9h-8l-4 3v-3h-2z" fill="none" stroke="#4a5563" stroke-width="1.4" stroke-linejoin="round"/>
+              <rect x="870" y="65" width="96" height="32" rx="4" fill="#d3202f"/>
+              <text x="918" y="86" text-anchor="middle" font-size="14" fill="#fff" font-weight="600">Get a Quote</text>
+              <path d="M380 110h240v18a6 6 0 0 1-6 6H386a6 6 0 0 1-6-6z" fill="#f3fbf5" stroke="#57b26b"/>
+              <text x="500" y="127" text-anchor="middle" font-size="12.5" fill="#25803b">Save up to 25% with code: <tspan font-weight="700">EPIC</tspan></text>
+            </svg>
+            <span class="pin" style="--x:34.5%;--y:13.7%;--i:0">1</span>
+            <span class="pin" style="--x:21.5%;--y:36%;--i:1">2</span>
+            <span class="pin" style="--x:60.5%;--y:36%;--i:2">3</span>
+            <span class="pin" style="--x:86%;--y:36%;--i:3">4</span>
+          </div>
+          <ol class="anat__key">
+            <li style="--i:0"><b>What do I need to know?</b>Primary messaging</li>
+            <li style="--i:1"><b>Take me there.</b>Three destinations</li>
+            <li style="--i:2"><b>I have a specific question.</b>Search</li>
+            <li style="--i:3"><b>I want to act.</b>Log in, talk to a person, get a quote</li>
+          </ol>
+        </div></div>
+        <figcaption><b>Exhibit E</b> One bar, four jobs. Each zone answers an intent customers arrive with, so the next answer is one step away, not a lap of the site.</figcaption>
+      </figure>
+
+      <figure class="shot">
+        <div class="panel img"><img src="assets/img/prequote/nav-after.webp" alt="The redesigned Moving destination page with the consolidated navigation: Moving, Storage, Business Solutions" width="2000" height="1140" loading="lazy"></div>
+        <figcaption><b>The result</b> The Moving destination, with the consolidated nav. The answers come to the customer, not the other way round.</figcaption>
+      </figure>
+
+      <ul class="shipped" aria-label="Status">
+        <li><b>Shipped</b>Nav: three destinations, one action</li>
+        <li><b>Shipped</b>Moving destination page</li>
+        <li><b>Measuring</b>Quote start rate by destination</li>
+        <li><b>Guardrail</b>Organic traffic vs. a 30‑day baseline</li>
+      </ul>
+
+      <div class="coda">
+        <p class="coda__h"><span>Not a funnel.</span> <span>A shorter loop.</span></p>
+      </div>
+
+      <section class="ask" data-stage="ask" aria-labelledby="ask-h">
+        <h2 id="ask-h">That's the short version. Pick a thread:</h2>
+        <ul>
+          <li><a href="mailto:uxbyandrew@yahoo.com?subject=PODS%20pre-quote%3A%20Why%20I%20didn%27t%20trust%20the%20bounce%20rate">Why I didn't trust the bounce rate</a></li>
+          <li><a href="mailto:uxbyandrew@yahoo.com?subject=PODS%20pre-quote%3A%20Using%20AI%20for%20synthesis%20without%20outsourcing%20judgement">Using AI for synthesis without outsourcing judgement</a></li>
+          <li><a href="mailto:uxbyandrew@yahoo.com?subject=PODS%20pre-quote%3A%20Turning%20six%20insights%20into%20one%20model%20a%20team%20can%20use">Turning six insights into one model a team can use</a></li>
+          <li><a href="mailto:uxbyandrew@yahoo.com?subject=PODS%20pre-quote%3A%20What%20I%27d%20test%20next">What I'd test next</a></li>
+        </ul>
+      </section>
+
+      <footer class="end">
+        <a class="next" href="pods-brief.html">next: pods design system <span aria-hidden="true">→</span></a>
+        <p>Want the full story? <a href="pods-pre-quote.html">Read the full case study</a> or <a href="mailto:uxbyandrew@yahoo.com">email me</a>.</p>
+      </footer>
+    </main>
+  </div>
+<script>document.querySelectorAll('.ddg__scroll').forEach(function(el){function f(){el.classList.toggle('is-end',el.scrollLeft+el.clientWidth>=el.scrollWidth-4)}el.addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()})</script>
+  <script src="brief.js?v=15" defer></script>
+</body>
+</html>

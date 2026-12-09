@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PODS Design System — Andrew Arquines</title>
+  <meta name="description" content="A design system that existed on paper, until it had an owner.">
+  <meta name="theme-color" content="#f2f0eb">
+  <link rel="icon" href="assets/img/memoji.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=chillax@400,500&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="brief.css?v=14">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+  <div class="veil" aria-hidden="true"><i></i><i></i></div>
+  <div class="brief">
+    <!-- Left: sticky identity -->
+    <aside class="side">
+      <a class="close" href="index.html#work" aria-label="Close and go back to the work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
+      <div class="side__id">
+        <h1 class="name"><span class="mark" aria-hidden="true"></span>PODS Design System</h1>
+        <p class="pitch">A design system that existed on paper, until it had an owner.</p>
+        <ol class="stages" aria-label="The story">
+          <li data-for="world">The world</li><li data-for="turn">The turn</li><li data-for="ordeal">The ordeal</li><li data-for="return">The return</li><li data-for="ask">Ask me</li>
+        </ol>
+        <dl class="facts">
+          <div><dt>Field</dt><dd>Design systems</dd></div>
+          <div><dt>Role</dt><dd>Senior UX Designer</dd></div>
+          <div><dt>Timeline</dt><dd>4 weeks</dd></div>
+          <div><dt>Year</dt><dd>2026</dd></div>
+        </dl>
+      </div>
+    </aside>
+
+    <!-- Right: the story, mostly pictures -->
+    <main class="story">
+      <!-- 1 · The ordinary world -->
+      <figure class="panel panel--sand hero">
+        <img src="assets/img/pods/hero-laptop.webp" alt="Laptop showing the PODS design system documentation" width="1800" height="1350">
+      </figure>
+
+      <div class="txt" data-stage="world">
+        <p class="lead">PODS had a design system. On paper.</p>
+        <p>In practice: four design teams, four type sets, 800+ colours, and nobody who owned any of it. Engineers filled the gaps, handoffs ran past an hour, and consistency depended on whoever touched the file last.</p>
+      </div>
+
+      <figure class="panel panel--red crop">
+        <div class="win" style="--w:118%;--tx:-6%;--ty:-4%"><img src="assets/img/pods/type-scale.webp" alt="The new type scale: headings, body and paragraph styles" width="1317" height="707" loading="lazy"></div>
+      </figure>
+
+      <div class="txt" data-stage="turn">
+        <p class="lead">I didn't start with components. I started with who owns what.</p>
+        <p>Tech leads, PMs, engineers and designers in one room. Discovery design took the system's direction, engineering became the implementation partner, and Booking and Post‑Booking brought real needs and QA.</p>
+      </div>
+
+      <!-- the conversation: four teams talking through the palette -->
+      <figure class="panel panel--blue crop talk" data-talk aria-label="The PODS colour palette, with the four teams discussing it in comments">
+        <div class="win" style="--w:170%;--tx:-12%;--ty:-36%"><img src="assets/img/pods/full-color.webp" alt="" width="3033" height="1910" loading="lazy"></div>
+        <span class="cur" data-who="disc" style="--c:#d42b2b"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 1l13 5-6 2-2 6z"/></svg><b>Discovery</b><q></q></span>
+        <span class="cur" data-who="eng" style="--c:#141414"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 1l13 5-6 2-2 6z"/></svg><b>Engineering</b><q></q></span>
+        <span class="cur" data-who="book" style="--c:#0f6fa8"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 1l13 5-6 2-2 6z"/></svg><b>Booking</b><q></q></span>
+        <span class="cur" data-who="post" style="--c:#6b4fd8"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 1l13 5-6 2-2 6z"/></svg><b>Post‑Booking</b><q></q></span>
+        <figcaption class="visually-hidden">Discovery: Primary red is ten steps, tint to shade. Engineering: Can these ship as tokens? Discovery: Seven ramps, all tokenized. Booking: Is red still our call to action? Discovery: Red drives top of funnel, blue carries mid-funnel decisions. Post-Booking: Same structure for blue? Discovery: Every ramp reads the same way.</figcaption>
+      </figure>
+
+      <div class="txt" data-stage="ordeal">
+        <p class="lead">The hardest conversation wasn't about design.</p>
+        <p>Product worried a rename would pull engineers off the roadmap. So we didn't ship it all at once: type and colour everywhere, straight away; components as each surface came up for redesign.</p>
+      </div>
+
+      <figure class="panel panel--sand crop dark">
+        <div class="win win--dark" style="--w:100%;--tx:0%;--ty:0%"><img src="assets/img/pods/variables.webp" alt="Figma variables: colour and text tokens for light and dark surfaces" width="1160" height="671" loading="lazy"></div>
+      </figure>
+
+      <figure class="panel panel--red crop">
+        <div class="win" style="--w:190%;--tx:-12%;--ty:-14%"><img src="assets/img/pods/full-buttons.webp" alt="Every button style, size and state in one matrix" width="2341" height="1449" loading="lazy"></div>
+      </figure>
+
+      <div class="txt" data-stage="return">
+        <p class="lead">Consistency stopped depending on who touched the file last.</p>
+        <p>Four weeks in, three product areas spoke one language, and everyone who touched it got something back.</p>
+      </div>
+
+      <!-- the payoff: one button, four wins -->
+      <section class="four" data-four aria-label="What the design system gave customers, the business, engineers and designers">
+        <article class="tile t-cust">
+          <div class="tile__txt">
+            <p class="tile__k">Customers</p>
+            <h3 class="tile__h">One PODS, start to finish.</h3>
+            <p class="tile__s">From the homepage to booking to after the sale, the same header and the same button. Hover one, they all respond.</p>
+          </div>
+          <div class="tile__viz frames" aria-hidden="true">
+            <div class="fr2"><small>Discovery</small><div class="pg">
+              <div class="pg__bar"><img src="assets/img/pods/logo.webp" alt="" width="158" height="42"><span class="pg__nav"><i></i><i></i><i></i></span><i class="q">Get a quote</i></div>
+              <div class="pg__hero"><img src="assets/img/pods/hero-photo.webp?v=2" alt="" width="640" height="360" loading="lazy"><b>Moving with PODS</b></div>
+              <div class="pg__widget"><p>Where are you moving from?</p><div class="pg__zip"><span>33511</span><i class="pg__go">Start my quote</i></div></div>
+              <div class="pg__why"><p>Why PODS</p><div><span><i></i>Flexible schedule</span><span><i></i>Secure storage</span><span><i></i>Local &amp; long distance</span></div></div>
+            </div></div>
+            <div class="fr2"><small>Booking</small><div class="pg">
+              <div class="pg__bar"><img src="assets/img/pods/logo.webp" alt="" width="158" height="42"><span class="pg__nav"><i></i><i></i><i></i></span><i class="q">Get a quote</i></div>
+              <div class="pg__body">
+                <p class="pg__step">Step 2 of 4</p>
+                <p class="pg__h">Choose your container</p>
+                <div class="pg__opt"><span>8′</span><em>Studio</em></div>
+                <div class="pg__opt is-sel"><span>12′</span><em>1–2 bedrooms</em></div>
+                <div class="pg__opt"><span>16′</span><em>3–4 bedrooms</em></div>
+                <p class="pg__note">Prices shown after your quote</p>
+              </div>
+            </div></div>
+            <div class="fr2"><small>Post‑Booking</small><div class="pg">
+              <div class="pg__bar"><img src="assets/img/pods/logo.webp" alt="" width="158" height="42"><span class="pg__nav"><i></i><i></i><i></i></span><i class="q">Get a quote</i></div>
+              <div class="pg__body">
+                <p class="pg__step">Order #PD‑48213</p>
+                <p class="pg__h">Your container arrives Thu, Jun 12</p>
+                <ol class="pg__track"><li class="is-done">Booked</li><li class="is-now">Delivery</li><li>Pickup</li><li>Destination</li></ol>
+                <div class="pg__card"><p>Need more space?</p><span>Add storage or a second container.</span></div>
+              </div>
+            </div></div>
+          </div>
+        </article>
+        <article class="tile t-biz">
+          <p class="tile__k">Business</p>
+          <h3 class="tile__h">Consistent, without eating the roadmap.</h3>
+          <p class="tile__s">Type and colour shipped everywhere at once. Components follow each redesign.</p>
+          <div class="tile__viz roll" role="img" aria-label="Type and colour shipped in Discovery, Booking and Post-Booking; components follow as each surface is redesigned">
+            <div class="rr rr--h"><span></span><span>Type</span><span>Colour</span><span>Comp.</span></div>
+            <div class="rr" tabindex="0"><span class="rr__n">Discovery</span><i class="d-on" title="Shipped"></i><i class="d-on" title="Shipped"></i><i class="d-next" title="Next"></i></div><div class="rr" tabindex="0"><span class="rr__n">Booking</span><i class="d-on" title="Shipped"></i><i class="d-on" title="Shipped"></i><i class="d-next" title="Next"></i></div><div class="rr" tabindex="0"><span class="rr__n">Post‑Booking</span><i class="d-on" title="Shipped"></i><i class="d-on" title="Shipped"></i><i class="d-next" title="Next"></i></div>
+            <p class="roll__key"><i class="d-on"></i>Now <i class="d-next"></i>Next redesign</p>
+          </div>
+        </article>
+        <article class="tile t-eng">
+          <p class="tile__k">Engineers</p>
+          <h3 class="tile__h">Every state defined before the build.</h3>
+          <p class="tile__s">Handoffs: <s>60+ min</s> <b>15–20 min</b></p>
+          <div class="tile__viz eng" data-s="0">
+            <div class="states2" aria-hidden="true"><i class="q s-default">Get a quote</i><i class="q s-hover">Get a quote</i><i class="q s-focus">Get a quote</i><i class="q s-disabled">Get a quote</i><i class="q s-loading"><span class="spin"></span></i></div>
+            <div class="names" role="group" aria-label="Button states"><button type="button" data-st="0">Default</button><button type="button" data-st="1">Hover</button><button type="button" data-st="2">Focus</button><button type="button" data-st="3">Disabled</button><button type="button" data-st="4">Loading</button></div>
+          </div>
+        </article>
+        <article class="tile t-des">
+          <p class="tile__k">Designers</p>
+          <h3 class="tile__h">Do's and don'ts replaced tribal knowledge.</h3>
+          <p class="tile__s">Written once. The docs double as onboarding.</p>
+          <div class="tile__viz dd">
+            <div class="dd__do"><i class="q">Get a quote</i><span>✓ Do</span></div>
+            <div class="dd__dont" tabindex="0" aria-label="A don't example; hover or focus to see the documented fix"><span class="swap"><i class="q q--off">Get A Quote →</i><i class="q q--fixed">Get a quote</i></span><span class="lbl-bad">✕ Don't</span><span class="lbl-good">✓ Fixed by the docs</span></div>
+          </div>
+        </article>
+      </section>
+
+      <div class="coda">
+        <p class="coda__h"><span>One owner.</span> <span>One language.</span> <span>Consistent by default.</span></p>
+      </div>
+
+      <section class="ask" data-stage="ask" aria-labelledby="ask-h">
+        <h2 id="ask-h">That's the short version. Pick a thread:</h2>
+        <ul>
+          <li><a href="mailto:uxbyandrew@yahoo.com?subject=PODS%20design%20system%3A%20Why%20I%20started%20with%20ownership%20instead%20of%20components">Why I started with ownership instead of components</a></li>
+          <li><a href="mailto:uxbyandrew@yahoo.com?subject=PODS%20design%20system%3A%20What%20we%20deliberately%20didn%27t%20ship%2C%20and%20why">What we deliberately didn't ship, and why</a></li>
+          <li><a href="mailto:uxbyandrew@yahoo.com?subject=PODS%20design%20system%3A%20Turning%20800%2B%20colours%20into%20seven%20ramps">Turning 800+ colours into seven ramps</a></li>
+          <li><a href="mailto:uxbyandrew@yahoo.com?subject=PODS%20design%20system%3A%20What%20I%27d%20do%20differently%20with%20more%20than%20four%20weeks">What I'd do differently with more than four weeks</a></li>
+        </ul>
+      </section>
+
+      <footer class="end">
+        <a class="next" href="cirkul-homepage-brief.html">next: cirkul homepage <span aria-hidden="true">→</span></a>
+        <p>Want the full story? <a href="pods-design-system.html">Read the full case study</a> or <a href="mailto:uxbyandrew@yahoo.com">email me</a>.</p>
+      </footer>
+    </main>
+  </div>
+  <script src="brief.js?v=15" defer></script>
+</body>
+</html>

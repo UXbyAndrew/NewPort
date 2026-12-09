@@ -19,8 +19,8 @@
   <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=chillax@300,400,500,600&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=chillax@300,400,500,600&display=swap"></noscript>
   <link rel="stylesheet" href="nav.css?v=202612041631">
-  <link rel="stylesheet" href="style.css?v=202612041631">
-  <script>document.documentElement.classList.add('js')</script>
+  <link rel="stylesheet" href="style.css?v=202612091840">
+  <script>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!/[?&]nointro\b/.test(location.search))document.documentElement.classList.add('is-intro');if(/[?&]diag\b/.test(location.search)){window.__diag={err:[],t0:performance.now()};addEventListener('error',function(e){__diag.err.push(e.message+' @ '+String(e.filename||'').split('/').pop()+':'+e.lineno)});var d=document.createElement('script');d.src='diag.js?v=2';document.head.appendChild(d)}</script>
 </head>
 
 <body>
@@ -57,6 +57,9 @@
     <!-- HERO -->
     <section class="hero hero--crowd" data-snap aria-labelledby="hero-title">
       <canvas class="crowd" data-crowd aria-hidden="true"></canvas>
+      <div class="intro" data-globe-intro aria-hidden="true">
+        <canvas class="intro__globe"></canvas>
+      </div>
       <p class="visually-hidden">An animated crowd of people walking past each other. Every few seconds a few of them are highlighted with the product that connects them, such as a mover using PODS, a subscriber shopping on Cirkul, or a finance admin using Elari.</p>
 
       <div class="hero__copy">
@@ -79,7 +82,7 @@
       </div>
 
       <div class="reel reel--work" data-reveal aria-label="Selected projects">
-        <a class="reel__card" href="pods-pre-quote.html" data-cursor="View case" style="--i:0">
+        <a class="reel__card" href="pq-brief.html" data-cursor="View case" style="--i:0">
           <img src="assets/img/work-prequote.webp" alt="Two phones showing the PODS pre-quote mobile flow" loading="lazy">
           <span class="reel__shade" aria-hidden="true"></span>
           <span class="reel__top"><span class="reel__idx">01</span><span class="reel__year">2026</span></span>
@@ -93,7 +96,7 @@
           </span>
           <span class="reel__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
         </a>
-        <a class="reel__card" href="pods-design-system.html" data-cursor="View case" style="--i:1">
+        <a class="reel__card" href="pods-brief.html" data-cursor="View case" style="--i:1">
           <img src="assets/img/work-pods.webp" srcset="assets/img/work-pods-800.webp 800w, assets/img/work-pods.webp 1600w" sizes="(max-width: 760px) 80vw, 50vw" decoding="async" alt="Laptop displaying the PODS design system documentation" loading="lazy">
           <span class="reel__shade" aria-hidden="true"></span>
           <span class="reel__top"><span class="reel__idx">02</span><span class="reel__year">2025</span></span>
@@ -107,7 +110,7 @@
           </span>
           <span class="reel__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
         </a>
-        <a class="reel__card" href="cirkul-homepage.html" data-cursor="View case" style="--i:2">
+        <a class="reel__card" href="cirkul-homepage-brief.html" data-cursor="View case" style="--i:2">
           <img src="assets/img/work-cirkul.webp" srcset="assets/img/work-cirkul-800.webp 800w, assets/img/work-cirkul.webp 1376w" sizes="(max-width: 760px) 80vw, 50vw" decoding="async" alt="Cirkul homepage shown on a laptop and a phone" loading="lazy">
           <span class="reel__shade" aria-hidden="true"></span>
           <span class="reel__top"><span class="reel__idx">03</span><span class="reel__year">2024</span></span>
@@ -121,12 +124,12 @@
           </span>
           <span class="reel__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
         </a>
-        <a class="reel__card" href="https://www.andrewarquines.com/work" target="_blank" rel="noopener" data-cursor="Opens site ↗" style="--i:3">
+        <a class="reel__card" href="cirkul-nav-brief.html" data-cursor="View case" style="--i:3">
           <img src="assets/img/work-nav.webp" srcset="assets/img/work-nav-800.webp 800w, assets/img/work-nav.webp 1600w" sizes="(max-width: 760px) 80vw, 50vw" decoding="async" alt="Redesigned Cirkul navigation menu with product categories" loading="lazy">
           <span class="reel__shade" aria-hidden="true"></span>
-          <span class="reel__top"><span class="reel__idx">04</span><span class="reel__year">External ↗</span></span>
+          <span class="reel__top"><span class="reel__idx">04</span><span class="reel__year">2025</span></span>
           <span class="reel__body">
-            <span class="reel__title">Nav Redesign<span class="visually-hidden"> (opens andrewarquines.com in a new tab)</span></span>
+            <span class="reel__title">Cirkul Nav Redesign</span>
             <span class="reel__stats"><span class="reel__stats-in">
               <span class="reel__big"><span data-to="11" data-pre="+" data-suf="%">+11%</span></span>
               <span class="reel__label">First‑click success after rebuilding the IA &amp; navigation</span>
@@ -265,7 +268,8 @@
 
   <script src="snap.js?v=202612041631" defer></script>
   <script src="nav.js?v=202612041631" defer></script>
-  <script src="crowd.js?v=202612041631" defer></script>
+  <script src="crowd.js?v=202612091850" defer></script>
   <script src="main.js?v=202612041631" defer></script>
+  <script src="globe-intro.js?v=12" defer></script>
 </body>
 </html>

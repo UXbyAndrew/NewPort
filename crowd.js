@@ -6,6 +6,7 @@
   const canvas = document.querySelector('[data-crowd]');
   if (!canvas || !canvas.getContext) return;
   const ctx = canvas.getContext('2d');
+  const rootEl = document.documentElement;
   const hero = canvas.closest('.hero');
   const copy = hero && hero.querySelector('.hero__copy');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -445,7 +446,8 @@
     if (now >= cycleAt) { retag(now); cycleAt = now + 4600; }
     tags = tags.filter(t => !t.dying || now - t.dying < 500);
     if (hoverTag && hoverTag.dying && now - hoverTag.dying > 500) hoverTag = null;
-    render(now);
+    const veiled = rootEl.classList.contains('is-intro') && !rootEl.classList.contains('intro-crowd');
+    if (!veiled) render(now);                    // the globe intro covers the crowd: keep walking, skip drawing
     if (visible && !document.hidden) raf = requestAnimationFrame(step);
   };
   const start = () => { if (!raf && !reduced) { last = 0; raf = requestAnimationFrame(step); } };
