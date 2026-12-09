@@ -53,7 +53,7 @@
 .cb__s + .cb__s { border-left: 2px solid #fff; }
 .cb__s--b { background: var(--cirkul); transform-origin: left; }
 .cb__v { font: 500 clamp(18px, 2.4vw, 28px)/1 var(--display); color: var(--dd-ink); text-align: right; }
-.cb__fold { position: absolute; left: 6%; top: -12px; bottom: -12px; border-left: 2px dashed var(--dd-ink); margin-left: -1px; }
+.cb__fold { position: absolute; left: 6%; top: -6px; bottom: -6px; border-left: 2px dashed var(--dd-ink); margin-left: -1px; }
 .cb__fold span { position: absolute; left: 7px; top: -6px; font: 600 10.5px/1 "Open Sans", system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--dd-ink); white-space: nowrap; }
 .cb__link { display: block; width: calc(100% - var(--k) - var(--v) - 24px); margin-left: calc(var(--k) + 12px); height: clamp(20px, 3vw, 30px); }
 .cb__link path { fill: var(--cirkul); opacity: .16; }
