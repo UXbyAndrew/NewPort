@@ -97,3 +97,10 @@
   .js .shot--cat .cb__s--b, .js .shot--cat .cb__fold, .js .shot--cat .cb__why, .js .shot--pr .pr__list li, .js .shot--pr .pr__to { opacity: 1; transform: none; clip-path: none; transition: none; }
   .js .shot--cat .cb__link path { opacity: .16; transition: none; }
 }
+
+/* water panels: Cirkul swaps the shared sky photos for soft splashes (same rotation as the skies) */
+.story .shot .panel { background-color: #d7ecf8; --sky: url("assets/img/water/water-1.webp"); }
+.story .shot:nth-of-type(1) .panel { --sky: url("assets/img/water/water-1.webp"); }
+.story .shot:nth-of-type(3n+2) .panel { --sky: url("assets/img/water/water-2.webp"); }
+.story .shot:nth-of-type(3n) .panel { --sky: url("assets/img/water/water-3.webp"); }
+.story .shot:nth-of-type(3n+4) .panel { --sky: url("assets/img/water/water-1.webp"); background-position: center; }
