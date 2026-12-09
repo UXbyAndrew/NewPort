@@ -35,7 +35,10 @@
   const SPACING = DATA.dlat / (Math.sqrt(3) / 2) * RAD;   // centre-to-centre, in radians of arc
 
   /* ---------- Look ---------- */
-  const STOPS = [[62, 214, 190], [76, 184, 222], [108, 132, 236]];  // teal → sky → periwinkle, top to bottom
+  // the look: outlined hexagons on a light wash, thin globe edge, fine arcs
+  const LOOK = { shape: 'hex', size: .86, alpha: .8, outline: 1, hi: 0, sea: .14, ocean: ['#eef9f6', '#ebf4f9', '#e4ecfb'], oceanA: .6,
+                 glow: 0, rim: 0, edge: .7, arc: .5, pin: .8, stops: [[52, 196, 172], [64, 164, 214], [104, 124, 226]] };
+  const STOPS = LOOK.stops;  // teal → sky → periwinkle, top to bottom
   const BUCKETS = 16;
   const mix = (a, b, t) => a.map((v, k) => Math.round(v + (b[k] - v) * t));
   const colorAt = t => t < .5 ? mix(STOPS[0], STOPS[1], t * 2) : mix(STOPS[1], STOPS[2], (t - .5) * 2);
@@ -43,7 +46,7 @@
   const HX = [], HY = [];
   for (let k = 0; k < 6; k++) { const a = Math.PI / 6 + k * Math.PI / 3; HX.push(Math.cos(a)); HY.push(Math.sin(a)); }
   const qx = Array.from({ length: BUCKETS + 1 }, () => []);   // last list is the ocean lattice
-  const hex = (x, y, r) => { ctx.moveTo(x + r * HX[0], y + r * HY[0]); for (let k = 1; k < 6; k++) ctx.lineTo(x + r * HX[k], y + r * HY[k]); ctx.closePath(); };
+  const hex = (x, y, r) => { if (LOOK.shape === 'dot') { ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, Math.PI * 2); return; } ctx.moveTo(x + r * HX[0], y + r * HY[0]); for (let k = 1; k < 6; k++) ctx.lineTo(x + r * HX[k], y + r * HY[k]); ctx.closePath(); };
 
   // pins in the project colours, all connected to Tampa Bay, where the dive lands
   const HOME = { lat: 27.95, lon: -82.46 };
@@ -78,7 +81,7 @@
   const size = () => {
     const r = box.getBoundingClientRect();
     w = r.width; h = r.height;
-    dpr = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(2.6e6 / Math.max(1, w * h)));   // cap the backing store near 2.6 MP
+    dpr = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(2.2e6 / Math.max(1, w * h)));   // cap the backing store near 2.2 MP
     canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
   };
   size();
@@ -109,16 +112,22 @@
     ctx.globalAlpha = out(seg(t, 0, .6));
     const top = cy - R, bot = cy + R;
     const ocean = ctx.createLinearGradient(0, Math.max(top, -h), 0, Math.min(bot, 2 * h));
-    ocean.addColorStop(0, '#d6f6ec'); ocean.addColorStop(.55, '#d3ecf6'); ocean.addColorStop(1, '#bcd8fa');
-    if (R < 2 * Math.max(w, h)) {
+    ocean.addColorStop(0, LOOK.ocean[0]); ocean.addColorStop(.55, LOOK.ocean[1]); ocean.addColorStop(1, LOOK.ocean[2]);
+    const appearA = ctx.globalAlpha;
+    if (LOOK.glow && R < 2 * Math.max(w, h)) {
       const g = ctx.createRadialGradient(cx, cy, R * .96, cx, cy, R * 1.12);
-      g.addColorStop(0, 'rgba(110, 200, 215, .28)'); g.addColorStop(1, 'rgba(110, 200, 215, 0)');
+      g.addColorStop(0, `rgba(110, 200, 215, ${LOOK.glow})`); g.addColorStop(1, 'rgba(110, 200, 215, 0)');
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R * 1.12, 0, Math.PI * 2); ctx.fill();
     }
-    ctx.fillStyle = ocean;
+    ctx.fillStyle = ocean; ctx.globalAlpha = appearA * LOOK.oceanA;
     if (R > 3 * Math.max(w, h)) ctx.fillRect(0, 0, w, h);
     else { ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill(); }
-    if (R < 4 * Math.max(w, h)) {
+    if (LOOK.edge && R < 3 * Math.max(w, h)) {
+      ctx.globalAlpha = appearA * LOOK.edge; ctx.strokeStyle = 'rgba(90, 170, 210, .55)'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+    }
+    ctx.globalAlpha = appearA * LOOK.rim;
+    if (LOOK.rim && R < 4 * Math.max(w, h)) {
       const rim = ctx.createRadialGradient(cx - R * .25, cy - R * .3, R * .1, cx, cy, R);
       rim.addColorStop(0, 'rgba(255,255,255,.35)'); rim.addColorStop(.75, 'rgba(255,255,255,0)'); rim.addColorStop(1, 'rgba(120,170,230,.18)');
       ctx.fillStyle = rim; ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill();
@@ -151,31 +160,37 @@
       qx[land ? clamp(Math.round((y - span0) / spanH * (BUCKETS - 1)), 0, BUCKETS - 1) : BUCKETS].push(x, y, r);
     }
     const sea = qx[BUCKETS];
-    if (sea.length) {
-      ctx.globalAlpha = .28; ctx.fillStyle = '#fff'; ctx.beginPath();
+    if (sea.length && LOOK.sea) {
+      ctx.globalAlpha = LOOK.sea; ctx.fillStyle = '#fff'; ctx.beginPath();
       for (let k = 0; k < sea.length; k += 3) hex(sea[k], sea[k + 1], sea[k + 2] * .96);
-      ctx.fill(); ctx.globalAlpha = 1; sea.length = 0;
+      ctx.fill();
     }
+    ctx.globalAlpha = 1; sea.length = 0;
     // one drawing method at every size: a batched path per colour, then one soft highlight pass
+    ctx.globalAlpha = LOOK.alpha;
     for (let b = 0; b < BUCKETS; b++) {
       const q = qx[b];
       if (!q.length) continue;
-      ctx.fillStyle = FILLS[b]; ctx.beginPath();
-      for (let k = 0; k < q.length; k += 3) hex(q[k], q[k + 1], q[k + 2] * .97);
+      ctx.beginPath();
+      for (let k = 0; k < q.length; k += 3) hex(q[k], q[k + 1], q[k + 2] * LOOK.size);
+      if (LOOK.outline) { ctx.strokeStyle = FILLS[b]; ctx.lineWidth = Math.max(1, base * .09); ctx.stroke(); }
+      else { ctx.fillStyle = FILLS[b]; ctx.fill(); }
+    }
+    if (LOOK.hi) {
+      ctx.fillStyle = `rgba(255,255,255,${LOOK.hi})`; ctx.beginPath();
+      for (let b = 0; b < BUCKETS; b++) {
+        const q = qx[b];
+        for (let k = 0; k < q.length; k += 3) hex(q[k] - q[k + 2] * .16, q[k + 1] - q[k + 2] * .18, q[k + 2] * .55);
+      }
       ctx.fill();
     }
-    ctx.fillStyle = 'rgba(255,255,255,.2)'; ctx.beginPath();
-    for (let b = 0; b < BUCKETS; b++) {
-      const q = qx[b];
-      for (let k = 0; k < q.length; k += 3) hex(q[k] - q[k + 2] * .16, q[k + 1] - q[k + 2] * .18, q[k + 2] * .55);
-      q.length = 0;
-    }
-    ctx.fill();
+    ctx.globalAlpha = 1;
+    for (let b = 0; b < BUCKETS; b++) qx[b].length = 0;
 
     // arcs from each city to Tampa Bay, then the pins themselves
     const fade = 1 - seg(t, 2.1, 2.6);
     if (fade > 0) {
-      const pr = base * 1.05;
+      const pr = base * 1.05 * LOOK.pin;
       PINS.forEach(pin => {
         const s = out(seg(t, T.arcs[0] + pin.i * .07, T.arcs[0] + pin.i * .07 + .9));
         if (s <= 0) return;
@@ -190,7 +205,7 @@
           started ? ctx.lineTo(pp.x, pp.y) : ctx.moveTo(pp.x, pp.y);
           started = true; last = pp;
         }
-        ctx.globalAlpha = .85 * fade; ctx.strokeStyle = pin.c; ctx.lineWidth = Math.max(1.2, pr * .22); ctx.lineCap = 'round';
+        ctx.globalAlpha = .85 * fade; ctx.strokeStyle = pin.c; ctx.lineWidth = Math.max(1, pr * .22 * LOOK.arc / LOOK.pin); ctx.lineCap = 'round';
         ctx.stroke();
         if (last && s < 1) { ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(last.x, last.y, ctx.lineWidth * 1.4, 0, Math.PI * 2); ctx.fill(); }
         const pp = project(Math.sin(pin.lat * RAD), Math.cos(pin.lat * RAD), pin.lon * RAD);
@@ -207,7 +222,7 @@
       const hp = project(Math.sin(HOME.lat * RAD), Math.cos(HOME.lat * RAD), HOME.lon * RAD);
       const glow = seg(t, 1.2, 2.0);
       if (hp.z > 0 && glow > 0) {
-        const hr = base * 1.5 * (1 + .25 * Math.sin(t * 7)), halo = ctx.createRadialGradient(hp.x, hp.y, 0, hp.x, hp.y, hr * 4);
+        const hr = base * 1.5 * LOOK.pin * (1 + .25 * Math.sin(t * 7)), halo = ctx.createRadialGradient(hp.x, hp.y, 0, hp.x, hp.y, hr * 4);
         halo.addColorStop(0, 'rgba(255,255,255,.9)'); halo.addColorStop(.3, 'rgba(20,200,255,.45)'); halo.addColorStop(1, 'rgba(20,200,255,0)');
         ctx.globalAlpha = glow * fade; ctx.fillStyle = halo;
         ctx.beginPath(); ctx.arc(hp.x, hp.y, hr * 4, 0, Math.PI * 2); ctx.fill();
@@ -269,10 +284,13 @@
     t0 = -1;                                    // stop drawing
   };
   const FREEZE = parseFloat(new URLSearchParams(location.search).get('globe-t'));   // design review: ?globe-t=2.8 holds that moment
+  let clock = 0, prev = 0;
   const frame = now => {
     if (t0 === -1 || done) return;
     if (!t0) t0 = now;
-    const t = isNaN(FREEZE) ? (now - t0) / 1000 : FREEZE;
+    clock += prev ? Math.min(now - prev, 34) / 1000 : 0;   // cap each step at ~2 frames: hitches slow it, never jump it
+    prev = now;
+    const t = isNaN(FREEZE) ? clock : FREEZE;
     if (t >= REVEAL) reveal();
     if (t >= END) return cleanup();
     draw(t);
