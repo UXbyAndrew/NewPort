@@ -23,7 +23,7 @@
 // Reduced motion: no autoplay, the poster shows the open laptop with the site on screen.
 document.querySelectorAll('.hero-vid').forEach(v => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const LOOP_FROM = 5.3; // seconds: the end of the opening, where the screen recording starts
+  const LOOP_FROM = 5.05; // seconds: the laptop is fully open from here; the screen recording runs from 2.6s
   v.addEventListener('ended', () => { v.currentTime = LOOP_FROM; v.play().catch(() => {}); });
   new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }), { threshold: .4 }).observe(v);
 });
