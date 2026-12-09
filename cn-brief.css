@@ -43,40 +43,33 @@
   .tt--cmp .s { transition: none; }
 }
 
-/* B: a mile-long page. 100 tiles = the catalogue; the top 6 carry 90% of sales; most scrolling stops before 25% */
-.cat__fig { padding: 4px 0 6px; }
-.cat__l { margin: 0; font-size: clamp(13px, 1.3vw, 15px); color: #6b7480; }
-.cat__l b { font: 600 clamp(22px, 2.6vw, 34px)/1 "Open Sans", system-ui, sans-serif; color: var(--dd-ink); margin-right: 6px; }
-.cat__l--top { margin-bottom: 14px; } .cat__l--bot { margin-top: 10px; }
-.lp { position: relative; padding-bottom: 22px; }
-.lp__tiles { display: grid; grid-template-columns: repeat(100, 1fr); gap: 1px; }
-.lp__t { display: block; height: clamp(28px, 4vw, 44px); border-radius: 1px; background: #cfdbe6; }
-.lp__t.is-top { background: var(--cirkul); }
-.lp__tiles::after { content: ""; }
-.lp__fold { position: absolute; left: 25%; top: -6px; bottom: 16px; border-left: 2px dashed #1d2a3a; }
-.lp__fold span { position: absolute; left: 8px; top: calc(100% + 2px); width: max-content; max-width: 46vw; font-size: 11.5px; color: var(--dd-ink); font-weight: 600; }
-.lp__ends { position: absolute; left: 0; right: 0; bottom: 0; display: none; }
-/* everything past the fold fades: most shoppers never saw it */
-.lp__t:nth-child(n+26) { opacity: .35; }
-.cat__svg { display: block; width: 100%; height: clamp(70px, 9vw, 110px); }
-.cat__track { fill: #eef2f6; }
-.cat__bot { fill: var(--cirkul); }
-.cat__flow { fill: var(--cirkul); opacity: .16; }
-@container story (max-width: 560px) { .lp { padding-bottom: 46px; } .lp__fold span { max-width: 52cqw; } }
-.js .shot--cat .lp__t { opacity: 0; transition: opacity .4s ease calc(.2s + var(--i) * .01s); }
-.js .shot--cat.is-in .lp__t { opacity: 1; }
-.js .shot--cat.is-in .lp__t:nth-child(n+26) { opacity: .35; transition-delay: 1.8s; transition-duration: .9s; }
-.js .shot--cat .lp__fold { clip-path: inset(0 0 100% 0); transition: clip-path .8s ease 1.3s; }
-.js .shot--cat .lp__fold span { opacity: 0; transition: opacity .6s ease 1.9s; }
-.js .shot--cat.is-in .lp__fold { clip-path: inset(-40px -400px -40px -10px); }
-.js .shot--cat.is-in .lp__fold span { opacity: 1; }
-.js .shot--cat .cat__bot { transform-box: fill-box; transform-origin: left; transform: scaleX(0); transition: transform 1.4s cubic-bezier(.2, .7, .1, 1) 2.6s; }
-.js .shot--cat .cat__flow { opacity: 0; transition: opacity 1.1s ease 2.3s; }
-.js .shot--cat .cat__l { opacity: 0; transition: opacity .7s ease .3s; }
-.js .shot--cat .cat__l--bot { transition-delay: 3.4s; }
-.js .shot--cat.is-in .cat__bot { transform: none; }
-.js .shot--cat.is-in .cat__flow { opacity: .16; }
-.js .shot--cat.is-in .cat__l { opacity: 1; }
+/* B: two bars on one scale. Products above the fold vs share of sales, with the fold marked */
+.cat { padding-bottom: 34px !important; }
+.cb__h { font: 500 clamp(20px, 2.6vw, 30px)/1.15 var(--display); color: var(--dd-ink); margin: 4px 0 clamp(20px, 3vw, 32px); }
+.cb { --k: 16.5em; --v: 3.4em; font-size: clamp(12px, 1.3vw, 14px); }
+.cb__row { display: grid; grid-template-columns: var(--k) 1fr var(--v); align-items: center; gap: 12px; color: #6b7480; }
+.cb__bar { position: relative; display: flex; height: clamp(22px, 3vw, 34px); border-radius: 3px; }
+.cb__s { background: #e6ebf0; } .cb__s:first-child { border-radius: 3px 0 0 3px; } .cb__s:nth-child(2) { border-radius: 0 3px 3px 0; }
+.cb__s + .cb__s { border-left: 2px solid #fff; }
+.cb__s--b { background: var(--cirkul); transform-origin: left; }
+.cb__v { font: 500 clamp(18px, 2.4vw, 28px)/1 var(--display); color: var(--dd-ink); text-align: right; }
+.cb__fold { position: absolute; left: 6%; top: -12px; bottom: -12px; border-left: 2px dashed var(--dd-ink); margin-left: -1px; }
+.cb__fold span { position: absolute; left: 7px; top: -6px; font: 600 10.5px/1 "Open Sans", system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--dd-ink); white-space: nowrap; }
+.cb__link { display: block; width: calc(100% - var(--k) - var(--v) - 24px); margin-left: calc(var(--k) + 12px); height: clamp(20px, 3vw, 30px); }
+.cb__link path { fill: var(--cirkul); opacity: .16; }
+.cb__why { display: flex; gap: 9px; align-items: flex-start; margin: clamp(20px, 3vw, 30px) 0 0; padding-top: 14px; border-top: 1px solid #edf0f3; font-size: 13.5px; line-height: 1.45; color: #4b5563; }
+.cb__why b { color: var(--dd-ink); }
+.cb__why svg { flex: none; width: 17px; height: 17px; fill: none; stroke: var(--cirkul); stroke-width: 1.5; margin-top: 1px; }
+@container story (max-width: 560px) { .cb { --k: 0px; --v: 3em; } .cb__row { grid-template-columns: 1fr var(--v); } .cb__k { grid-column: 1 / -1; margin-bottom: 10px; } .cb__link { margin-left: 0; width: calc(100% - var(--v) - 12px); } }
+.js .shot--cat .cb__s--b { transform: scaleX(0); transition: transform 1.2s cubic-bezier(.2, .7, .1, 1) .4s; }
+.js .shot--cat .cb__row + .cb__link + .cb__row .cb__s--b { transition-delay: 2s; transition-duration: 1.5s; }
+.js .shot--cat .cb__fold { clip-path: inset(0 -60px 100% -4px); transition: clip-path .7s ease 1s; }
+.js .shot--cat .cb__link path { opacity: 0; transition: opacity 1s ease 1.6s; }
+.js .shot--cat .cb__why { opacity: 0; transition: opacity .8s ease 3.2s; }
+.js .shot--cat.is-in .cb__s--b { transform: none; }
+.js .shot--cat.is-in .cb__fold { clip-path: inset(-20px -60px -20px -4px); }
+.js .shot--cat.is-in .cb__link path { opacity: .16; }
+.js .shot--cat.is-in .cb__why { opacity: 1; }
 
 /* C: principles as an exhibit, each tied to the decision it settled */
 .pr__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid #edf0f3; }
@@ -101,6 +94,6 @@
 .pr-tag { margin: 0 0 10px !important; font: 600 11px/1 var(--body) !important; letter-spacing: .12em; text-transform: uppercase; color: var(--cirkul) !important; }
 
 @media (prefers-reduced-motion: reduce) {
-  .js .shot--cat .lp__t, .js .shot--cat .lp__fold, .js .shot--cat .lp__fold span, .js .shot--cat .cat__bot, .js .shot--cat .cat__l, .js .shot--pr .pr__list li, .js .shot--pr .pr__to { opacity: 1; transform: none; clip-path: none; transition: none; }
-  .js .shot--cat .cat__flow { opacity: .16; transition: none; }
+  .js .shot--cat .cb__s--b, .js .shot--cat .cb__fold, .js .shot--cat .cb__why, .js .shot--pr .pr__list li, .js .shot--pr .pr__to { opacity: 1; transform: none; clip-path: none; transition: none; }
+  .js .shot--cat .cb__link path { opacity: .16; transition: none; }
 }
