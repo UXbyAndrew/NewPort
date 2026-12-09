@@ -179,3 +179,6 @@
 .js .shot--v .voice__n li { opacity: 0; transition: opacity .7s ease calc(1s + var(--i) * .25s); }
 .js .shot--v.is-in .voice, .js .shot--v.is-in .voice__n li { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .js .shot--v .voice, .js .shot--v .voice__n li { opacity: 1; transform: none; transition: none; } }
+
+/* coda: the answer lands in PODS red */
+.coda__h span:nth-child(2) { color: var(--red); }
