@@ -1,11 +1,12 @@
-/* Section snapping for the homepage.
-   Desktop (mouse / trackpad / keys): one gesture glides to the next full-screen section.
-   Sections taller than the screen scroll normally inside, then hand off to the next one.
-   Going from the last section into the footer stays free. Touch screens use CSS scroll-snap
-   (see style.css), and visitors who prefer reduced motion get normal scrolling. */
+/* Hero -> first section snapping for the homepage.
+   Desktop (mouse / trackpad / keys): one gesture in the hero glides down to the work section,
+   and one gesture up from the top of the work section glides back to the hero.
+   Everywhere else the page scrolls normally. Touch screens use CSS scroll-snap on just these
+   two sections (see style.css), and visitors who prefer reduced motion get normal scrolling. */
 (() => {
-  const secs = [...document.querySelectorAll('[data-snap]')];
-  if (secs.length < 2) return;
+  const hero = document.querySelector('.hero[data-snap]');
+  const work = document.querySelector('#work[data-snap]');
+  if (!hero || !work) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   if (reduced || !fine) return;
@@ -13,16 +14,7 @@
   root.classList.add('has-snap');
 
   const EPS = 3, DUR = 850;
-  const vh = () => innerHeight;
   const topOf = s => Math.round(s.getBoundingClientRect().top + scrollY);
-  // each section gives one or two resting points: its top, and (if taller than the screen) its bottom edge
-  const stops = () => secs.map(s => {
-    const t = topOf(s), h = s.offsetHeight;
-    const over = h - vh();
-    if (over <= 0) return { top: t, end: t };
-    if (over <= 80) return { top: t + over, end: t + over };        // barely too tall: one stop, showing all of its content
-    return { top: t, end: t + over };                               // tall: arrive at the top, scroll through, leave from the bottom
-  });
 
   let animating = false, coasting = false, lastAbs = 0, lastT = 0;
   const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -40,30 +32,14 @@
     requestAnimationFrame(step);
   };
 
-  // decide what one gesture in direction `dir` should do from the current position
+  // only the hero <-> work hand-off is snapped; anything else returns null (normal scrolling)
   const target = (dir, delta) => {
-    const y = scrollY, S = stops(), last = S[S.length - 1];
-    if (y > last.end + EPS) {                                   // in the footer: free, but don't overshoot back into a section
-      return dir < 0 && y + delta < last.end ? last.end : null;
-    }
-    const i = S.findIndex((s, k) => y < (S[k + 1] ? S[k + 1].top - EPS : Infinity));
-    const cur = S[Math.max(0, i)];
-    if (dir > 0) {
-      if (cur === last && y >= cur.end - EPS) return null;      // last section -> footer: free scroll
-      if (y < cur.end - EPS && y >= cur.top - EPS && cur.end > cur.top) {   // inside a tall section
-        if (cur.end - cur.top <= vh() * .7) return cur.end;            // moderately tall: one glide shows the rest
-        return y + delta > cur.end ? cur.end : null;                    // very tall: scroll through it normally
-      }
-      const nxt = S[S.indexOf(cur) + 1];
-      return nxt ? nxt.top : null;
-    }
-    if (y > cur.top + EPS && cur.end > cur.top) {               // inside a tall section going up
-      if (cur.end - cur.top <= vh() * .7) return cur.top;
-      return y + delta < cur.top ? cur.top : null;
-    }
-    if (y > cur.top + EPS) return cur.top;
-    const prv = S[S.indexOf(cur) - 1];
-    return prv ? prv.end : null;                                // land on the bottom of a tall previous section
+    const y = scrollY, w = topOf(work), h = topOf(hero);
+    if (dir > 0) return y < w - EPS ? w : null;                 // anywhere in the hero, going down
+    if (y <= h + EPS) return null;                              // already at the top
+    if (y < w - EPS) return h;                                  // between the two, going up
+    if (y <= w + EPS) return h;                                 // at the top of work, going up
+    return y + delta < w ? w : null;                            // don't overshoot past the top of work
   };
 
   addEventListener('wheel', e => {

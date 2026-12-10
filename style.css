@@ -731,7 +731,7 @@ button { font: inherit; color: inherit; }
 
 /* ==========================================================================
    Full-screen sections with snapping (homepage). snap.js drives desktop;
-   touch screens use native scroll-snap. The footer is not a snap stop.
+   touch screens use native scroll-snap. Only hero -> work snaps.
    ========================================================================== */
 [data-snap] {
   min-height: 100svh; box-sizing: border-box;
@@ -742,10 +742,9 @@ button { font: inherit; color: inherit; }
 .hero[data-snap] { justify-content: flex-end; }   /* hero keeps its headline at the bottom; the crowd fills the space above */   /* centred blocks keep their full width in the column layout */
 .has-snap { scroll-behavior: auto; }                 /* the script does its own easing */
 @media (pointer: coarse) and (prefers-reduced-motion: no-preference) {
-  html:has([data-snap]) { scroll-snap-type: y mandatory; }
-  [data-snap] { scroll-snap-align: start; }
+  html:has([data-snap]) { scroll-snap-type: y proximity; }   /* only hero -> work snaps; the rest scrolls freely */
+  .hero[data-snap], #work[data-snap] { scroll-snap-align: start; }
   .hero[data-snap] { scroll-snap-stop: always; }
-  .contact { scroll-snap-align: end; }              /* lets you reach the bottom of the page */
 }
 
 
