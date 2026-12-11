@@ -467,6 +467,7 @@ button { font: inherit; color: inherit; }
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2;
   transform: scale(1.12); transition: transform 1.4s var(--ease), filter .8s var(--ease);
 }
+.reel__card > img.reel__img--top { object-position: 50% 22%; }   /* keep the top of the phone in view when the card is wide */
 .reel__shade {
   position: absolute; inset: 0; z-index: -1;
   background: linear-gradient(180deg, rgba(10, 10, 12, .35) 0%, rgba(10, 10, 12, 0) 28%, rgba(10, 10, 12, .2) 50%, rgba(10, 10, 12, .88) 100%);
