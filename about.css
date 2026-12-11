@@ -117,14 +117,14 @@ ol { list-style: none; }
 .chapter--mission .aside { padding-bottom: 6px; border-left: 2px solid var(--accent); padding-left: 22px; }
 
 /* Travel: the strip slides sideways while the section is pinned */
-.travel { position: relative; height: 260svh; }
+.travel { position: relative; height: 520svh; }
 .travel__stage { position: sticky; top: 0; height: 100svh; overflow: hidden; display: grid; grid-template-rows: auto 1fr; align-content: center; gap: clamp(24px, 4vh, 44px); padding: 90px 0 40px; }
 .travel__head { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: end; padding: 0 var(--gutter); max-width: 1440px; width: 100%; margin: 0 auto; }
 .travel__head .places { margin-top: 0; }
 .travel__strip { display: flex; gap: clamp(16px, 2vw, 28px); padding: 0 var(--gutter); width: max-content; will-change: transform; align-items: flex-start; }
 .travel__strip figure { margin: 0; flex: none; }
 .travel__strip img { height: min(52svh, 520px); width: auto; border-radius: 6px; object-fit: cover; }
-.travel__strip figure:nth-child(2) { margin-top: 6svh; }
+.travel__strip figure:nth-child(even) { margin-top: 6svh; }
 .travel__strip figcaption { margin-top: 10px; font-size: 14px; color: var(--muted); }
 
 /* Full-bleed close */
