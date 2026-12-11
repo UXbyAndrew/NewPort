@@ -670,9 +670,7 @@ button { font: inherit; color: inherit; }
 .roles-list span {
   display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px;
   border: 1px solid var(--line); background: #fff; font: 400 clamp(16px, 1.4vw, 19px)/1 var(--display);
-  transition: background .3s, color .3s, border-color .3s, transform .4s var(--ease);
 }
-@media (hover: hover) { .roles-list span:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); transform: translateY(-2px); } }
 .hero--crowd .hero__title .hero__human { line-height: inherit; }
 
 /* "I keep it human.": brand blue; a light-blue spotlight follows the cursor through the letters */
