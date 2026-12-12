@@ -1,207 +1,162 @@
-/* About — reveals and gentle photo drift. No dependencies. */
-(() => {
+/* About: hero reveal, photo chips, rules compare, photo pile and viewer. No dependencies. */
+{
   document.documentElement.classList.add('js');
+  const yr = document.querySelector('[data-year]'); if (yr) yr.textContent = new Date().getFullYear();
+  { let d = 0; const h = document.querySelector('.open h1');
+    const wrap = n => { if (n.nodeType === 3) { const f = document.createDocumentFragment(); n.textContent.split(/(\s+)/).forEach(w => { if (!w) return; if (/^\s+$/.test(w)) { f.append(w); return; } const o = document.createElement('span'); o.className = 'wd'; const i = document.createElement('span'); i.style.setProperty('--d', d++); i.textContent = w; o.append(i); f.append(o); }); n.replaceWith(f); } else [...n.childNodes].forEach(wrap); };
+    [...h.childNodes].forEach(wrap); }
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const y = document.querySelector('[data-year]'); if (y) y.textContent = new Date().getFullYear();
 
+  const rev = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rev.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('[data-r]').forEach(el => rev.observe(el));
 
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
-  }), { rootMargin: '0px 0px -12% 0px' });
-  document.querySelectorAll('[data-r]').forEach(el => io.observe(el));
+  // 01 chips
+  const pop = document.querySelector('.pop'), popImg = pop.querySelector('img'), popCap = pop.querySelector('p');
+  const showPop = c => { const r = c.getBoundingClientRect(); popImg.src = c.querySelector('img').src; popCap.textContent = c.dataset.cap;
+    pop.style.left = (r.left + r.width / 2) + 'px'; pop.style.top = r.top + 'px'; pop.classList.add('on'); };
+  document.querySelectorAll('.chip').forEach(c => {
+    c.addEventListener('pointerenter', () => showPop(c)); c.addEventListener('focus', () => showPop(c));
+    c.addEventListener('pointerleave', () => pop.classList.remove('on')); c.addEventListener('blur', () => pop.classList.remove('on'));
+  });
+  addEventListener('scroll', () => pop.classList.remove('on'), { passive: true });
 
-  // Beyond design: pick a role, or flick the photo deck
-  const sec = document.querySelector('[data-deck]');
-  if (sec) {
-    const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
-    const deck = sec.querySelector('[data-stack]');
-    const cards = [...deck.querySelectorAll('.card')];
-    const btns = [...sec.querySelectorAll('.role-btn')];
-    const segs = [...sec.querySelectorAll('.seg')];
-    const line = sec.querySelector('.deck-sec__line');   // optional; the description line was removed
-    const count = sec.querySelector('[data-count]');
-    const playBtn = sec.querySelector('[data-play]');
-    const N = cards.length, DUR = 5200;
-    cards.forEach((c, i) => c.querySelector('figcaption').dataset.n = String(i + 1).padStart(2, '0') + ' / ' + String(N).padStart(2, '0'));
-    const POS = [ [0, 0, -2, 1], [16, 10, 4, .965], [-14, 18, -6, .93], [20, 26, 7, .9] ];
-    let order = cards.map((_, i) => i);
-    const layout = () => order.forEach((ci, pos) => {
-      const c = cards[ci], [x, y, r, s] = POS[pos];
-      c.style.setProperty('--x', x + 'px'); c.style.setProperty('--y', y + 'px');
-      c.style.setProperty('--r', r + 'deg'); c.style.setProperty('--s', s);
-      c.style.zIndex = 10 - pos;
-      c.setAttribute('aria-hidden', pos === 0 ? 'false' : 'true');
+  // 02 bench: one example per rule, drag to compare, callouts say why
+  const CO = {
+    s: [['l','s1','Shouting banner'],['l','s2','Upsells at the worst moment'],['l','s3','Four equal buttons'],['r','s4','Just what you pay'],['r','s5','One clear action'],['r','s6','Code tucked away']],
+    c: [['l','c1','Says nothing'],['l','c2','Placeholder as label'],['l','c3','Guess the icons'],['r','c4','Names the task'],['r','c5','Labels stay visible'],['r','c6','Says what happens next']],
+    h: [['l','h1','Error in robot'],['l','h2','Wiped their input'],['l','h3','Tiny targets'],['r','h4','Keeps what they typed'],['r','h5','Says how to fix it'],['r','h6','Thumb-sized']],
+    i: [['l','i1','Default by gut'],['l','i2','"Trust us"'],['r','i3','Default from data'],['r','i4','Shows the why']]
+  };
+  const NAMES = { s: 'simplicity', c: 'clarity', h: 'human', i: 'informed' };
+  const tabs = [...document.querySelectorAll('.fd')], withLbl = document.querySelector('[data-with]');
+  const cmp = document.querySelector('.cmp'), frm = cmp.querySelector('.frame'), rng = cmp.querySelector('.rng'), cos = cmp.querySelector('.cos');
+  let cur = 's';
+  const place = () => {
+    const sc = cmp.querySelector(`.scene[data-k="${cur}"]`), cr = cmp.getBoundingClientRect(), fr = frm.getBoundingClientRect();
+    cos.innerHTML = CO[cur].map(([side, id, t]) => `<span class="co ${side}" data-id="${id}">${side === 'l' ? `<b></b><i></i>` : `<i></i><b></b>`}</span>`).join('');
+    [...cos.children].forEach((el, n) => {
+      const [side, id, t] = CO[cur][n]; el.querySelector('b').textContent = t;
+      const tg = sc.querySelector(`[data-co="${id}"]`); if (!tg) return;
+      const r = tg.getBoundingClientRect();
+      el.style.top = (r.top + r.height / 2 - cr.top) + 'px';
+      if (side === 'l') el.style.right = (cr.right - fr.left + 6) + 'px'; else el.style.left = (fr.right - cr.left + 6) + 'px';
+      requestAnimationFrame(() => setTimeout(() => el.classList.add('on'), n * 60));
     });
-
-    /* ----- autoplay: only while on screen, untouched, and motion is welcome ----- */
-    let timer = 0, inView = false, hold = false, userPaused = reduced, idleUntil = 0;
-    const canPlay = () => inView && !hold && !userPaused && performance.now() > idleUntil;
-    const schedule = () => {
-      clearTimeout(timer);
-      sec.classList.toggle('is-playing', !userPaused);
-      sec.classList.toggle('is-paused', !canPlay());
-      // restart the fill animation on the active segment
-      const on = segs[order[0]]; const bar = on && on.querySelector('i');
-      if (bar) { bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = ''; }
-      if (canPlay()) timer = setTimeout(() => next(1, true), DUR);
-    };
-    const touched = () => { idleUntil = performance.now() + 9000; schedule(); setTimeout(schedule, 9100); };
-
-    const sync = () => {
-      const top = order[0];
-      btns.forEach((b, i) => { const on = i === top; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on); });
-      segs.forEach((s, i) => { s.classList.toggle('is-on', i === top); s.classList.toggle('is-done', i < top); });
-      count.textContent = String(top + 1).padStart(2, '0');
-      if (line) {
-        line.classList.add('is-swap');
-        setTimeout(() => { line.textContent = cards[top].dataset.line; line.classList.remove('is-swap'); }, reduced ? 0 : 180);
-      }
-    };
-    let busy = false;
-    const bringToTop = (ci, dir = 1) => {
-      if (busy || order[0] === ci) return;
-      const out = cards[order[0]];
-      out.classList.remove('is-tilt'); out.style.removeProperty('--tx'); out.style.removeProperty('--ty');
-      cards.forEach(c => c.classList.remove('is-peek'));
-      order = cards.map((_, k) => (ci + k) % N);
-      sync(); schedule();
-      if (reduced) { layout(); return; }
-      busy = true;
-      out.classList.add('is-fling'); out.style.zIndex = 11;
-      out.style.setProperty('--x', (dir * 115) + '%'); out.style.setProperty('--r', (dir * 16) + 'deg');
-      order.forEach((c2, pos) => { const c = cards[c2]; if (c === out) return; const [x, y, r, s] = POS[pos];
-        c.style.zIndex = 10 - pos; c.style.setProperty('--x', x + 'px'); c.style.setProperty('--y', y + 'px'); c.style.setProperty('--r', r + 'deg'); c.style.setProperty('--s', s); });
-      setTimeout(() => { out.classList.remove('is-fling'); layout(); busy = false; }, 380);
-    };
-    const next = (dir = 1, auto = false) => { if (!auto) touched(); bringToTop(order[1], dir); };
-    const go = (i, dir = 1) => { touched(); bringToTop(i, dir); };
-
-    btns.forEach((b, i) => {
-      b.addEventListener('click', () => go(i));
-      b.addEventListener('keydown', e => {
-        const k = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0;
-        if (!k) return; e.preventDefault();
-        const t = btns[(i + k + N) % N]; t.focus(); t.click();
-      });
-      // hover a role: its photo peeks out from behind the stack
-      if (fine) {
-        b.addEventListener('pointerenter', () => { if (order[0] !== i && !busy) cards[i].classList.add('is-peek'); });
-        b.addEventListener('pointerleave', () => cards[i].classList.remove('is-peek'));
-      }
+    // keep labels on the same side from overlapping
+    ['l', 'r'].forEach(sd => { let last = -1e9; [...cos.querySelectorAll('.co.' + sd)].sort((a, b) => parseFloat(a.style.top) - parseFloat(b.style.top)).forEach(el => { let t = parseFloat(el.style.top); if (t - last < 38) { t = last + 38; el.style.top = t + 'px'; } last = t; }); });
+    // small screens: the same tags sit on the card itself, on the side they describe
+    cmp.querySelectorAll('.ti').forEach(t => t.remove());
+    CO[cur].forEach(([side, id, t], n) => {
+      const tg = sc.querySelector(`[data-co="${id}"]`); if (!tg) return;
+      const layer = tg.closest('.v'), lr = layer.getBoundingClientRect(), r = tg.getBoundingClientRect();
+      const el = document.createElement('span'); el.className = 'ti ' + side; el.textContent = t;
+      el.style.top = (r.top + r.height / 2 - lr.top) + 'px'; layer.append(el);
+      setTimeout(() => el.classList.add('on'), 80 + n * 60);
     });
-    segs.forEach((s, i) => s.addEventListener('click', () => go(i, i > order[0] ? 1 : -1)));
-    sec.querySelector('[data-next]').addEventListener('click', () => next(1));
-    if (playBtn) playBtn.addEventListener('click', () => {
-      userPaused = !userPaused;
-      playBtn.setAttribute('aria-pressed', userPaused); playBtn.setAttribute('aria-label', userPaused ? 'Play slideshow' : 'Pause slideshow');
-      idleUntil = 0; schedule();
-    });
+    ['l', 'r'].forEach(sd => { let last = -1e9; [...sc.querySelectorAll('.ti.' + sd)].sort((a, b) => parseFloat(a.style.top) - parseFloat(b.style.top)).forEach(el => { let t = parseFloat(el.style.top); if (t - last < 30) { t = last + 30; el.style.top = t + 'px'; } last = t; }); });
+  };
+  const pick = k => {
+    cur = k;
+    tabs.forEach(t => t.setAttribute('aria-selected', t.dataset.k === k));
+    cmp.querySelectorAll('.scene').forEach(s => s.classList.toggle('on', s.dataset.k === k));
+    withLbl.textContent = 'With ' + NAMES[k];
+    place();
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => { pick(t.dataset.k); sweep(); });
+    t.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; e.preventDefault(); const n = tabs[(i + d + 4) % 4]; n.focus(); pick(n.dataset.k); });
+  });
+  const setP = (v, anim) => { frm.classList.toggle('anim', !!anim && !reduced); frm.style.setProperty('--p', v + '%'); rng.value = v; };
+  rng.addEventListener('input', () => setP(rng.value, false));
+  const sweep = () => { if (reduced) { setP(50); return; } setP(88, true); setTimeout(() => setP(50, true), 650); };
+  addEventListener('resize', place);
+  if (document.fonts) document.fonts.ready.then(place);
+  pick('s');
+  new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { place(); sweep(); o.disconnect(); } }), { threshold: .5 }).observe(cmp);
 
-    // hovering or focusing anywhere in the section holds the slideshow
-    sec.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hold = true; schedule(); } });
-    sec.addEventListener('pointerleave', () => { hold = false; schedule(); });
-    sec.addEventListener('focusin', () => { hold = true; schedule(); });
-    sec.addEventListener('focusout', e => { if (!sec.contains(e.relatedTarget)) { hold = false; schedule(); } });
-
-    // tilt + light sheen on the top photo, following the cursor
-    if (fine && !reduced) {
-      deck.addEventListener('pointermove', e => {
-        if (drag || busy) return;
-        const c = cards[order[0]], r = c.getBoundingClientRect();
-        const nx = (e.clientX - r.left) / r.width - .5, ny = (e.clientY - r.top) / r.height - .5;
-        c.classList.add('is-tilt');
-        c.style.setProperty('--tx', (nx * 10).toFixed(2) + 'deg'); c.style.setProperty('--ty', (-ny * 8).toFixed(2) + 'deg');
-        c.style.setProperty('--gx', ((nx + .5) * 100).toFixed(1) + '%'); c.style.setProperty('--gy', ((ny + .5) * 100).toFixed(1) + '%');
-      });
-      deck.addEventListener('pointerleave', () => { const c = cards[order[0]]; c.classList.remove('is-tilt'); c.style.removeProperty('--tx'); c.style.removeProperty('--ty'); });
-    }
-
-    // drag / swipe the top card
-    let drag = null;
-    deck.addEventListener('pointerdown', e => {
-      const top = cards[order[0]];
-      if (busy || !top.contains(e.target)) return;
-      top.classList.remove('is-tilt'); top.style.removeProperty('--tx'); top.style.removeProperty('--ty');
-      drag = { x0: e.clientX, y0: e.clientY, dx: 0, card: top, moved: false };
-      top.classList.add('is-drag'); top.setPointerCapture(e.pointerId);
-      hold = true; schedule();
-    });
-    deck.addEventListener('pointermove', e => {
-      if (!drag) return;
-      drag.dx = e.clientX - drag.x0; const dy = (e.clientY - drag.y0) * .25;
-      if (Math.abs(drag.dx) > 4) drag.moved = true;
-      drag.card.style.setProperty('--x', drag.dx + 'px'); drag.card.style.setProperty('--y', dy + 'px');
-      drag.card.style.setProperty('--r', (-2 + drag.dx * .06) + 'deg');
-      // the card underneath rises a little as you pull
-      const under = cards[order[1]], k = Math.min(1, Math.abs(drag.dx) / 140);
-      under.style.setProperty('--s', (.965 + .035 * k).toFixed(3)); under.style.setProperty('--r', (4 - 6 * k).toFixed(2) + 'deg');
-    });
-    const end = e => {
-      if (!drag) return;
-      const { dx, card, moved } = drag; drag = null;
-      card.classList.remove('is-drag');
-      if (e && e.pointerType !== 'mouse') hold = false;
-      if (Math.abs(dx) > 70) next(dx > 0 ? 1 : -1);
-      else if (!moved) next(1);
-      else { layout(); schedule(); }
-    };
-    deck.addEventListener('pointerup', end); deck.addEventListener('pointercancel', end);
-
-    // first time the section shows up: a small nudge so people know the stack moves
-    let nudged = false;
-    new IntersectionObserver(es => es.forEach(en => {
-      inView = en.intersectionRatio >= .45;
-      if (inView && !nudged && !reduced) {
-        nudged = true;
-        const c = cards[order[0]];
-        setTimeout(() => { c.classList.add('is-nudge'); cards[order[1]].classList.add('is-peek'); }, 500);
-        setTimeout(() => { c.classList.remove('is-nudge'); cards[order[1]].classList.remove('is-peek'); }, 1600);
-      }
-      schedule();
-    }), { threshold: [0, .45, .7] }).observe(sec);
-
-    layout(); sync(); schedule();
-
-    // keep every role on one line: shrink the role size if the longest won't fit its column
-    const rolesBox = sec.querySelector('.roles');
-    const fitRoles = () => {
-      btns.forEach(b => { b.style.fontSize = ''; });
-      if (innerWidth <= 860) return;
-      const avail = rolesBox.clientWidth - 26;               // room for the active nudge
-      const widest = Math.max(...btns.map(b => b.scrollWidth));
-      if (widest > avail) { const fs = parseFloat(getComputedStyle(btns[0]).fontSize) * avail / widest; btns.forEach(b => { b.style.fontSize = fs.toFixed(1) + 'px'; }); }
-    };
-    fitRoles();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitRoles);
-    let fitT; addEventListener('resize', () => { clearTimeout(fitT); fitT = setTimeout(fitRoles, 120); });
-  }
-
-  if (reduced) return;
-  // photos drift a little slower than the page
-  const drift = [...document.querySelectorAll('[data-drift]')];
-  let ticking = false;
+  // 04 pile: scroll progress spreads the prints from a stack to the table
+  const pile = document.querySelector('.pile'), prs = [...document.querySelectorAll('.pr')], sub = document.querySelector('.pile__h .sub');
+  const TD = [[-38,-28,-4],[-4,-32,3],[36,-26,5],[-42,6,3],[42,4,-3],[-26,30,-5],[4,32,2],[32,30,4]];
+  const TM = [[-31,-36,-4],[0,-38,3],[31,-35,5],[-31,22,3],[0,23,-3],[31,21,-4],[-16,40,4],[16,41,-3]];
+  const P = prs.map((_, i) => [(i % 3 - 1) * 14, ((i * 7) % 5 - 2) * 9, ((i * 37) % 25) - 12]);
+  const ease = t => 1 - Math.pow(1 - t, 3);
+  let pp = 0, running = false;
   const frame = () => {
-    ticking = false;
-    const vh = innerHeight;
-    drift.forEach(el => {
-      const r = el.getBoundingClientRect();
-      if (r.bottom < 0 || r.top > vh) return;
-      const c = (r.top + r.height / 2 - vh / 2) / vh;
-      el.querySelector('img').style.setProperty('--dy', (c * -5).toFixed(2) + '%');
+    const r = pile.getBoundingClientRect(), span = r.height - innerHeight;
+    const goal = Math.min(1, Math.max(0, -r.top / (span * .78)));
+    pp += (goal - pp) * .14; if (Math.abs(goal - pp) < .0005) pp = goal;
+    const p = pp;
+    const narrow = innerWidth <= 860, T = narrow ? TM : TD, sx = 1;
+    prs.forEach((el, i) => {
+      const t = ease(Math.min(1, Math.max(0, (p - i * .035) / .72)));
+      const [tx, ty, tr] = T[i], [px, py, pr] = P[i];
+      const x = px + (tx * sx * innerWidth / 100 - px) * t, y = py + (ty * innerHeight / 100 - py) * t, rot = pr + (tr - pr) * t;
+      el.style.transform = `translate(calc(-50% + ${x.toFixed(1)}px), calc(-50% + ${y.toFixed(1)}px)) rotate(${rot.toFixed(2)}deg) scale(${(1.15 - .15 * t).toFixed(3)})`;
+      el.style.setProperty('--r', rot.toFixed(2) + 'deg');
+      el.style.zIndex = 10 - i;
+      el.style.setProperty('--o', Math.max(0, (t - .85) / .15).toFixed(2));
     });
+    sub.style.setProperty('--o', Math.max(0, (p - .85) / .15).toFixed(2));
   };
-  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
-  // travel strip slides sideways while its section is pinned
-  const tr = document.querySelector('[data-travel]'), strip = document.querySelector('[data-strip]');
-  const slide = () => {
-    if (!tr || innerWidth <= 860) return;
-    const r = tr.getBoundingClientRect(), len = tr.offsetHeight - innerHeight;
-    const p = Math.min(1, Math.max(0, -r.top / Math.max(len, 1)));
-    const dist = Math.max(strip.scrollWidth - innerWidth, 0);
-    strip.style.transform = `translate3d(${(-p * dist).toFixed(1)}px,0,0)`;
+  if (!reduced) {
+    const loop = () => { const before = pp; frame(); const r = pile.getBoundingClientRect(); const goal = Math.min(1, Math.max(0, -r.top / ((r.height - innerHeight) * .78)));
+      if (Math.abs(goal - pp) > .0005 || before !== pp) requestAnimationFrame(loop); else running = false; };
+    const req = () => { if (!running) { running = true; requestAnimationFrame(loop); } };
+    addEventListener('scroll', req, { passive: true }); addEventListener('resize', req);
+    { const r = pile.getBoundingClientRect(); pp = Math.min(1, Math.max(0, -r.top / ((r.height - innerHeight) * .78))); } frame(); }
+
+  // 04 viewer: the print flies from the table to centre stage, and back again on close
+  const lb = document.querySelector('.lb2'), lbImg = lb.querySelector('.lb2__img'), lbCap = lb.querySelector('.lb2__cap p'), lbCt = lb.querySelector('.lb2__cap span'), lbTh = lb.querySelector('.lb2__th'), lbSt = lb.querySelector('.lb2__st');
+  const pad = n => String(n).padStart(2, '0');
+  const tints = prs.map(() => '#333');
+  prs.forEach((el, i) => { const im = el.querySelector('img'); const go = () => { try { const c = document.createElement('canvas'); c.width = c.height = 6; const x = c.getContext('2d'); x.drawImage(im, 0, 0, 6, 6); const d = x.getImageData(0, 0, 6, 6).data; let r = 0, g = 0, b = 0; for (let k = 0; k < d.length; k += 4) { r += d[k]; g += d[k + 1]; b += d[k + 2]; } const n = d.length / 4; tints[i] = `rgb(${r / n | 0},${g / n | 0},${b / n | 0})`; } catch (e) {} }; im.complete ? go() : im.addEventListener('load', go); });
+  lbTh.innerHTML = prs.map((el, i) => `<button type="button" aria-label="Photo ${i + 1}"><img src="${el.querySelector('img').src}" alt=""></button>`).join('');
+  const thBtns = [...lbTh.children];
+  let li = 0, back = null, busy = false;
+  const fill = (i, dir) => {
+    li = (i + prs.length) % prs.length; const el = prs[li], im = el.querySelector('img');
+    lbImg.src = im.src; lbImg.alt = im.alt;
+    lbCap.textContent = el.querySelector('figcaption').textContent; lbCt.textContent = pad(li + 1) + ' / ' + pad(prs.length);
+    lb.style.setProperty('--tint', tints[li]);
+    thBtns.forEach((b, k) => b.setAttribute('aria-current', k === li));
+    if (dir) { lbImg.style.setProperty('--dx', (dir * 28) + 'px'); lbImg.classList.remove('swap'); void lbImg.offsetWidth; lbImg.classList.add('swap'); }
   };
-  addEventListener('scroll', () => requestAnimationFrame(slide), { passive: true });
-  addEventListener('resize', slide);
-  slide();
-  frame();
-})();
+  const target = im => { const s = lbSt.getBoundingClientRect(), ar = im.naturalWidth / im.naturalHeight || 1; let w = s.width, h = w / ar; if (h > s.height) { h = s.height; w = h * ar; } return { left: s.left + (s.width - w) / 2, top: s.top + (s.height - h) / 2, width: w, height: h }; };
+  const fly = (el, toViewer) => new Promise(res => {
+    const im = el.querySelector('img'), src = im.getBoundingClientRect(), t = target(im), r = parseFloat(el.style.getPropertyValue('--r')) || 0;
+    const f = document.createElement('img'); f.className = 'fly'; f.src = im.src;
+    Object.assign(f.style, { left: t.left + 'px', top: t.top + 'px', width: t.width + 'px', height: t.height + 'px' }); document.body.append(f);
+    const s = src.width / t.width, dx = (src.left + src.width / 2) - (t.left + t.width / 2), dy = (src.top + src.height / 2) - (t.top + t.height / 2);
+    const small = `translate(${dx}px,${dy}px) rotate(${r}deg) scale(${s})`, big = 'none';
+    const go = () => { const a = f.animate([{ transform: toViewer ? small : big }, { transform: toViewer ? big : small }], { duration: toViewer ? 900 : 800, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'forwards' });
+      a.onfinish = () => { if (toViewer) { lbImg.style.opacity = 1; requestAnimationFrame(() => requestAnimationFrame(() => { f.remove(); lbImg.style.opacity = ''; res(); })); } else { f.remove(); res(); } }; };
+    (f.decode ? f.decode() : Promise.resolve()).catch(() => {}).then(go);
+  });
+  const openLb = async i => {
+    if (busy) return; busy = true; back = document.activeElement; fill(i);
+    document.body.style.overflow = 'hidden'; lb.classList.add('on');
+    if (lbImg.decode) await lbImg.decode().catch(() => {});
+    if (!reduced) { prs[li].classList.add('gone'); await fly(prs[li], true); }
+    lb.classList.add('ready'); lb.querySelector('.lb2__x').focus(); busy = false;
+  };
+  const closeLb = async () => {
+    if (busy) return; busy = true; lb.classList.remove('ready');
+    const el = prs[li]; prs.forEach(p => p.classList.remove('gone'));
+    if (!reduced) { el.classList.add('gone'); lbImg.style.transition = 'none'; lbImg.style.opacity = 0; lb.querySelector('.lb2__bg').style.opacity = 0; await fly(el, false); lbImg.style.transition = ''; lbImg.style.opacity = ''; lb.querySelector('.lb2__bg').style.opacity = ''; el.classList.remove('gone'); }
+    lb.classList.remove('on'); document.body.style.overflow = ''; if (back) back.focus(); busy = false;
+  };
+  const step = d => { prs[li].classList.remove('gone'); fill(li + d, d); prs[li].classList.add('gone'); };
+  prs.forEach((el, i) => {
+    el.tabIndex = 0; el.setAttribute('role', 'button'); el.setAttribute('aria-label', 'View larger: ' + el.querySelector('figcaption').textContent);
+    el.addEventListener('click', () => openLb(i)); el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLb(i); } });
+  });
+  thBtns.forEach((b, k) => b.addEventListener('click', () => { if (k !== li) step(k - li); }));
+  lb.querySelector('.lb2__x').addEventListener('click', closeLb);
+  lb.querySelector('.lb2__pv').addEventListener('click', () => step(-1));
+  lb.querySelector('.lb2__nx').addEventListener('click', () => step(1));
+  lb.addEventListener('click', e => { if (e.target.classList.contains('lb2__bg') || e.target === lbSt) closeLb(); });
+  addEventListener('keydown', e => { if (!lb.classList.contains('ready')) return; if (e.key === 'Escape') closeLb(); if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
+  let tx0 = null; lb.addEventListener('touchstart', e => tx0 = e.touches[0].clientX, { passive: true });
+  lb.addEventListener('touchend', e => { if (tx0 == null) return; const d = e.changedTouches[0].clientX - tx0; if (Math.abs(d) > 50) step(d < 0 ? 1 : -1); tx0 = null; });
+
+}
