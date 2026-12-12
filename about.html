@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>About Andrew — UXbyAndrew</title>
-  <meta name="description" content="Andrew Arquines: senior UX designer, dad, husband, son, adventurer, gamer, and collector of experiences.">
+  <meta name="description" content="Andrew Arquines: senior product designer, dad, explorer, gamer and always a ninja. The four rules he designs by, shown on real screens.">
   <meta name="theme-color" content="#f2f0eb">
   <meta property="og:title" content="About Andrew — UXbyAndrew">
   <meta property="og:image" content="assets/img/hero-andrew.webp">
@@ -17,8 +17,10 @@
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap"></noscript>
   <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=chillax@300,400,500,600&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=chillax@300,400,500,600&display=swap"></noscript>
-  <link rel="stylesheet" href="nav.css?v=202612041627">
-  <link rel="stylesheet" href="about.css?v=202612041627">
+  <link rel="preload" href="assets/fonts/InstrumentSerif-Italic.ttf" as="font" type="font/ttf" crossorigin>
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="stylesheet" href="nav.css?v=202612120900">
+  <link rel="stylesheet" href="about.css?v=202612120900">
 </head>
 
 <body>
@@ -39,164 +41,174 @@
     </a>
   </header>
 
-  <!-- Opening frame -->
-  <section class="open" data-nav-dark aria-labelledby="name">
-    <figure class="open__img"><img src="assets/img/hero-andrew.webp" srcset="assets/img/hero-andrew-800.webp 800w, assets/img/hero-andrew.webp 1600w" sizes="100vw" alt="Andrew sitting on a wide set of outdoor stairs, palm trees behind him" width="1600" height="1066" fetchpriority="high"></figure>
-    <div class="open__txt">
-      <h1 id="name" class="open__name">Andrew Arquines</h1>
-      <p class="open__role">Senior UX Designer</p>
+<section class="open" data-nav-dark aria-labelledby="h1">
+  <img src="assets/img/hero-andrew.webp" srcset="assets/img/hero-andrew-800.webp 800w, assets/img/hero-andrew.webp 1600w" sizes="100vw" alt="Andrew sitting on a wide set of outdoor stairs, palm trees behind him">
+  <div class="open__t">
+    <p class="open__who">Andrew Arquines <span>· Senior Product Designer</span></p>
+    <h1 id="h1">I collect experiences, then design <em>better ones.</em></h1>
+  </div>
+</section>
+
+<main id="story">
+  <section class="wrap intro" aria-labelledby="in-h">
+    <p class="eb" id="in-h"><span>(01)</span> Hi, I'm Andrew</p>
+    <p class="say" data-r>
+      <span class="r"><span class="w">Designer</span><button class="chip" type="button" data-cap="Running a workshop" aria-label="Photo: running a workshop"><img src="assets/img/andrew-workshop.webp" alt=""></button>,</span>
+      <span class="r"><span class="w">dad</span><button class="chip" type="button" data-cap="Rome, with my favorite people" aria-label="Photo: Rome with family"><img src="assets/img/life-family-800.webp" alt=""></button>,</span>
+      <span class="r"><span class="w">explorer</span><button class="chip" type="button" data-cap="Iceland, behind the falls" aria-label="Photo: Iceland waterfall"><img src="assets/img/life-iceland-falls-800.webp" alt=""></button>,</span>
+      <span class="r"><span class="w">gamer</span><button class="chip" type="button" data-cap="Built it myself" aria-label="Photo: custom PC build"><img src="assets/img/life-pc-build-800.webp" alt=""></button>,</span>
+      <span class="r">always a ninja<button class="chip" type="button" data-cap="Always a ninja" aria-label="Photo: Andrew in an Always a Ninja tee"><img src="assets/img/life-mural-800.webp" alt=""></button>,</span>
+      <span class="tail">and every one of them shows up in the <em>work.</em></span>
+    </p>
+  </section>
+
+  <section class="wrap bench" aria-labelledby="ru-h">
+    <p class="eb"><span>(02)</span> What I design by</p>
+    <h2 id="ru-h" data-r>Four rules, <em>shown</em> not told.</h2>
+    <p class="bench__sub" data-r>Pick a rule, then drag across to see what it changes.</p>
+
+    <div class="lab2">
+      <div class="tabs" role="tablist" aria-label="Design rules">
+        <button class="fd" role="tab" data-k="s" aria-selected="true"><span class="row"><strong>Simplicity</strong><span class="sw" aria-hidden="true"></span></span><p>Find what works and keep the noise low.</p></button>
+        <button class="fd" role="tab" data-k="c" aria-selected="false"><span class="row"><strong>Clarity</strong><span class="sw" aria-hidden="true"></span></span><p>Every element and label says exactly what it does.</p></button>
+        <button class="fd" role="tab" data-k="h" aria-selected="false"><span class="row"><strong>Human</strong><span class="sw" aria-hidden="true"></span></span><p>It should work for people from start to end.</p></button>
+        <button class="fd" role="tab" data-k="i" aria-selected="false"><span class="row"><strong>Informed</strong><span class="sw" aria-hidden="true"></span></span><p>Data settles it, not opinions.</p></button>
+      </div>
+
+      <div class="cmp">
+        <div class="frame" style="--p:50%">
+          <span class="tag l">Without</span><span class="tag r" data-with>With simplicity</span>
+          <div class="scenes">
+          <div class="scene on" data-k="s">
+            <div class="v bf"><div class="ui m"><div class="promo" data-co="s1">FREE SHIPPING TODAY ONLY!!!</div><div class="in">
+              <h4>Your Cart (2) <span class="bd">HOT</span><span class="bd">NEW</span></h4>
+              <div class="row2"><span>12 ft container</span><span>$219</span></div><div class="row2"><span>Lock</span><span>$30</span></div>
+              <div class="f">Coupon code</div><div class="row2"><span>+ Add protection plan</span><span>$9/mo</span></div>
+              <div class="row2"><span>Customers also bought</span></div><div class="ups" data-co="s2"><i></i><i></i><i></i></div>
+              <div class="bt" data-co="s3"><span class="p">Checkout</span><span>PayPal</span><span>Save for later</span><span>Keep shopping</span></div>
+              <p class="fine">Taxes and fees calculated later. Offer excludes some areas. See terms.</p></div></div></div>
+            <div class="v af"><div class="ui c"><div class="in">
+              <h4>Your order</h4>
+              <div class="row2"><span>12 ft container</span><span>$219</span></div><div class="row2"><span>Lock</span><span>$30</span></div>
+              <div class="row2"><span>Delivery</span><span>Mar 14</span></div>
+              <div class="row2 tot" data-co="s4"><span>Total</span><span>$249</span></div>
+              <div class="go" data-co="s5">Checkout</div><span class="lnk" data-co="s6">Have a code?</span></div></div></div>
+          </div>
+          <div class="scene" data-k="c">
+            <div class="v bf"><div class="ui m"><div class="in">
+              <h4 data-co="c1">Configure</h4><div class="f" data-co="c2">Zip*</div><div class="f">Date*</div><div class="f">Size ▾</div><div class="f">Email*</div><div class="f">Notes</div>
+              <div class="bt" data-co="c3"><span>↺</span><span>✎</span><span>?</span><span class="p">Submit</span></div>
+              <p class="fine">* Required. Fields may be validated upon submission.</p></div></div></div>
+            <div class="v af"><div class="ui c"><div class="in">
+              <h4 data-co="c4">Get a moving quote</h4>
+              <span class="lb" data-co="c5">Pickup ZIP code</span><div class="f">33602</div>
+              <span class="lb">Move date</span><div class="f">Mar 14</div>
+              <div class="go" data-co="c6">See my price</div></div></div></div>
+          </div>
+          <div class="scene" data-k="h">
+            <div class="v bf"><div class="ui m"><div class="in">
+              <h4>Pickup location</h4><div class="f" style="border-color:#e11d48">Zip*</div><p class="err" data-co="h1">ERR_422: INVALID_INPUT</p>
+              <div class="f" style="border-color:#e11d48">Address*</div><div class="f" style="border-color:#e11d48">City*</div><div class="f" style="border-color:#e11d48">State*</div><div class="f" style="border-color:#e11d48">Phone*</div>
+              <p class="fine" data-co="h2">All fields have been cleared. Please re-enter your information.</p>
+              <div class="bt" data-co="h3"><span>Back</span><span class="p">Next</span></div></div></div></div>
+            <div class="v af"><div class="ui c"><div class="in">
+              <h4>Where are we picking up?</h4>
+              <span class="lb">ZIP code</span><div class="f bad" data-co="h4">3360</div>
+              <p class="er" data-co="h5">That looks short. US ZIP codes have 5 digits.</p>
+              <span class="lb">Street address</span><div class="f">401 Channelside Dr</div>
+              <div class="go" data-co="h6">Next</div></div></div></div>
+          </div>
+          <div class="scene" data-k="i">
+            <div class="v bf"><div class="ui m"><div class="in">
+              <h4>Choose a size</h4>
+              <p class="fine" style="font-size:11px">Our containers are perfect for any move! Pick the one that's right for you.</p>
+              <div class="szs"><div><b>8 ft</b>Studio</div><div><b>12 ft</b>2 bed</div><div class="pk" data-co="i1"><b>16 ft</b>4 bed<span class="stk">BEST VALUE!!!</span></div></div>
+              <div class="row2"><span>✓ Weatherproof</span><span>✓ Ground level</span></div>
+              <div class="row2"><span>✓ Steel frame</span><span>✓ Lockable</span></div><div class="row2"><span>✓ Insured</span><span>✓ Stackable</span></div>
+              <div class="bt"><span class="p">Continue</span><span>Compare all</span></div><p class="fine" data-co="i2">Recommended by our team.</p></div></div></div>
+            <div class="v af"><div class="ui c"><div class="in">
+              <h4>Choose a size</h4>
+              <div class="szs"><div><b>8 ft</b>Studio</div><div class="pk" data-co="i3"><b>12 ft</b>2 bed</div><div><b>16 ft</b>4 bed</div></div>
+              <div class="bars" data-co="i4"><div><span>8 ft</span><i style="--w:22%"></i><span>22%</span></div><div><span>12 ft</span><i style="--w:61%"></i><span>61%</span></div><div><span>16 ft</span><i style="--w:17%"></i><span>17%</span></div><small>What people moving a 2 bed home picked (sample data)</small></div>
+              <div class="go">Continue</div></div></div></div>
+          </div>
+          </div>
+          <div class="hd" aria-hidden="true"><span class="kn"><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span></div>
+          <input class="rng" type="range" min="0" max="100" value="50" aria-label="Drag to compare without and with the rule">
+        </div>
+        <div class="cos" aria-hidden="true"></div>
+      </div>
     </div>
   </section>
 
-  <main id="story">
-    <!-- 1 · Beyond design: pick a side of me, the photo deck answers -->
-    <section class="deck-sec" data-deck aria-labelledby="by-h">
-      <div class="deck-sec__copy">
-        <h2 id="by-h" class="deck-sec__k">Beyond design, I'm a</h2>
-        <div class="roles" role="group" aria-label="Pick a side of me">
-          <button type="button" class="role-btn is-on" aria-pressed="true" data-i="0">designer</button>
-          <button type="button" class="role-btn" aria-pressed="false" data-i="1">dad, husband &amp; son</button>
-          <button type="button" class="role-btn" aria-pressed="false" data-i="2">adventurer &amp; gamer</button>
-          <button type="button" class="role-btn" aria-pressed="false" data-i="3">experience collector</button>
-        </div>
-        <div class="deck-nav">
-          <span class="deck-nav__count" aria-hidden="true"><b data-count>01</b> / 04</span>
-          <div class="deck-nav__bar" role="group" aria-label="Photos">
-            <button type="button" class="seg is-on" data-seg="0" aria-label="Photo 1, designer"><i></i></button>
-            <button type="button" class="seg" data-seg="1" aria-label="Photo 2, dad, husband and son"><i></i></button>
-            <button type="button" class="seg" data-seg="2" aria-label="Photo 3, adventurer and gamer"><i></i></button>
-            <button type="button" class="seg" data-seg="3" aria-label="Photo 4, collector of experiences"><i></i></button>
-          </div>
-          <button type="button" class="deck-nav__play" data-play aria-label="Pause slideshow" aria-pressed="false">
-            <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
-            <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg>
-          </button>
-        </div>
-        <p class="deck-sec__hint" aria-hidden="true">Hover a role to peek. Tap, drag or flick the photos <span>→</span></p>
+  <section class="lead" data-nav-dark aria-labelledby="ld-h">
+    <div class="wrap">
+      <p class="eb" id="ld-h"><span>(03)</span> How I lead</p>
+      <blockquote data-r>“He talks to anyone, whether an intern or the CBO, with <b>respect and kindness.</b>”</blockquote>
+      <div class="who" data-r><img src="assets/img/t-maya.webp" alt=""><span><strong>Maya James</strong>Copywriter, Cirkul</span></div>
+      <p class="me" data-r>The best work I've shipped came from teams that felt looked after. That's the job I take most seriously.</p>
+      <div class="faces" data-r><img src="assets/img/t-brandon.webp" alt=""><img src="assets/img/t-barry.webp" alt=""><img src="assets/img/t-melanie.webp" alt=""><img src="assets/img/t-nick.webp" alt=""><img src="assets/img/t-victoria.webp" alt=""><a href="index.html#kind-words">More kind words →</a></div>
+    </div>
+  </section>
+
+  <section class="pile" aria-labelledby="sh-h">
+    <div class="pile__stage">
+      <div class="pile__h"><p class="eb"><span>(04)</span> Off the clock</p><h2 id="sh-h">A world of <em>experiences.</em></h2><p class="sub">Japan, Iceland, Ireland, Italy, and a desk that glows purple.</p></div>
+      <div class="prs">
+        <figure class="pr" style="--ar:3/4"><img src="assets/img/life-tokyo-800.webp" alt="Andrew in front of the life-size Unicorn Gundam in Tokyo"><figcaption>Tokyo, meeting a hero.</figcaption></figure>
+        <figure class="pr" style="--ar:4/3"><img src="assets/img/life-sushi-800.webp" alt="A plate of tuna nigiri and maki"><figcaption>Japan, one plate at a time.</figcaption></figure>
+        <figure class="pr" style="--ar:3/4"><img src="assets/img/life-kyoto-800.webp" alt="A narrow Kyoto street leading to a pagoda"><figcaption>Kyoto, early and quiet.</figcaption></figure>
+        <figure class="pr" style="--ar:4/3"><img src="assets/img/life-moher-800.webp" alt="Green sea cliffs over the Atlantic"><figcaption>The Cliffs of Moher.</figcaption></figure>
+        <figure class="pr" style="--ar:3/2"><img src="assets/img/life-kirkjufell-800.webp" alt="Kirkjufell mountain behind a small waterfall"><figcaption>Kirkjufell, worth the drive.</figcaption></figure>
+        <figure class="pr" style="--ar:3/4"><img src="assets/img/life-iceland-falls-800.webp" alt="A tall waterfall seen from behind"><figcaption>Iceland, behind the falls.</figcaption></figure>
+        <figure class="pr" style="--ar:4/3"><img src="assets/img/life-rome-800.webp" alt="Andrew taking a selfie at the Colosseum"><figcaption>The Colosseum, mid‑squint.</figcaption></figure>
+        <figure class="pr" style="--ar:4/3"><img src="assets/img/life-battlestation-800.webp" alt="An ultrawide monitor in a purple-lit gaming setup"><figcaption>Where the other adventures happen.</figcaption></figure>
       </div>
-      <div class="deck" data-stack>
-        <figure class="card" data-i="0" data-line="Since 2018, across martial arts education, hydration, moving and storage, and spend management.">
-          <img src="assets/img/andrew-workshop.webp" alt="Andrew leading a workshop in front of a wall of sticky notes" width="900" height="789">
-          <span class="card__glare" aria-hidden="true"></span>
-          <figcaption>Running a workshop.</figcaption>
-        </figure>
-        <figure class="card" data-i="1" data-line="The best co‑op team I've ever been on.">
-          <img src="assets/img/life-family.webp" srcset="assets/img/life-family-800.webp 800w, assets/img/life-family.webp 1000w" sizes="(max-width: 860px) 90vw, 520px" decoding="async" alt="Andrew, his wife and their daughter laughing in a selfie in Rome" width="1000" height="750" loading="lazy">
-          <span class="card__glare" aria-hidden="true"></span>
-          <figcaption>Rome, with my favorite people.</figcaption>
-        </figure>
-        <figure class="card" data-i="2" data-line="Happiest exploring somewhere new, on a trail or on a screen.">
-          <img src="assets/img/life-mural.webp" srcset="assets/img/life-mural-800.webp 800w, assets/img/life-mural.webp 1400w" style="object-position: 78% 50%" sizes="(max-width: 860px) 90vw, 520px" decoding="async" alt="Andrew in an Always a Ninja tee standing beside a red brick mural of a warrior playing a stringed instrument" width="1400" height="1024" loading="lazy">
-          <span class="card__glare" aria-hidden="true"></span>
-          <figcaption>Always a ninja.</figcaption>
-        </figure>
-        <figure class="card" data-i="3" data-line="And I bring every one of them to the table.">
-          <img src="assets/img/life-rome.webp" srcset="assets/img/life-rome-800.webp 800w, assets/img/life-rome.webp 1000w" sizes="(max-width: 860px) 90vw, 520px" decoding="async" alt="Andrew in sunglasses taking a selfie at the Colosseum" width="1000" height="750" loading="lazy">
-          <span class="card__glare" aria-hidden="true"></span>
-          <figcaption>The Colosseum, mid‑squint.</figcaption>
-        </figure>
-        <button type="button" class="deck__next" data-next aria-label="Next photo">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg>
-        </button>
-      </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="chapter chapter--mission">
-      <p class="lede" data-r>Whether it's a striking design or a seamless experience, I'm here to make work that inspires and resonates.</p>
-      <aside class="aside" data-r>
-        <blockquote>“Courage is what it takes to stand up and speak; courage is also what it takes to sit down and listen.”</blockquote>
-        <p class="aside__by">Winston Churchill</p>
-      </aside>
-    </section>
+  <section class="path" aria-labelledby="pt-h">
+    <div class="wrap">
+      <p class="eb"><span>(05)</span> Experience</p>
+      <h2 id="pt-h" class="stitle" data-r>Leaving an impact.</h2>
+      <p class="ssub" data-r>I've had the delight of working with, leading, and mentoring some amazing people while improving the metrics that matter.</p>
+    </div>
+    <ul class="roles wrap">
+      <li class="role" data-r><span class="role__co">Elari</span><span class="role__title">Senior Product Designer</span><span class="role__yr">2026–Current</span>
+        <p class="role__desc">Led product operating model adoption and design across spend management solutions and agentic discovery, improving process and design communication across teams.</p></li>
+      <li class="role" data-r><span class="role__co">PODS</span><span class="role__title">Senior UX Designer</span><span class="role__yr">2025–2026</span>
+        <p class="role__desc">Defined reusable components, layout guidance, and interaction patterns for the PODS design system, improving consistency across design teams. <a href="pods-design-system.html">Read the case study →</a></p></li>
+      <li class="role" data-r><span class="role__co">Cirkul</span><span class="role__title">Lead UX Designer</span><span class="role__yr">2023–2025</span>
+        <p class="role__desc">Led UX for the homepage and shopping experience, built the email template system, and brought WCAG accessibility standards to the site. <a href="cirkul-homepage.html">Read the case study →</a></p></li>
+      <li class="role" data-r><span class="role__co">SKILLZ</span><span class="role__title">UX Designer</span><span class="role__yr">2018–2023</span>
+        <p class="role__desc">Redesigned core information architecture, user flows, and product experiences, simplifying complex surfaces and improving usability. <a href="skillz.html">Read the case study →</a></p></li>
+    </ul>
+  </section>
 
-    <!-- 3 · Travel strip -->
-    <section class="travel" data-travel aria-labelledby="tr-h">
-      <div class="travel__stage">
-        <div class="travel__head">
-          <h2 id="tr-h" class="lede">A world of experiences.</h2>
-          <p class="places">
-            <span>Road trips across America's National Parks.</span>
-            <span>Trekking through Iceland.</span>
-            <span>Backpacking through Norway.</span>
-            <span>Eating my way through Japan.&nbsp;🍣</span>
-          </p>
-        </div>
-        <div class="travel__strip" data-strip>
-          <figure><img src="assets/img/life-tokyo.webp" srcset="assets/img/life-tokyo-800.webp 800w, assets/img/life-tokyo.webp 1050w" sizes="(max-width: 860px) 90vw, 520px" decoding="async" alt="Andrew standing in front of the life-size Unicorn Gundam statue in Tokyo" width="1050" height="1400" loading="lazy"><span class="card__glare" aria-hidden="true"></span>
-          <figcaption>Tokyo, meeting a hero.</figcaption></figure>
-          <figure><img src="assets/img/life-rome.webp" srcset="assets/img/life-rome-800.webp 800w, assets/img/life-rome.webp 1000w" sizes="(max-width: 860px) 90vw, 520px" decoding="async" alt="Andrew in sunglasses taking a selfie at the Colosseum" width="1000" height="750" loading="lazy"><span class="card__glare" aria-hidden="true"></span>
-          <figcaption>The Colosseum, mid‑squint.</figcaption></figure>
-          <figure><img src="assets/img/life-sushi.webp" srcset="assets/img/life-sushi-800.webp 800w, assets/img/life-sushi.webp 1400w" sizes="(max-width: 860px) 90vw, 520px" decoding="async" alt="A plate of tuna nigiri and maki with tempura and dipping sauce" width="1400" height="1050" loading="lazy"><span class="card__glare" aria-hidden="true"></span>
-          <figcaption>Japan, one plate at a time.</figcaption></figure>
-          <figure><img src="assets/img/life-kyoto.webp" srcset="assets/img/life-kyoto-800.webp 800w, assets/img/life-kyoto.webp 1050w" sizes="(max-width: 860px) 90vw, 520px" decoding="async" alt="A narrow street of wooden houses leading up to a five-story pagoda in Kyoto" width="1050" height="1400" loading="lazy"><span class="card__glare" aria-hidden="true"></span>
-          <figcaption>Kyoto, early and quiet.</figcaption></figure>
-          <figure><img src="assets/img/life-family.webp" srcset="assets/img/life-family-800.webp 800w, assets/img/life-family.webp 1000w" sizes="(max-width: 860px) 90vw, 520px" decoding="async" alt="Andrew, his wife, and their daughter laughing in a selfie in front of the Colosseum" width="1000" height="750" loading="lazy"><span class="card__glare" aria-hidden="true"></span>
-          <figcaption>Rome, with my favorite people.</figcaption></figure>
-          <figure><img src="assets/img/life-iceland-falls.webp" srcset="assets/img/life-iceland-falls-800.webp 800w, assets/img/life-iceland-falls.webp 1050w" sizes="(max-width: 860px) 90vw, 520px" decoding="async" alt="A tall waterfall pouring into a misty pool, seen from the path behind it" width="1050" height="1400" loading="lazy"><span class="card__glare" aria-hidden="true"></span>
-          <figcaption>Iceland, behind the falls.</figcaption></figure>
-          <figure><img src="assets/img/life-kirkjufell.webp" srcset="assets/img/life-kirkjufell-800.webp 800w, assets/img/life-kirkjufell.webp 1400w" sizes="(max-width: 860px) 90vw, 520px" decoding="async" alt="A cone-shaped mountain rising behind a small waterfall under a cloudy sky" width="1400" height="933" loading="lazy"><span class="card__glare" aria-hidden="true"></span>
-          <figcaption>Kirkjufell, worth the drive.</figcaption></figure>
-          <figure><img src="assets/img/life-moher.webp" srcset="assets/img/life-moher-800.webp 800w, assets/img/life-moher.webp 1400w" sizes="(max-width: 860px) 90vw, 520px" decoding="async" alt="Green sea cliffs dropping into the Atlantic under a bright cloudy sky" width="1400" height="1050" loading="lazy"><span class="card__glare" aria-hidden="true"></span>
-          <figcaption>The Cliffs of Moher.</figcaption></figure>
-          <figure><img src="assets/img/life-lisbon.webp" srcset="assets/img/life-lisbon-800.webp 800w, assets/img/life-lisbon.webp 1050w" sizes="(max-width: 860px) 90vw, 520px" decoding="async" alt="A carved stone arch framing a sunny monastery cloister in Lisbon" width="1050" height="1400" loading="lazy"><span class="card__glare" aria-hidden="true"></span>
-          <figcaption>Lisbon, framed.</figcaption></figure>
-          <figure><img src="assets/img/life-pc-build.webp" srcset="assets/img/life-pc-build-800.webp 800w, assets/img/life-pc-build.webp 1050w" sizes="(max-width: 860px) 90vw, 520px" decoding="async" alt="A compact custom PC build glowing blue and orange on a desk" width="1050" height="1400" loading="lazy"><span class="card__glare" aria-hidden="true"></span>
-          <figcaption>Built it myself.</figcaption></figure>
-          <figure><img src="assets/img/life-battlestation.webp" srcset="assets/img/life-battlestation-800.webp 800w, assets/img/life-battlestation.webp 1400w" sizes="(max-width: 860px) 90vw, 520px" decoding="async" alt="An ultrawide monitor glowing in a purple-lit gaming setup" width="1400" height="1050" loading="lazy"><span class="card__glare" aria-hidden="true"></span>
-          <figcaption>Where the other adventures happen.</figcaption></figure>
-        </div>
-      </div>
-    </section>
+  <section id="contact" class="close" data-nav-dark aria-labelledby="cl-h">
+    <div class="wrap">
+      <p class="eb"><span>(06)</span> Let's talk</p>
+      <h2 id="cl-h" data-r>Building something people should <em>love?</em></h2>
+      <div class="cta" data-r><a class="hello" href="mailto:uxbyandrew@yahoo.com">Say hello ↗</a><a class="mail" href="mailto:uxbyandrew@yahoo.com">uxbyandrew@yahoo.com</a></div>
+    </div>
+  </section>
+</main>
+<footer class="foot">
+  <span>© <span data-year>2026</span> Andrew Arquines</span>
+  <span><a href="https://www.linkedin.com/in/andrewarq/" target="_blank" rel="noopener">LinkedIn ↗</a> · <a href="index.html">Home</a></span>
+</footer>
 
-    <!-- 4 · How I lead -->
-    <section class="spread spread--work">
-      <figure class="ph ph--work" data-r>
-        <div class="ph__in" data-drift><img src="assets/img/andrew-workshop.webp" alt="Andrew leading a workshop in front of a wall of sticky notes" width="900" height="789" loading="lazy"></div>
-        <span class="card__glare" aria-hidden="true"></span>
-          <figcaption>Somewhere between the sticky notes and the decision.</figcaption>
-      </figure>
-      <div class="lead" data-r>
-        <blockquote class="pull">“Leadership is not about being in charge. Leadership is about taking care of those in your charge.”</blockquote>
-        <p class="aside__by">Simon Sinek</p>
-        <p class="body">It's the line I come back to most. The best work I've shipped came from teams that felt looked after.</p>
-      </div>
-    </section>
+<div class="lb2" role="dialog" aria-modal="true" aria-label="Photo viewer"><div class="lb2__bg"></div>
+  <div class="lb2__st"><img class="lb2__img" alt=""></div>
+  <div class="lb2__cap" aria-live="polite"><p></p><span></span></div>
+  <div class="lb2__th" role="group" aria-label="All photos"></div>
+  <button class="lb2__b lb2__x" type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <button class="lb2__b lb2__pv" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="lb2__b lb2__nx" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+<div class="pop" aria-hidden="true"><img alt=""><p></p></div>
 
-    <!-- 5 · What I believe -->
-    <section class="chapter chapter--believe">
-      <p class="small-k" data-r>What I believe about design</p>
-      <ol class="beliefs">
-        <li data-r><b>Clarity.</b> Every element and every label should say exactly what it does.</li>
-        <li data-r><b>Simplicity.</b> Don't overcomplicate it. Find what works and keep the noise low.</li>
-        <li data-r><b>Human.</b> People use it, so it should work for them from start to end.</li>
-        <li data-r><b>Informed.</b> Data settles it, not opinions.</li>
-      </ol>
-    </section>
-
-    <!-- 6 · Where I've been -->
-    <section class="chapter chapter--path" aria-labelledby="path-h">
-      <h2 id="path-h" class="small-k" data-r>Where I've done it</h2>
-      <ol class="path">
-        <li data-r><span class="path__yr">2026–now</span><span class="path__co">Elari</span><span class="path__what">Senior Product Designer. Led product operating model adoption and design across spend management and agentic discovery.</span></li>
-        <li data-r><span class="path__yr">2025–26</span><span class="path__co">PODS</span><span class="path__what">Senior UX Designer. Built a design system three product areas share. <a href="pods-design-system.html">Read&nbsp;→</a></span></li>
-        <li data-r><span class="path__yr">2023–25</span><span class="path__co">Cirkul</span><span class="path__what">Lead UX Designer. Homepage and shopping experiences behind $90M+ in revenue. <a href="cirkul-homepage.html">Read&nbsp;→</a></span></li>
-        <li data-r><span class="path__yr">2018–23</span><span class="path__co">SKILLZ</span><span class="path__what">UX Designer. Redesigned the curriculum platform for a global martial arts brand. <a href="skillz.html">Read&nbsp;→</a></span></li>
-      </ol>
-    </section>
-
-    <!-- Close: full-bleed bookend -->
-    <section id="contact" class="close" data-nav-dark aria-labelledby="close-h">
-      <figure class="close__img" aria-hidden="true"><img src="assets/img/andrew-steps.webp" srcset="assets/img/andrew-steps-800.webp 800w, assets/img/andrew-steps.webp 1400w" sizes="100vw" decoding="async" alt="" width="1400" height="934" loading="lazy"></figure>
-      <div class="close__txt">
-        <p class="close__q" data-r>“Working hard for something we love is called passion.” <span>Simon Sinek</span></p>
-        <h2 id="close-h" class="close__h" data-r>If you're building something people should love, I'd like to hear about it.</h2>
-        <p class="close__links" data-r><a href="mailto:uxbyandrew@yahoo.com">uxbyandrew@yahoo.com</a><a href="https://www.linkedin.com/in/andrewarq/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="index.html#work">See the work →</a></p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="foot"><span>© <span data-year>2026</span> Andrew Arquines</span><a href="https://www.instagram.com/uxbyandrew" target="_blank" rel="noopener">Instagram ↗</a></footer>
-  <script src="nav.js?v=202612041627" defer></script>
-  <script src="about.js?v=202612041627" defer></script>
+  <script src="nav.js?v=202612120900" defer></script>
+  <script src="about.js?v=202612120900" defer></script>
 </body>
 </html>
