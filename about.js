@@ -44,16 +44,33 @@
     });
     // keep labels on the same side from overlapping
     ['l', 'r'].forEach(sd => { let last = -1e9; [...cos.querySelectorAll('.co.' + sd)].sort((a, b) => parseFloat(a.style.top) - parseFloat(b.style.top)).forEach(el => { let t = parseFloat(el.style.top); if (t - last < 38) { t = last + 38; el.style.top = t + 'px'; } last = t; }); });
-    // small screens: the same tags sit on the card itself, on the side they describe
+    // small screens: tags sit on the card with a short leader line to what they describe.
+    // "Without" tags show while the old version is in view; "with" tags once you swipe across.
     cmp.querySelectorAll('.ti').forEach(t => t.remove());
+    const scr = sc.getBoundingClientRect(), tis = [];
     CO[cur].forEach(([side, id, t], n) => {
       const tg = sc.querySelector(`[data-co="${id}"]`); if (!tg) return;
-      const layer = tg.closest('.v'), lr = layer.getBoundingClientRect(), r = tg.getBoundingClientRect();
-      const el = document.createElement('span'); el.className = 'ti ' + side; el.textContent = t;
-      el.style.top = (r.top + r.height / 2 - lr.top) + 'px'; layer.append(el);
+      const el = document.createElement('span'); el.className = 'ti ' + side;
+      el.innerHTML = '<b></b><i></i>'; el.querySelector('b').textContent = t; sc.append(el);
+      // aim at the visible content of the target, not its empty box
+      const rg = document.createRange(); rg.selectNodeContents(tg); let r = rg.getBoundingClientRect();
+      if (!r.width || !r.height) r = tg.getBoundingClientRect();
+      // the tag sits just above what it describes, so it never hides it
+      el.style.top = (r.top - scr.top - 17) + 'px';
+      tis.push({ el, side, r, n });
+    });
+    ['l', 'r'].forEach(sd => { let last = -1e9; tis.filter(o => o.side === sd).sort((a, b) => parseFloat(a.el.style.top) - parseFloat(b.el.style.top)).forEach(({ el }) => { let t = parseFloat(el.style.top); if (t - last < 32) { t = last + 32; el.style.top = t + 'px'; } last = t; }); });
+    tis.forEach(({ el, side, r, n }) => {
+      const b = el.querySelector('b').getBoundingClientRect(), ln = el.querySelector('i'), er = el.getBoundingClientRect();
+      const tx = side === 'l' ? r.left + Math.min(12, r.width / 2) : r.right - Math.min(12, r.width / 2);
+      const ty = r.top + Math.min(1, r.height / 2);
+      const sx = Math.min(b.right - 10, Math.max(b.left + 10, tx)), sy = ty >= b.bottom ? b.bottom : ty <= b.top ? b.top : b.top + b.height / 2;
+      const dx = tx - sx, dy = ty - sy;
+      ln.style.left = (sx - er.left) + 'px'; ln.style.top = (sy - er.top) + 'px';
+      ln.style.width = Math.max(0, Math.hypot(dx, dy)) + 'px';
+      ln.style.transform = `rotate(${Math.atan2(dy, dx)}rad)`;
       setTimeout(() => el.classList.add('on'), 80 + n * 60);
     });
-    ['l', 'r'].forEach(sd => { let last = -1e9; [...sc.querySelectorAll('.ti.' + sd)].sort((a, b) => parseFloat(a.style.top) - parseFloat(b.style.top)).forEach(el => { let t = parseFloat(el.style.top); if (t - last < 30) { t = last + 30; el.style.top = t + 'px'; } last = t; }); });
   };
   const pick = k => {
     cur = k;
@@ -66,12 +83,19 @@
     t.addEventListener('click', () => { pick(t.dataset.k); sweep(); });
     t.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; e.preventDefault(); const n = tabs[(i + d + 4) % 4]; n.focus(); pick(n.dataset.k); });
   });
-  const setP = (v, anim) => { frm.classList.toggle('anim', !!anim && !reduced); frm.style.setProperty('--p', v + '%'); rng.value = v; };
+  const setP = (v, anim) => { frm.classList.toggle('anim', !!anim && !reduced); frm.style.setProperty('--p', v + '%'); rng.value = v; cmp.classList.toggle('better', v < 50); };
+  const narrowBench = () => innerWidth <= 760;
   rng.addEventListener('input', () => setP(rng.value, false));
-  const sweep = () => { if (reduced) { setP(50); return; } setP(88, true); setTimeout(() => setP(50, true), 650); };
+  const sweep = () => {
+    // phones open on the old version so the "without" notes lead; desktop opens split down the middle
+    const rest = narrowBench() ? 92 : 50;
+    if (reduced) { setP(rest); return; }
+    if (narrowBench()) { setP(62, true); setTimeout(() => setP(rest, true), 650); }
+    else { setP(88, true); setTimeout(() => setP(rest, true), 650); }
+  };
   addEventListener('resize', place);
   if (document.fonts) document.fonts.ready.then(place);
-  pick('s');
+  pick('s'); if (narrowBench()) setP(92);
   new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { place(); sweep(); o.disconnect(); } }), { threshold: .5 }).observe(cmp);
 
   // 04 pile: scroll progress spreads the prints from a stack to the table
