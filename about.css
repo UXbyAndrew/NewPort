@@ -31,7 +31,7 @@ main em{font:italic 400 1.08em/1 var(--serif);letter-spacing:-.01em;color:var(--
 .open__who{font:500 clamp(17px,1.4vw,21px)/1.3 var(--display);color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.5)}
 .open__who span{font-weight:400;opacity:.92}
 .open h1{margin-top:16px;max-width:14ch;font:500 clamp(48px,7.6vw,128px)/.94 var(--display);letter-spacing:-.04em;text-shadow:0 2px 24px rgba(0,0,0,.25)}
-.open h1 em{color:var(--hi)}
+.open h1 em{font:italic 400 1.08em/1 var(--serif);letter-spacing:-.01em;color:var(--hi)}
 
 /* 01 · five short lines, each with a photo tucked in */
 .intro{padding-block:clamp(110px,18vh,200px)}
@@ -225,7 +225,7 @@ main em{font:italic 400 1.08em/1 var(--serif);letter-spacing:-.01em;color:var(--
 .js .open>img{animation:focus-in 1.8s var(--ease) .1s both}
 .js .open::after{animation:fade 1.2s ease .2s both;opacity:0}
 @keyframes focus-in{from{transform:scale(1.18);filter:blur(22px);opacity:0}60%{opacity:1}to{transform:none;filter:none;opacity:1}}
-.js .open .wd{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.js .open .wd{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .12em .24em 0;margin:0 -.12em -.24em 0}
 .js .open .wd>span{display:inline-block;transform:translateY(105%);animation:rise .9s var(--ease) both;animation-delay:calc(.9s + var(--d) * 70ms)}
 .js .open__who{opacity:0;animation:fade .8s ease 1.5s both}
 @keyframes rise{to{transform:none}}@keyframes fade{to{opacity:1}}
