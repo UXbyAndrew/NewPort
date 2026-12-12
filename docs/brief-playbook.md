@@ -63,7 +63,7 @@ The page ends in this order:
 
 Use real numbers only. When a rebuilt part is an estimate, such as the ribbon widths in the pathing chart, say "redrawn" in the caption.
 
-**Add a source tag** in the lower-right corner of each card: a small uppercase label like `Source · Datadog`. It's minimal, and it shows which tools were used.
+**Add a source tag** in the lower-right corner of each card: a small uppercase label like `Source · Datadog`. It's minimal, and it shows which tools were used. Always name the real tool (Amplitude, Google Analytics, UXtweak, Power BI, Hotjar, Optimizely), never a vague label like "Site analytics". If you don't know the tool, ask Andrew.
 
 **Panels: sky textures,** after the snts.im "Brink" reference:
 - a generated sky image (`assets/img/sky/`);
@@ -114,7 +114,7 @@ A toggle on a coded chart (Current site / New design) is the best way to compare
 
 ## 6. Workflow
 
-- **Branch:** `pods-brief`. Briefs are `noindex` and not linked from the site until Andrew says "ship it".
+- **Branch:** `pods-brief`. A new brief stays unlinked until Andrew approves it. The four shipped briefs are linked from the homepage work cards and can be indexed by search engines.
 - **Previews:** share links pinned to a commit, like `https://raw.githack.com/UXbyAndrew/NewPort/<sha>/<page>.html`, because branch links get cached.
 - **Shipping:** a PR into `main`; Andrew merges.
 
@@ -125,3 +125,4 @@ A toggle on a coded chart (Current site / New design) is the best way to compare
 | PODS design system | `pods-brief.html` | `brief.css` | `brief.js` |
 | PODS pre-quote | `pq-brief.html` | `brief.css`, `pq-brief.css` | `brief.js` (plus an inline scroll hint) |
 | Cirkul nav | `cirkul-nav-brief.html` | `brief.css`, `pq-brief.css`, `cn-brief.css` | `brief.js`, `cn-brief.js` |
+| Cirkul homepage | `cirkul-homepage-brief.html` | `brief.css`, `pq-brief.css`, `cn-brief.css`, `ch-brief.css` | `brief.js` |
