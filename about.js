@@ -45,10 +45,11 @@
     // keep labels on the same side from overlapping
     ['l', 'r'].forEach(sd => { let last = -1e9; [...cos.querySelectorAll('.co.' + sd)].sort((a, b) => parseFloat(a.style.top) - parseFloat(b.style.top)).forEach(el => { let t = parseFloat(el.style.top); if (t - last < 38) { t = last + 38; el.style.top = t + 'px'; } last = t; }); });
     // small screens: tags sit on the card with a short leader line to what they describe.
-    // "Without" tags show while the old version is in view; "with" tags once you swipe across.
+    // Only the "without" tags, and only while the old version is in view.
     cmp.querySelectorAll('.ti').forEach(t => t.remove());
     const scr = sc.getBoundingClientRect(), tis = [];
     CO[cur].forEach(([side, id, t], n) => {
+      if (side !== 'l') return; // phones show only the "without" notes
       const tg = sc.querySelector(`[data-co="${id}"]`); if (!tg) return;
       const el = document.createElement('span'); el.className = 'ti ' + side;
       el.innerHTML = '<b></b><i></i>'; el.querySelector('b').textContent = t; sc.append(el);
