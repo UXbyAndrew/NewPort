@@ -352,29 +352,6 @@
     card.addEventListener('focus', run);
   });
 
-  /* ---------- Experience rows: floating preview ---------- */
-  const preview = $('.preview');
-  if (preview && finePointer && !reduced) {
-    const pimg = $('img', preview);
-    let px = 0, py = 0, tx = 0, ty = 0, lastPX = 0;
-    addEventListener('pointermove', e => { tx = e.clientX; ty = e.clientY; }, { passive: true });
-    $$('.role[data-img]').forEach(role => {
-      role.addEventListener('pointerenter', e => {
-        if (!preview.classList.contains('is-on')) { px = e.clientX; py = e.clientY; }
-        pimg.removeAttribute('srcset'); pimg.src = role.dataset.img;   // srcset would override src
-        preview.classList.add('is-on');
-      });
-      role.addEventListener('pointerleave', () => preview.classList.remove('is-on'));
-    });
-    const loop = () => {
-      px = lerp(px, tx + 40, 0.14); py = lerp(py, ty, 0.14);
-      const tilt = clamp((px - lastPX) * 0.6, -10, 10); lastPX = px;
-      preview.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0) rotate(${tilt.toFixed(2)}deg)`;
-      requestAnimationFrame(loop);
-    };
-    loop();
-  }
-
   /* ---------- Lightbox for case study images ---------- */
   const lb = $('.lightbox');
   if (lb && typeof lb.showModal === 'function') {
