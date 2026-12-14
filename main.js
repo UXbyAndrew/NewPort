@@ -440,6 +440,7 @@
   const fit = () => secs.forEach((sec, i) => {
     const inner = inners[i];
     inner.style.zoom = '';
+    inner.style.removeProperty('--fz');
     if (innerWidth <= 760) return;                                   // phones: normal scrolling layout
     const cs = getComputedStyle(sec);
     const avail = Math.max(innerHeight, MIN_H) - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
@@ -450,6 +451,7 @@
       if (h <= avail + 1 || z <= MIN_ZOOM) break;
       z = Math.max(MIN_ZOOM, z * avail / h - .004);
       inner.style.zoom = z.toFixed(3);
+      inner.style.setProperty('--fz', z.toFixed(3));
     }
   });
   fit();

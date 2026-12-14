@@ -778,6 +778,8 @@ button { font: inherit; color: inherit; }
    scaling above only has a little left to do */
 @media (min-width: 761px) {
   [data-fit-screen] .fit-inner { display: flex; flex-direction: column; }
+  /* keep the testimonials header on the same left edge as the other sections: full width, and undo the fit zoom on its box */
+  #kind-words .section-head { width: 100%; max-width: calc(var(--max) / var(--fz, 1)); padding-inline: calc(var(--gutter) / var(--fz, 1)); }
   #kind-words .kind__rows { margin-top: clamp(32px, 4.5svh, 64px); gap: 16px; }
   #kind-words .proof { margin-top: 20px; }
   #kind-words .quote { width: min(84vw, 540px); padding: 26px 28px; gap: 20px; }
