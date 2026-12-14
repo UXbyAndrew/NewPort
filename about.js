@@ -4,7 +4,7 @@
   const yr = document.querySelector('[data-year]'); if (yr) yr.textContent = new Date().getFullYear();
   { let d = 0; const h = document.querySelector('.open h1');
     const wrap = n => { if (n.nodeType === 3) { const f = document.createDocumentFragment(); n.textContent.split(/(\s+)/).forEach(w => { if (!w) return; if (/^\s+$/.test(w)) { f.append(w); return; } const o = document.createElement('span'); o.className = 'wd'; const i = document.createElement('span'); i.style.setProperty('--d', d++); i.textContent = w; o.append(i); f.append(o); }); n.replaceWith(f); } else [...n.childNodes].forEach(wrap); };
-    [...h.childNodes].forEach(wrap); }
+    [...h.childNodes].forEach(wrap); h.classList.add('split'); }
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const rev = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rev.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
