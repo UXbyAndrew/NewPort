@@ -84,7 +84,13 @@
     t.addEventListener('click', () => { pick(t.dataset.k); sweep(); });
     t.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; e.preventDefault(); const n = tabs[(i + d + 4) % 4]; n.focus(); pick(n.dataset.k); });
   });
-  const setP = (v, anim) => { frm.classList.toggle('anim', !!anim && !reduced); frm.style.setProperty('--p', v + '%'); rng.value = v; cmp.classList.toggle('better', v < 50); };
+  const setP = (v, anim) => {
+    const a = !!anim && !reduced; v = +v;
+    frm.classList.toggle('anim', a); cmp.classList.toggle('anim', a);
+    frm.style.setProperty('--p', v + '%'); rng.value = v; cmp.classList.toggle('better', v < 50);
+    // past the middle, the side being covered loses its callouts: full at 50%, gone at the end
+    cmp.style.setProperty('--fl', Math.min(1, v / 50)); cmp.style.setProperty('--fr', Math.min(1, (100 - v) / 50));
+  };
   const narrowBench = () => innerWidth <= 760;
   rng.addEventListener('input', () => setP(rng.value, false));
   const sweep = () => {
