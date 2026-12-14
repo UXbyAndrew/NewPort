@@ -311,6 +311,23 @@ button { font: inherit; color: inherit; }
 .quote footer { display: flex; align-items: center; gap: 14px; font-size: 14px; color: var(--muted); }
 .quote footer img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
 .quote footer strong { display: block; color: var(--ink); font-weight: 600; font-size: 15px; }
+/* Swipeable rows (kind.js): the top row's centre card is active; the avatars are its index */
+.kind__row { touch-action: pan-y; cursor: grab; }
+.kind.is-dragging .kind__row { cursor: grabbing; }
+.kind.is-dragging { user-select: none; -webkit-user-select: none; }
+.kind.is-dragging .quote, .kind.is-dragging .quote:hover { transform: none; }
+.kind__row .quote { transition: transform .5s var(--ease), box-shadow .6s var(--ease), border-color .6s var(--ease); }
+.kind__row .quote.is-active { border-color: rgba(11, 162, 210, .45); box-shadow: 0 30px 50px -34px rgba(13, 13, 15, .32); }
+.proof__face { all: unset; position: relative; display: block; margin-left: -12px; border-radius: 50%; cursor: pointer; transition: transform .45s var(--ease); }
+.proof__face:first-child { margin-left: 0; }
+.proof__faces .proof__face img { margin-left: 0; display: block; transition: transform .4s var(--ease), box-shadow .45s var(--ease), opacity .45s; }
+.proof__face.is-on { z-index: 2; }
+.proof__face.is-on img { box-shadow: 0 0 0 3px var(--accent); transform: translateY(-4px) scale(1.08); }
+.proof__faces:hover .proof__face.is-on img { transform: translateY(-8px) scale(1.08); }
+.proof__face:focus-visible { outline: 3px solid var(--accent-hi); outline-offset: 4px; z-index: 3; }
+@media (prefers-reduced-motion: reduce) {
+  .kind__row .quote, .proof__face, .proof__faces .proof__face img { transition: none; }
+}
 /* Without JS the source list is a simple wrapping grid */
 .quotes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: 20px; max-width: var(--max); margin: 48px auto 0; padding: 0 var(--gutter); }
 .quotes .quote { width: auto; }
