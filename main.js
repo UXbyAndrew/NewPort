@@ -29,23 +29,7 @@
   /* Stagger hero intro elements */
   $$('[data-intro]').forEach((el, i) => el.style.setProperty('--d', i));
 
-  /* ---------- Testimonial marquee rows ---------- */
-  const source = $$('[data-quote-source] .quote');
-  const rows = $$('[data-quotes]');
-  if (source.length && rows.length) {
-    const half = Math.ceil(source.length / 2);
-    const groups = rows.length > 1 ? [source.slice(0, half), source.slice(half)] : [source];   // one row = every quote
-    rows.forEach((row, r) => {
-      const items = groups[r] || source;
-      for (let copy = 0; copy < 3; copy++) {
-        const set = document.createElement('div');
-        set.className = 'kind__set';
-        if (copy > 0) set.setAttribute('aria-hidden', 'true');
-        items.forEach(q => set.appendChild(q.cloneNode(true)));
-        row.appendChild(set);
-      }
-    });
-  }
+  /* Testimonial rows: built and driven by kind.js */
 
   /* ---------- Loader → intro ---------- */
   const loader = $('.loader');
@@ -91,7 +75,6 @@
   /* ---------- Scroll-driven frame loop ---------- */
   const progress = $('.progress');
   const marquees = $$('[data-marquee]');
-  const quoteRows = rows;
   const projects = $$('.project');
   const highlights = $$('[data-highlight]');
   const parallaxEls = $$('[data-parallax]');
@@ -108,13 +91,6 @@
   const mqX = marquees.map(() => 0);
 
   let lastY = scrollY, velocity = 0;
-  const rowX = quoteRows.map(() => 0);
-  const hoverPaused = quoteRows.map(() => false);
-  quoteRows.forEach((row, i) => {
-    row.addEventListener('mouseenter', () => { hoverPaused[i] = true; });
-    row.addEventListener('mouseleave', () => { hoverPaused[i] = false; });
-  });
-
   const isWide = () => innerWidth > 760;
 
   const frame = () => {
@@ -139,16 +115,6 @@
         if (-mqX[i] >= w) mqX[i] += w;
         m.style.transform = `translate3d(${mqX[i].toFixed(1)}px,0,0) skewX(${clamp(-velocity * 0.15, -8, 8).toFixed(2)}deg)`;
       });
-      quoteRows.forEach((row, i) => {
-        const set = row.firstElementChild; if (!set) return;
-        const w = set.offsetWidth;
-        if (!hoverPaused[i]) rowX[i] -= (0.35 + Math.abs(velocity) * 0.12);
-        if (-rowX[i] >= w) rowX[i] += w;
-        // even rows drift left, odd rows drift right
-        const x = i % 2 ? -w - rowX[i] : rowX[i];
-        row.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`;
-      });
-
       // stacked project cards scale back as the next one covers them
       if (isWide()) {
         projects.forEach((p, i) => {
