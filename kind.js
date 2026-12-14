@@ -1,7 +1,8 @@
 /* Homepage testimonials: two drifting rows you can also swipe.
    - Both rows drift on their own (top left, bottom right) and can be dragged, swiped or trackpad-scrolled.
-   - Both rows behave the same: on release they settle with a card centred, and that card is active
-     (the others fade back). The avatars index whichever row you used last (the top row to begin with).
+   - Both rows behave the same: on release they settle with a card centred.
+   - Only one card is ever active: the centred card of the row you used last (the top row to begin with).
+     Every other card fades back, and the avatars index that same row.
    - Clicking an avatar (or arrow keys on them) glides that person's card to the centre of that row.
    - Interaction pauses the drift; it eases back in after a short idle.
    - Reduced motion: no drift, glides become instant jumps, swiping still works. */
@@ -121,7 +122,7 @@
   let active = -1;
   const setActive = () => {
     S.forEach(s => {
-      const { card } = nearest(s);
+      const card = s === lead ? nearest(s).card : null;   // only one active card in the whole section
       if (card === s.activeEl) return;
       if (s.activeEl) s.activeEl.classList.remove('is-active');
       s.activeEl = card;
