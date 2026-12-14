@@ -311,7 +311,7 @@
   };
   // Word stats (PODS cards) have no number to count, so they decode into place
   // over the same time and easing as the count-up, keeping every card's hover alike.
-  const decode = (el, dur = 1100) => {
+  const decode = (el, dur = 420) => {                       // short and even, so it reads as a reveal, not a glitch
     const final = el.dataset.scramble;
     if (reduced) { el.textContent = final; return; }
     cancelAnimationFrame(el._raf);
@@ -321,10 +321,15 @@
       return set ? set[(Math.random() * set.length) | 0] : ch;
     };
     const chars = [...final], t0 = performance.now();
+    let tick = -1;
     const step = now => {
       const p = clamp((now - t0) / dur, 0, 1);
-      const settled = Math.floor(chars.length * (1 - Math.pow(1 - p, 4)));
-      el.textContent = chars.map((ch, i) => i < settled ? ch : pick(ch)).join('');
+      const t = Math.floor((now - t0) / 60);              // swap glyphs every 60ms, not every frame
+      if (t !== tick || p === 1) {
+        tick = t;
+        const settled = Math.ceil(chars.length * p);       // letters lock in left to right at an even pace
+        el.textContent = chars.map((ch, i) => i < settled ? ch : pick(ch)).join('');
+      }
       if (p < 1) el._raf = requestAnimationFrame(step); else { el.textContent = final; el.style.minWidth = ''; }
     };
     el._raf = requestAnimationFrame(step);
