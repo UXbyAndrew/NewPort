@@ -13,7 +13,10 @@
   // 01 chips
   const pop = document.querySelector('.pop'), popImg = pop.querySelector('img'), popCap = pop.querySelector('p');
   const showPop = c => { const r = c.getBoundingClientRect(); popImg.src = c.querySelector('img').src; popCap.textContent = c.dataset.cap;
-    pop.style.left = (r.left + r.width / 2) + 'px'; pop.style.top = r.top + 'px'; pop.classList.add('on'); };
+    // flip the print below the chip when there isn't room above it in the viewport
+    const im = c.querySelector('img'), w = Math.min(300, innerWidth * .6), h = w * (im.naturalHeight / im.naturalWidth || .75) + 56;
+    const below = r.top - h < 12; pop.classList.toggle('below', below);
+    pop.style.left = (r.left + r.width / 2) + 'px'; pop.style.top = (below ? r.bottom : r.top) + 'px'; pop.classList.add('on'); };
   document.querySelectorAll('.chip').forEach(c => {
     c.addEventListener('pointerenter', () => showPop(c)); c.addEventListener('focus', () => showPop(c));
     c.addEventListener('pointerleave', () => pop.classList.remove('on')); c.addEventListener('blur', () => pop.classList.remove('on'));
