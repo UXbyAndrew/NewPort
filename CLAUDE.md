@@ -6,6 +6,8 @@ Andrew is a senior product designer, not a developer. You do all the code. He ju
 
 For the case-study briefs in particular, also read `docs/brief-playbook.md`.
 
+New briefs may arrive as a **content pack** written by ChatGPT, following `docs/case-study-content-brief-for-chatgpt.md`. Build from the pack. Treat its `[NEEDED: …]` items and open questions as blockers to raise with Andrew, not gaps to fill.
+
 ---
 
 ## 1. How we work
