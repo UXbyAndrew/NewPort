@@ -309,12 +309,37 @@
     };
     el._raf = requestAnimationFrame(step);
   };
+  // Word stats (PODS cards) have no number to count, so they decode into place
+  // over the same time and easing as the count-up, keeping every card's hover alike.
+  const decode = (el, dur = 1100) => {
+    const final = el.dataset.scramble;
+    if (reduced) { el.textContent = final; return; }
+    cancelAnimationFrame(el._raf);
+    el.style.minWidth = el.offsetWidth + 'px';             // no width jitter while glyphs swap
+    const pick = ch => {
+      const set = /[0-9]/.test(ch) ? '0123456789' : /[a-z]/.test(ch) ? 'abcdefghijklmnopqrstuvwxyz' : /[A-Z]/.test(ch) ? 'ABCDEFGHIJKLMNOPQRSTUVWXYZ' : '';
+      return set ? set[(Math.random() * set.length) | 0] : ch;
+    };
+    const chars = [...final], t0 = performance.now();
+    const step = now => {
+      const p = clamp((now - t0) / dur, 0, 1);
+      const settled = Math.floor(chars.length * (1 - Math.pow(1 - p, 4)));
+      el.textContent = chars.map((ch, i) => i < settled ? ch : pick(ch)).join('');
+      if (p < 1) el._raf = requestAnimationFrame(step); else { el.textContent = final; el.style.minWidth = ''; }
+    };
+    el._raf = requestAnimationFrame(step);
+  };
+  const settle = n => {
+    cancelAnimationFrame(n._raf);
+    n.style.minWidth = '';
+    n.textContent = 'scramble' in n.dataset ? n.dataset.scramble : (n.dataset.pre || '') + n.dataset.to + (n.dataset.suf || '');
+  };
   $$('.reel__card').forEach(card => {
-    const nums = $$('[data-to]', card);
+    const nums = $$('[data-to], [data-scramble]', card);
     if (!nums.length) return;
-    const run = () => nums.forEach((n, i) => setTimeout(() => countUp(n), 150 + i * 80));
+    const run = () => nums.forEach((n, i) => setTimeout(() => ('scramble' in n.dataset ? decode : countUp)(n), 150 + i * 80));
     card.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') run(); });
-    card.addEventListener('pointerleave', () => nums.forEach(n => { cancelAnimationFrame(n._raf); n.textContent = (n.dataset.pre || '') + n.dataset.to + (n.dataset.suf || ''); }));
+    card.addEventListener('pointerleave', () => nums.forEach(settle));
     card.addEventListener('focus', run);
   });
 
