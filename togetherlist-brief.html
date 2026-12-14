@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=chillax@400,500&display=swap" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="brief.css?v=15">
   <link rel="stylesheet" href="pq-brief.css?v=16">
-  <link rel="stylesheet" href="tl-brief.css?v=6">
+  <link rel="stylesheet" href="tl-brief.css?v=8">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -66,7 +66,22 @@
         <p>I wanted us to be confident that the list reflected what we both needed, regardless of who went to the store. If one of us remembered something during a trip, adding it to the shared list needed to be quicker and more dependable than catching the other person by call or text.</p>
       </div>
 
-      <!-- B: real list screen; pins sit only on controls visible in it -->
+      <!-- B: onboarding in Figma: the pitch, and inviting a co-shopper during setup -->
+      <figure class="shot shot--pair2">
+        <div class="panel img"><div class="pair2">
+          <div class="pair2__col"><p class="pair2__k">Onboarding · 1 of 3</p><img src="assets/img/togetherlist/figma-onboard-1.webp" alt="Onboarding screen: Ditch your notes app. A smarter, shared way to manage your groceries without the clutter." width="375" height="850" loading="lazy"></div>
+          <div class="pair2__col pair2__col--app"><p class="pair2__k">Setup · Step 3 of 3</p><img src="assets/img/togetherlist/figma-invites.webp" alt="Setup screen: Send invites. Who's shopping with you? An email field, and a note that invitees can add items, check off items and view the list." width="375" height="850" loading="lazy"></div>
+          <span class="src src--plain">Source · Figma</span>
+        </div></div>
+        <figcaption><b>Exhibit B</b> The pitch names the habit it replaces. Inviting a co‑shopper is part of setup, not a setting to find later.</figcaption>
+      </figure>
+
+      <div class="txt" data-stage="ordeal">
+        <p class="lead">Make the list useful before making it smarter.</p>
+        <p>I made convenient collaboration the core of the prototype. Both people can manage items, and the shopper can mark them as added to the cart. Price scanning, trip delegation and AI insights were scoped out for now.</p>
+      </div>
+
+      <!-- C: real list screen; pins sit only on controls visible in it -->
       <figure class="shot shot--d shot--phone">
         <div class="panel img"><div class="anat anat--tl">
           <div class="anat__bar phone">
@@ -84,40 +99,35 @@
           </ol>
           <span class="src src--plain">Source · TogetherList prototype</span>
         </div></div>
-        <figcaption><b>Exhibit B</b> A change by either collaborator updates the list both use.</figcaption>
+        <figcaption><b>Exhibit C</b> A change by either collaborator updates the list both use.</figcaption>
       </figure>
 
-      <div class="txt" data-stage="ordeal">
-        <p class="lead">Make the list useful before making it smarter.</p>
-        <p>I made convenient collaboration the core of the prototype. Both people can manage items, and the shopper can mark them as added to the cart. Price scanning, trip delegation and AI insights were scoped out for now.</p>
+      <div class="txt">
+        <p class="lead">The shopper checks things off. The list keeps up.</p>
+        <p>Tapping an item's circle moves it into In Basket, greyed out but still there. Whoever isn't at the store can see what's already been picked up, without a call or a text.</p>
       </div>
 
-      <!-- C: items still to get above, the In Basket section below -->
+      <!-- D: items still to get above, the In Basket section below -->
       <figure class="shot shot--phone">
         <div class="panel img"><div class="phone">
           <img src="assets/img/togetherlist/in-basket.webp" alt="The list mid-trip: items still to get at the top, and an In Basket section below with checked items greyed out" width="900" height="1833" loading="lazy">
           <span class="src src--plain">Source · TogetherList prototype</span>
         </div></div>
-        <figcaption><b>Exhibit C</b> Checked items drop into In Basket, so the list keeps a record of what's already been picked up.</figcaption>
+        <figcaption><b>Exhibit D</b> Checked items drop into In Basket, so the list keeps a record of what's already been picked up.</figcaption>
       </figure>
 
       <div class="txt">
         <p class="lead">A shared list also needs shared context.</p>
-        <p>When one person is shopping, the other may still remember something to add. The intended experience notifies the shopper about additions, and notifies the other person as items go into the cart, so both know a shopping session is active.</p>
+        <p>When one person is shopping, the other may still remember something to add. Every item already shows who added it. I also designed a Collaboration view in Insights that shows how the adding splits between you, and the intended experience notifies the shopper as new items land.</p>
       </div>
 
-      <!-- ASSET NEEDED (D): confirm the notifications work; if they don't, swap for another implemented collaboration behaviour and rewrite headline + caption -->
-      <figure class="shot shot--need">
-        <div class="panel img"><div class="need">
-          <div class="need__frame" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></svg></div>
-          <div>
-            <span class="need__tag">To confirm · Exhibit D</span>
-            <p class="need__h">Each person can see the trip moving.</p>
-            <p class="need__d">Real notifications, if they're working: the one the shopper sees for an addition, and the one the other person sees as items go into the cart.</p>
-          </div>
-          <span class="src src--plain">Source · TogetherList prototype</span>
+      <!-- E: Collaboration block from the Insights design in Figma (second collaborator's name masked) -->
+      <figure class="shot shot--single">
+        <div class="panel img"><div class="single">
+          <img src="assets/img/togetherlist/figma-collab.webp" alt="Collaboration card from the Insights design: You added 100%, a second collaborator (name hidden) added 80%, and an Invite collaborator button" width="369" height="317" loading="lazy">
+          <span class="src src--plain">Source · Figma</span>
         </div></div>
-        <figcaption><b>Exhibit D</b> Caption to follow, written to match the notification behaviour that's verified.</figcaption>
+        <figcaption><b>Exhibit E</b> From the design: who's been adding to the list, with an invite one tap away. The percentages are sample design data, and the second name is hidden.</figcaption>
       </figure>
 
       <div class="txt">
@@ -125,14 +135,14 @@
         <p>I chose a mobile app over a web app because camera access and other native capabilities were hard to reach from the web platform I'd explored. I directed the product, Figma designs, interactions and implementation prompts, using Codex and ChatGPT. After each relevant change, I checked the app on my phone, troubleshot what didn't work and iterated.</p>
       </div>
 
-      <!-- E: the Home frame from Figma beside the same screen in the coded app (top of the list screen in both) -->
+      <!-- F: the Home frame from Figma beside the same screen in the coded app (top of the list screen in both) -->
       <figure class="shot shot--pair2">
         <div class="panel img"><div class="pair2">
           <div class="pair2__col"><p class="pair2__k">Figma</p><img src="assets/img/togetherlist/figma-list.webp" alt="The Figma design of the list screen: Weekly Restock, with the list switcher open and sample Thai Basil items" width="375" height="417" loading="lazy"></div>
           <div class="pair2__col pair2__col--app"><p class="pair2__k">On my phone</p><img src="assets/img/togetherlist/app-list.webp" alt="The same list screen in the coded app: Family List, with real items grouped by category" width="750" height="834" loading="lazy"></div>
           <span class="src src--plain">Sources · Figma, TogetherList prototype</span>
         </div></div>
-        <figcaption><b>Exhibit E</b> Same screen, designed and built. The structure carried over intact, and every change got checked on a real phone.</figcaption>
+        <figcaption><b>Exhibit F</b> Same screen, designed and built. The structure carried over intact, and every change got checked on a real phone.</figcaption>
       </figure>
 
       <div class="txt" data-stage="return">
@@ -140,13 +150,33 @@
         <p>The prototype also records item details such as shop, price, quantity and notes, then makes shopping and price history available to explore over time. In testing with five people, manually adding prices emerged as a blocker. Testers also wanted to enter the store when adding an item, and suggested scanning prices. Those changes are still open.</p>
       </div>
 
-      <!-- F: the Insights screen (charts by day and by store; no per-item price history shown) -->
-      <figure class="shot shot--phone">
-        <div class="panel img"><div class="phone">
-          <img src="assets/img/togetherlist/insights.webp" alt="The Insights screen: a weekly summary, a purchases-by-day line chart and a top stores bar chart" width="900" height="1833" loading="lazy">
-          <span class="src src--plain">Source · TogetherList prototype</span>
+      <!-- G: the Edit Item drawer in Figma, four states of the price field -->
+      <figure class="shot shot--steps">
+        <div class="panel img"><div class="steps4">
+          <ol>
+            <li style="--i:0"><p class="pair2__k">1 · No store yet</p><img src="assets/img/togetherlist/figma-price-1.webp" alt="Edit Item drawer with the price field disabled: Select a store first" width="375" height="250" loading="lazy"></li>
+            <li style="--i:1"><p class="pair2__k">2 · Store picked</p><img src="assets/img/togetherlist/figma-price-2.webp" alt="Edit Item drawer with Costco chosen and the price field now open" width="375" height="250" loading="lazy"></li>
+            <li style="--i:2"><p class="pair2__k">3 · Currency</p><img src="assets/img/togetherlist/figma-price-3.webp" alt="Edit Item drawer with a currency picker open: Yen, Pound, Euro, US Dollar" width="375" height="250" loading="lazy"></li>
+            <li style="--i:3"><p class="pair2__k">4 · Price entered</p><img src="assets/img/togetherlist/figma-price-4.webp" alt="Edit Item drawer with a price typed in and an Update button" width="375" height="250" loading="lazy"></li>
+          </ol>
+          <span class="src src--plain">Source · Figma</span>
         </div></div>
-        <figcaption><b>Exhibit F</b> Insights turns list activity into patterns by day and by store. It only gets richer if people enter the details.</figcaption>
+        <figcaption><b>Exhibit G</b> The price waits on a store, then a currency, then a number. Each step is small. Together they're the manual entry testers called a blocker.</figcaption>
+      </figure>
+
+      <div class="txt">
+        <p class="lead">Prices only pay off over time.</p>
+        <p>Recorded purchases feed Insights and a history for every item. But an item with one price on record has no trend to show yet. That's why making price entry easier comes before making anything smarter.</p>
+      </div>
+
+      <!-- H: Insights from the app (real data) beside the item price history from Figma -->
+      <figure class="shot shot--pair2">
+        <div class="panel img"><div class="pair2">
+          <div class="pair2__col"><p class="pair2__k">Insights · on my phone</p><img src="assets/img/togetherlist/insights.webp" alt="The Insights screen in the app: a weekly summary, a purchases-by-day line chart and a top stores bar chart" width="900" height="1833" loading="lazy"></div>
+          <div class="pair2__col pair2__col--app"><p class="pair2__k">Item history · Figma</p><img src="assets/img/togetherlist/figma-price-history.webp" alt="Designed item history for Croissant: Only 1 price recorded so far, a graph will appear after more price updates, then a list of purchases" width="377" height="804" loading="lazy"></div>
+          <span class="src src--plain">Sources · TogetherList prototype, Figma</span>
+        </div></div>
+        <figcaption><b>Exhibit H</b> Patterns by day and by store on my phone, beside the designed history for one item. Both get richer only if people enter the details.</figcaption>
       </figure>
 
       <!-- ASSET NEEDED (The result): current high-res shared-list screen with a representative list and cart state -->
