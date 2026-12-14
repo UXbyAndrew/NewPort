@@ -302,5 +302,5 @@ main em{font:italic 400 1.08em/1 var(--serif);letter-spacing:-.01em;color:var(--
 .li-cta:hover{background:var(--paper);transform:translateY(-2px)}
 .li-cta:hover .li-cta__arr{transform:translate(3px,-3px)}
 .li-cta:focus-visible,.bench__li a:focus-visible{outline:2px solid var(--hi);outline-offset:4px}
-@media (max-width:600px){.li-cta__pre{display:none}.li-cta{min-height:60px;padding:0 24px 0 20px;gap:10px;font-size:17px}.bench__li a{white-space:normal}}
+@media (max-width:600px){.li-cta{min-height:60px;padding:0 24px 0 20px;gap:10px;font-size:17px}.bench__li a{white-space:normal}}
 @media (prefers-reduced-motion:reduce){.li-cta,.li-cta__arr,.bench__li a span{transition:none}}
