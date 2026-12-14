@@ -61,3 +61,8 @@
 .js .shot--pair2.is-in .pair2__col--app { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .js .shot--pair2 .pair2__col--app { opacity: 1; transition: none; } }
 @container story (max-width: 520px) { .pair2 { grid-template-columns: 1fr; max-width: 300px; gap: 28px; } }
+
+/* A: a close crop of the old note */
+.crop2 { position: relative; width: 100%; max-width: 520px; margin-inline: auto; padding-bottom: 30px; }
+.crop2 img { width: 100%; height: auto; border-radius: 14px !important; }
+.crop2 > .src { right: 0; bottom: 0; }

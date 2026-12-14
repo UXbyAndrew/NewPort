@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=chillax@400,500&display=swap" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="brief.css?v=15">
   <link rel="stylesheet" href="pq-brief.css?v=16">
-  <link rel="stylesheet" href="tl-brief.css?v=5">
+  <link rel="stylesheet" href="tl-brief.css?v=6">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -39,15 +39,10 @@
     </aside>
 
     <main class="story">
-      <!-- ASSET NEEDED (hero): the notes-app grocery checklist used before TogetherList, personal details removed -->
-      <figure class="shot shot--hero shot--need">
-        <div class="panel img"><div class="need">
-          <div class="need__frame" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 6.5l1.5 1.5L9 5.5M5 12.5l1.5 1.5L9 11.5M5 18.5h4M12 7h7M12 13h7M12 19h7"/></svg></div>
-          <div>
-            <span class="need__tag">Asset needed · Hero</span>
-            <p class="need__h">The notes‑app checklist we used before</p>
-            <p class="need__d">A real screenshot of the original grocery checklist, in its notes app, with names and personal details cropped out.</p>
-          </div>
+      <!-- hero: the notes-app checklist used before TogetherList (status bar cropped) -->
+      <figure class="shot shot--hero shot--phone">
+        <div class="panel img"><div class="phone">
+          <img src="assets/img/togetherlist/notes-before.webp" alt="The grocery checklist we used before: a dark notes app with markdown checkboxes under Protein, Produce and Dairy, most items struck through" width="900" height="1829">
         </div></div>
         <figcaption>The list existed. Keeping it current was someone's job.</figcaption>
       </figure>
@@ -57,15 +52,10 @@
         <p>My wife and I used a notes app to make grocery checklists, but shopping never felt like a shared task. Sometimes each of us assumed the other had made the list, and we'd arrive at the store asking what we needed. Other couples described similar experiences.</p>
       </div>
 
-      <!-- ASSET NEEDED (A): real screenshot of the previous notes-app checklist + the notes app's name for the source tag -->
-      <figure class="shot shot--need">
-        <div class="panel img"><div class="need">
-          <div class="need__frame" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 6.5l1.5 1.5L9 5.5M5 12.5l1.5 1.5L9 11.5M5 18.5h4M12 7h7M12 13h7M12 19h7"/></svg></div>
-          <div>
-            <span class="need__tag">Asset needed · Exhibit A</span>
-            <p class="need__h">A checklist wasn't the same as a shared routine.</p>
-            <p class="need__d">The previous checklist, with enough of the app around it to see how it was used. Not recreated, not invented.</p>
-          </div>
+      <!-- A: close crop of the same note. TODO: replace the source tag with the notes app's name once Andrew confirms it -->
+      <figure class="shot shot--crop">
+        <div class="panel img"><div class="crop2">
+          <img src="assets/img/togetherlist/notes-produce.webp" alt="Close-up of the Produce section: checkboxes in plain text, most struck through, two blank dividers and Thai basil still unchecked" width="900" height="747" loading="lazy">
           <span class="src src--plain">Source · Notes app (name TBC)</span>
         </div></div>
         <figcaption><b>Exhibit A</b> The list captured what to buy, but coordinating it still depended on us.</figcaption>
