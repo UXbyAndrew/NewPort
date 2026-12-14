@@ -555,6 +555,18 @@ button { font: inherit; color: inherit; }
 .text-link span { transition: transform .4s var(--ease); }
 .text-link:hover span { transform: translateX(4px); }
 
+/* About: LinkedIn button and "More about me" on opposite edges of the column (stacked on phones) */
+.about__links { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 28px; }
+.btn-li {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px 0 18px; border-radius: 999px;
+  background: var(--ink); color: var(--paper); font-size: 16px; font-weight: 500; transition: background .3s;
+}
+.btn-li:hover { background: var(--accent-ink); }
+.btn-li__ico { width: 18px; height: 18px; flex: none; }
+.btn-li__arr { transition: transform .4s var(--ease); }
+.btn-li:hover .btn-li__arr { transform: translate(2px, -2px); }
+@media (max-width: 760px) { .about__links { flex-direction: column; align-items: flex-start; } }
+
 .how { background: var(--ink); color: var(--paper); padding: clamp(96px, 12vw, 160px) var(--gutter); }
 .how__in { max-width: var(--max); margin: 0 auto; }
 .how .eyebrow { color: var(--muted-ink); }
