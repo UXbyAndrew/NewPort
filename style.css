@@ -797,7 +797,8 @@ button { font: inherit; color: inherit; }
   #kind-words .quote footer img { width: 40px; height: 40px; }
   #kind-words .proof__faces img { width: 38px; height: 38px; }
 }
-@media (min-width: 761px) { #about .about__portrait img { object-position: 50% 30%; } }   /* keep the face in frame when the photo is short */
+@media (min-width: 761px) { #about .about__portrait img { object-position: 50% 38%; } }   /* keep the face in frame when the photo is short */
+@media (max-width: 760px) { #about .about__portrait { aspect-ratio: 4 / 5; height: auto; } }   /* the portrait is tall, so give it a portrait frame on phones */
 @media (min-width: 761px) {
   #about .about__portrait { position: relative; }
   #about .about__portrait .parallax { position: absolute; left: 0; right: 0; top: -9%; height: 118%; margin-top: 0; }   /* drift room sized to the photo's height */
