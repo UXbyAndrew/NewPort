@@ -1,7 +1,8 @@
 /* Homepage testimonials: two drifting rows you can also swipe.
    - Both rows drift on their own (top left, bottom right) and can be dragged, swiped or trackpad-scrolled.
-   - The top row leads: the card nearest the centre is the active one, and the avatars above act as its index.
-   - Clicking an avatar (or arrow keys on them) glides that person's card to the centre.
+   - Both rows behave the same: on release they settle with a card centred, and that card is active
+     (the others fade back). The avatars index whichever row you used last (the top row to begin with).
+   - Clicking an avatar (or arrow keys on them) glides that person's card to the centre of that row.
    - Interaction pauses the drift; it eases back in after a short idle.
    - Reduced motion: no drift, glides become instant jumps, swiping still works. */
 (() => {
@@ -74,9 +75,10 @@
     row, dir: r ? 1 : -1, pos: 0, setW: 0,
     glide: null,                 // {from, to, t0, dur}
     drag: null,                  // {id, x0, y0, pos0, lastX, lastT, v, live}
-    hover: false
+    hover: false, activeEl: null
   }));
   const top = S[0];
+  let lead = top;                // the row the avatars follow
   const zoomOf = el => parseFloat((el.closest('.fit-inner') || {}).style?.zoom) || 1;
 
   const measure = () => S.forEach(s => { s.setW = s.row.firstElementChild.offsetWidth; });
@@ -115,15 +117,17 @@
     glideTo(s, projected + d / zoomOf(s.row), dur);
   };
 
-  /* Active card + index */
-  let active = -1, activeEl = null;
+  /* Active card in each row + avatar index for the lead row */
+  let active = -1;
   const setActive = () => {
-    const { card } = nearest(top);
-    if (card === activeEl) return;
-    if (activeEl) activeEl.classList.remove('is-active');
-    activeEl = card;
-    if (card) card.classList.add('is-active');
-    const i = card ? +card.dataset.i : -1;
+    S.forEach(s => {
+      const { card } = nearest(s);
+      if (card === s.activeEl) return;
+      if (s.activeEl) s.activeEl.classList.remove('is-active');
+      s.activeEl = card;
+      if (card) card.classList.add('is-active');
+    });
+    const i = lead.activeEl ? +lead.activeEl.dataset.i : -1;
     if (i === active) return;
     active = i;
     faces.forEach(f => {
@@ -141,6 +145,7 @@
     row.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') s.hover = false; });
     row.addEventListener('pointerdown', e => {
       if (e.button !== 0) return;
+      lead = s;
       s.drag = { id: e.pointerId, x0: e.clientX, y0: e.clientY, pos0: s.pos, lastX: e.clientX, lastT: e.timeStamp, v: 0, live: false };
     });
     row.addEventListener('pointermove', e => {
@@ -168,8 +173,7 @@
       touch();
       const v = e.timeStamp - d.lastT > 80 ? 0 : d.v;                  // a pause before letting go = no fling
       const projected = s.pos + v * CFG.throwK;
-      if (s === top) snap(s, null, projected);
-      else glideTo(s, projected, CFG.glide);
+      snap(s, null, projected);
     };
     row.addEventListener('pointerup', end);
     row.addEventListener('pointercancel', end);
@@ -179,16 +183,17 @@
     row.addEventListener('wheel', e => {
       if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || e.ctrlKey) return;   // vertical = page scroll
       e.preventDefault();                                                   // also blocks browser back/forward swipe here
+      lead = s;
       s.glide = null;
       s.pos -= e.deltaX / zoomOf(row);
       touch();
       clearTimeout(wheelT);
-      wheelT = setTimeout(() => { if (s === top) snap(s); }, 140);
+      wheelT = setTimeout(() => snap(s), 140);
     }, { passive: false });
   });
 
   /* Avatars: click or arrow keys */
-  const choose = i => { touch(); snap(top, i); };
+  const choose = i => { touch(); snap(lead, i); };
   faces.forEach((f, k) => {
     f.addEventListener('click', () => choose(+f.dataset.i));
     f.addEventListener('keydown', e => {
@@ -230,7 +235,7 @@
   const start = () => {
     measure();
     S.forEach(s => { s.pos = -s.setW; wrap(s); apply(s); });
-    snap(top, 0, top.pos, 0);
+    S.forEach((s, r) => snap(s, r ? null : 0, s.pos, 0));
     lastInput = performance.now() - CFG.resumeAfter + 1200;   // a short beat before the drift starts
     requestAnimationFrame(frame);
   };
@@ -239,7 +244,7 @@
   // fonts and the fit-to-screen zoom change card widths after start: re-centre if nobody has touched it yet
   let touched = false;
   ['pointerdown', 'wheel', 'keydown'].forEach(t => section.addEventListener(t, () => { touched = true; }, { passive: true }));
-  const settle = () => { measure(); if (!touched) snap(top, active < 0 ? 0 : active, top.pos, 0); };
+  const settle = () => { measure(); if (!touched) S.forEach((s, r) => snap(s, r ? null : (active < 0 ? 0 : active), s.pos, 0)); };
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => setTimeout(settle, 200));
   addEventListener('load', () => setTimeout(settle, 200));
 })();

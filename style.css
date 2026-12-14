@@ -316,8 +316,8 @@ button { font: inherit; color: inherit; }
 .kind.is-dragging .kind__row { cursor: grabbing; }
 .kind.is-dragging { user-select: none; -webkit-user-select: none; }
 .kind.is-dragging .quote, .kind.is-dragging .quote:hover { transform: none; }
-.kind__row .quote { transition: transform .5s var(--ease), box-shadow .6s var(--ease), border-color .6s var(--ease); }
-.kind__row .quote.is-active { border-color: rgba(11, 162, 210, .45); box-shadow: 0 30px 50px -34px rgba(13, 13, 15, .32); }
+.kind__row .quote { opacity: .45; transition: transform .5s var(--ease), box-shadow .6s var(--ease), border-color .6s var(--ease), opacity .6s var(--ease); }
+.kind__row .quote.is-active { opacity: 1; border-color: rgba(11, 162, 210, .45); box-shadow: 0 30px 50px -34px rgba(13, 13, 15, .32); }
 .proof__face { all: unset; position: relative; display: block; margin-left: -12px; border-radius: 50%; cursor: pointer; transition: transform .45s var(--ease); }
 .proof__face:first-child { margin-left: 0; }
 .proof__faces .proof__face img { margin-left: 0; display: block; transition: transform .4s var(--ease), box-shadow .45s var(--ease), opacity .45s; }
