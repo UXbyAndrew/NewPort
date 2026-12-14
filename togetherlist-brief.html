@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=chillax@400,500&display=swap" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="brief.css?v=15">
   <link rel="stylesheet" href="pq-brief.css?v=16">
-  <link rel="stylesheet" href="tl-brief.css?v=1">
+  <link rel="stylesheet" href="tl-brief.css?v=3">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -76,24 +76,23 @@
         <p>I wanted us to be confident that the list reflected what we both needed, regardless of who went to the store. If one of us remembered something during a trip, adding it to the shared list needed to be quicker and more dependable than catching the other person by call or text.</p>
       </div>
 
-      <!-- ASSET NEEDED (B): one real shared-list screenshot. Once supplied, add numbered .pin elements on the visible controls only -->
-      <figure class="shot shot--key">
+      <!-- B: real list screen; pins sit only on controls visible in it -->
+      <figure class="shot shot--d shot--phone">
         <div class="panel img"><div class="anat anat--tl">
-          <div class="need">
-            <div class="need__frame" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="2.5"/><circle cx="16" cy="8" r="2.5"/><path d="M3.5 18c.6-2.6 2.3-4 4.5-4s3.9 1.4 4.5 4M11.5 18c.6-2.6 2.3-4 4.5-4s3.9 1.4 4.5 4"/></svg></div>
-            <div>
-              <span class="need__tag">Asset needed · Exhibit B</span>
-              <p class="need__h">Both people work from the same list.</p>
-              <p class="need__d">One real TogetherList shared‑list screen. Pins go only on the controls that screen actually shows.</p>
-            </div>
-            <span class="src src--plain">Source · TogetherList prototype</span>
+          <div class="anat__bar phone">
+            <img src="assets/img/togetherlist/list.webp" alt="TogetherList's Family List: items grouped by category, each with a circle to mark it and who added it, and an add bar with an item field, a plus button and a clipboard button" width="900" height="1833" loading="lazy">
+            <span class="pin" style="--x:76%;--y:33.6%;--i:0" aria-hidden="true">1</span>
+            <span class="pin" style="--x:72.3%;--y:84.8%;--i:1" aria-hidden="true">2</span>
+            <span class="pin" style="--x:87.5%;--y:84.8%;--i:2" aria-hidden="true">3</span>
+            <span class="pin" style="--x:9.5%;--y:47.6%;--i:3" aria-hidden="true">4</span>
           </div>
           <ol class="anat__key">
-            <li style="--i:0"><b>List items</b>Either collaborator can add, edit or remove an item.</li>
-            <li style="--i:1"><b>Add item</b>Add a single item.</li>
+            <li style="--i:0"><b>List items</b>Either collaborator can add, edit or remove an item. Each one shows who added it.</li>
+            <li style="--i:1"><b>Add item</b>Type it, tap plus: one item.</li>
             <li style="--i:2"><b>Bulk add</b>Paste a longer list at once.</li>
-            <li style="--i:3"><b>Cart action</b>Mark an item as added to the cart.</li>
+            <li style="--i:3"><b>Cart action</b>Tap the circle to mark an item as in the basket.</li>
           </ol>
+          <span class="src src--plain">Source · TogetherList prototype</span>
         </div></div>
         <figcaption><b>Exhibit B</b> A change by either collaborator updates the list both use.</figcaption>
       </figure>
@@ -103,18 +102,13 @@
         <p>I made convenient collaboration the core of the prototype. Both people can manage items, and the shopper can mark them as added to the cart. Price scanning, trip delegation and AI insights were scoped out for now.</p>
       </div>
 
-      <!-- ASSET NEEDED (C): items marked as in the cart alongside items still to get -->
-      <figure class="shot shot--need">
-        <div class="panel img"><div class="need">
-          <div class="need__frame" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 4h2.5l2.2 10.5h10.6L20.5 7H7"/><circle cx="9.5" cy="19" r="1.4"/><circle cx="16.5" cy="19" r="1.4"/></svg></div>
-          <div>
-            <span class="need__tag">Asset needed · Exhibit C</span>
-            <p class="need__h">The list moves with the shopping trip.</p>
-            <p class="need__d">A real screen with some items marked as in the cart and others still to get, as the app shows them.</p>
-          </div>
+      <!-- C: items still to get above, the In Basket section below -->
+      <figure class="shot shot--phone">
+        <div class="panel img"><div class="phone">
+          <img src="assets/img/togetherlist/in-basket.webp" alt="The list mid-trip: items still to get at the top, and an In Basket section below with checked items greyed out" width="900" height="1833" loading="lazy">
           <span class="src src--plain">Source · TogetherList prototype</span>
         </div></div>
-        <figcaption><b>Exhibit C</b> Marking items as added to the cart gives the shared list a record of what's already been picked up.</figcaption>
+        <figcaption><b>Exhibit C</b> Checked items drop into In Basket, so the list keeps a record of what's already been picked up.</figcaption>
       </figure>
 
       <div class="txt">
@@ -160,18 +154,13 @@
         <p>The prototype also records item details such as shop, price, quantity and notes, then makes shopping and price history available to explore over time. In testing with five people, manually adding prices emerged as a blocker. Testers also wanted to enter the store when adding an item, and suggested scanning prices. Those changes are still open.</p>
       </div>
 
-      <!-- ASSET NEEDED (F): the working analytics / item price-history screen, with real or clearly labelled test data -->
-      <figure class="shot shot--need">
-        <div class="panel img"><div class="need">
-          <div class="need__frame" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19h16M7 19v-5M12 19V8M17 19v-8"/></svg></div>
-          <div>
-            <span class="need__tag">Asset needed · Exhibit F</span>
-            <p class="need__h">The list can become a record of shopping habits.</p>
-            <p class="need__d">The working history or price‑history screen, legible, with real or clearly labelled test data. No invented prices or trends.</p>
-          </div>
+      <!-- F: the Insights screen (charts by day and by store; no per-item price history shown) -->
+      <figure class="shot shot--phone">
+        <div class="panel img"><div class="phone">
+          <img src="assets/img/togetherlist/insights.webp" alt="The Insights screen: a weekly summary, a purchases-by-day line chart and a top stores bar chart" width="900" height="1833" loading="lazy">
           <span class="src src--plain">Source · TogetherList prototype</span>
         </div></div>
-        <figcaption><b>Exhibit F</b> The extra insight depends on details people are willing to enter.</figcaption>
+        <figcaption><b>Exhibit F</b> Insights turns list activity into patterns by day and by store. It only gets richer if people enter the details.</figcaption>
       </figure>
 
       <!-- ASSET NEEDED (The result): current high-res shared-list screen with a representative list and cart state -->

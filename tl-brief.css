@@ -37,3 +37,16 @@
 
 /* the status line under the results strip */
 .status-line { margin: 14px 0 0; font-size: 13px; color: var(--muted); }
+
+/* real phone screenshots: kept phone-sized, centred, inside the frosted frame */
+.story .shot--phone .img { padding: clamp(28px, 5vw, 64px) clamp(16px, 4vw, 48px) clamp(40px, 5vw, 64px); }
+.phone { position: relative; width: 100%; max-width: 340px; margin-inline: auto; }
+.phone img { width: 100%; height: auto; border-radius: 22px !important; background: #fff; }
+.shot--phone .src { right: 16px; bottom: 14px; }
+.shot--phone .src, .shot--phone .phone > .src { position: absolute; }
+.shot--phone .phone > .src { right: 0; bottom: -28px; white-space: nowrap; }
+.anat--tl .anat__key li::before { background: var(--lime); color: #1d2a1a; }
+.anat--tl .pin { --py: -112%; background: var(--lime); color: #1d2a1a; }
+@container story (max-width: 520px) { .anat--tl .anat__bar .pin { --py: -112%; } }
+.anat--tl { position: relative; padding-bottom: 8px; }
+.anat--tl > .src { right: 0; bottom: -26px; }
