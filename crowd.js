@@ -162,6 +162,10 @@
     return { r, w, h, ox: w / 2, oy: Math.round((106 + m) * r) };   // origin = feet
   });
   const sprites = new Map();
+  // passers-by are ink on paper; in dark mode they turn to paper on ink (sprites rebuild on the switch)
+  const isDark = () => document.documentElement.dataset.theme === 'dark';
+  let GREY = isDark() ? '#c4c1ba' : '#1d1d21';
+  addEventListener('themechange', () => { GREY = isDark() ? '#c4c1ba' : '#1d1d21'; sprites.clear(); });
 
   // three box passes over alpha ≈ a gaussian blur; radius in sprite px
   const blurAlpha = (img, rad) => {
@@ -224,7 +228,7 @@
     const g = c.getContext('2d');
     g.drawImage(m, 0, 0);
     g.globalCompositeOperation = 'source-in';
-    if (colorKey === 'grey') g.fillStyle = '#1d1d21';
+    if (colorKey === 'grey') g.fillStyle = GREY;
     else {
       const stops = PROJECTS[colorKey].body, gr = g.createLinearGradient(0, G.oy - 100 * G.r, 0, G.oy);
       stops.forEach((col, i) => gr.addColorStop(i / (stops.length - 1), col)); g.fillStyle = gr;
@@ -364,9 +368,9 @@
     const lx = Math.round(clamp(x, 6, W - Math.max(nameW, ctx.measureText(role).width) - 6)) + .5;
     ctx.fillStyle = c.fill; ctx.fillRect(lx - .5, y - 15.5, nameW, 15);
     ctx.fillStyle = c.text; ctx.fillText(t.persona.name, lx + 4, y - 7.5);
-    ctx.lineJoin = 'round'; ctx.lineWidth = 3.5; ctx.strokeStyle = 'rgba(242, 240, 235, .9)';
+    ctx.lineJoin = 'round'; ctx.lineWidth = 3.5; ctx.strokeStyle = isDark() ? 'rgba(13, 13, 15, .9)' : 'rgba(242, 240, 235, .9)';
     ctx.strokeText(role, lx - .5, y + h + 9);
-    ctx.fillStyle = c.ink; ctx.fillText(role, lx - .5, y + h + 9);
+    ctx.fillStyle = isDark() ? c.body[0] : c.ink; ctx.fillText(role, lx - .5, y + h + 9);
     ctx.globalAlpha = 1;
   };
   const drawLinks = (t, a, age) => {
