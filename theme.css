@@ -1,0 +1,161 @@
+/* ==========================================================================
+   Dark mode ("Ink"): the footer's black becomes the page, paper becomes the text,
+   cyan stays the accent. theme.js sets html[data-theme] before first paint.
+   Loaded last on every page, so these rules only add to the page's own styles.
+   Exhibits, screenshots and photos keep their real colours: they're evidence.
+   ========================================================================== */
+
+/* ---------- the toggle: a sun / moon pill, same height as the nav links ---------- */
+.theme-toggle {
+  --tt-line: rgba(13, 13, 15, .14); --tt-bg: rgba(255, 255, 255, .55); --tt-on: #0d0d0f; --tt-on-ink: #f2f0eb; --tt-off: #6f6c66;
+  position: relative; display: inline-flex; align-items: center; gap: 2px; padding: 3px; margin: 0;
+  border: 1px solid var(--tt-line); border-radius: 999px; background: var(--tt-bg); cursor: pointer;
+  font: inherit; color: inherit; -webkit-tap-highlight-color: transparent;
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  transition: border-color .4s, background .4s;
+}
+.theme-toggle::before {                                   /* the thumb slides under the active icon */
+  content: ""; position: absolute; top: 3px; left: 3px; width: 30px; height: 30px; border-radius: 50%;
+  background: var(--tt-on); transition: transform .5s cubic-bezier(.22, 1, .36, 1), background .4s;
+}
+.theme-toggle__opt { position: relative; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; color: var(--tt-off); transition: color .4s; }
+.theme-toggle__opt--light { color: var(--tt-on-ink); }
+.theme-toggle svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.theme-toggle:hover .theme-toggle__opt--dark { color: var(--tt-on); }
+.theme-toggle:focus-visible { outline: 2px solid #0ba2d2; outline-offset: 3px; }
+
+.theme-toggle[aria-pressed="true"]::before { transform: translateX(32px); }
+.theme-toggle[aria-pressed="true"] .theme-toggle__opt--light { color: var(--tt-off); }
+.theme-toggle[aria-pressed="true"] .theme-toggle__opt--dark { color: var(--tt-on-ink); }
+.theme-toggle[aria-pressed="true"]:hover .theme-toggle__opt--light { color: var(--tt-on); }
+
+/* over the dark bands (light mode) and everywhere in dark mode: the inverse pill */
+.header.on-dark .theme-toggle, [data-theme="dark"] .theme-toggle {
+  --tt-line: rgba(242, 240, 235, .16); --tt-bg: rgba(24, 24, 28, .55); --tt-on: #f2f0eb; --tt-on-ink: #0d0d0f; --tt-off: #9a978f;
+}
+
+/* placement: header (homepage, About) and the brief's side column */
+.header__end { display: flex; align-items: center; gap: 12px; }
+.side__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.js .side .theme-toggle { opacity: 0; transform: translateY(14px); transition: opacity 1.1s var(--soft, ease), transform 1.3s var(--soft, ease), border-color .4s, background .4s; }
+.js.is-loaded .side .theme-toggle { opacity: 1; transform: none; }
+@media (max-width: 760px) {
+  .header__end { gap: 8px; }
+  .theme-toggle::before, .theme-toggle__opt { width: 34px; height: 34px; }   /* 40px tall: a comfortable tap */
+  .theme-toggle[aria-pressed="true"]::before { transform: translateX(36px); }
+}
+@media (max-width: 380px) { .header .nav { gap: 14px; } }
+
+/* switching: one soft crossfade of colours only, then every page transition returns */
+.theme-fade, .theme-fade *, .theme-fade *::before, .theme-fade *::after {
+  transition: background-color .5s ease, color .5s ease, border-color .5s ease, fill .5s ease, stroke .5s ease !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle, .theme-toggle::before, .theme-toggle__opt { transition: none; }
+  .js .side .theme-toggle { opacity: 1; transform: none; transition: none; }
+}
+
+/* ==========================================================================
+   Dark tokens
+   ========================================================================== */
+[data-theme="dark"] { color-scheme: dark; }
+
+/* ---------- shared header ---------- */
+[data-theme="dark"] .header { color: #f2f0eb; }
+[data-theme="dark"] .header .brand em { color: rgba(242, 240, 235, .72); }
+[data-theme="dark"] .header .roll::after { color: #38d1ff; }
+[data-theme="dark"] .header.is-scrolled { background: rgba(13, 13, 15, .72); border-color: rgba(242, 240, 235, .12); }
+[data-theme="dark"] .header .pill-cta { background: #f2f0eb; color: #0d0d0f !important; }
+[data-theme="dark"] .header .pill-cta:hover { background: #38d1ff; color: #0d0d0f !important; }
+
+/* ==========================================================================
+   Homepage (style.css)
+   ========================================================================== */
+[data-theme="dark"] {
+  --paper: #0d0d0f; --paper-2: #18181c; --ink: #f2f0eb; --ink-2: #18181c;
+  --muted: #9a978f; --muted-ink: #9a978f;
+  --line: rgba(242, 240, 235, .12); --line-ink: rgba(242, 240, 235, .14);
+  --accent-ink: #38d1ff; --accent-soft: rgba(56, 209, 255, .12);
+}
+/* parts that are dark in both themes keep their light-mode tokens, so they read exactly as designed */
+[data-theme="dark"] .loader, [data-theme="dark"] .contact, [data-theme="dark"] .marquee, [data-theme="dark"] .how {
+  --paper: #f2f0eb; --ink: #0d0d0f; --line-ink: rgba(242, 240, 235, .14);
+}
+[data-theme="dark"] .contact { background: #18181c; box-shadow: 0 -1px 0 rgba(242, 240, 235, .08); }
+[data-theme="dark"] .contact .orb:hover, [data-theme="dark"] .contact .copy:hover { background: #f2f0eb; color: #0d0d0f; }
+[data-theme="dark"] ::selection { background: #38d1ff; color: #0d0d0f; }
+[data-theme="dark"] .grain { opacity: .06; }
+[data-theme="dark"] .cursor__label { color: #0d0d0f; }
+
+/* hero: the paper-white text halo behind role labels is drawn on the canvas (crowd.js) */
+[data-theme="dark"] .hero--crowd .hero__human {
+  background: radial-gradient(circle var(--spot-r) at var(--mx) var(--my), #e6f9ff 0%, #9be8ff 45%, #38d1ff 100%);
+  -webkit-background-clip: text; background-clip: text; color: #38d1ff;
+}
+[data-theme="dark"] .btn-solid:hover, [data-theme="dark"] .btn-li:hover { background: #38d1ff; color: #0d0d0f; }
+
+/* testimonials + "beyond design" chips: white cards become raised ink */
+[data-theme="dark"] .quote, [data-theme="dark"] .roles-list span { background: #18181c; border-color: rgba(242, 240, 235, .1); }
+[data-theme="dark"] .quote { color: #d6d3cc; }
+[data-theme="dark"] .quote:hover, [data-theme="dark"] .kind__row .quote.is-active { box-shadow: 0 30px 50px -30px rgba(0, 0, 0, .8); }
+[data-theme="dark"] .kind__row .quote.is-active { border-color: rgba(56, 209, 255, .45); }
+
+/* work cards: the round arrow stays a white chip with a dark arrow */
+[data-theme="dark"] .reel__go { color: #0d0d0f; }
+[data-theme="dark"] .project__link { box-shadow: 0 -20px 60px -30px rgba(0, 0, 0, .8), inset 0 0 0 1px rgba(242, 240, 235, .06); }
+/* experience rows: hover fills with raised ink instead of flipping to a light band */
+[data-theme="dark"] .role::before { background: #18181c; }
+[data-theme="dark"] .role:hover { color: #f2f0eb; }
+[data-theme="dark"] .toast { background: #18181c; color: #f2f0eb; box-shadow: 0 20px 40px -20px rgba(0, 0, 0, .9), inset 0 0 0 1px rgba(242, 240, 235, .12); }
+
+/* ==========================================================================
+   About (about.css)
+   ========================================================================== */
+[data-theme="dark"] { --paper2: #18181c; --soft: #c9c6bf; --mink: #9a978f; --lineD: rgba(242, 240, 235, .14); --aink: #38d1ff; }
+[data-theme="dark"] section.open, [data-theme="dark"] section.lead, [data-theme="dark"] section.close, [data-theme="dark"] .lb2 {
+  --paper: #f2f0eb; --ink: #0d0d0f; --muted: #6f6c66; --line: rgba(13, 13, 15, .12);
+}
+[data-theme="dark"] section.lead { background: #18181c !important; }
+[data-theme="dark"] section.lead .faces img { border-color: #18181c !important; }
+[data-theme="dark"] section.close { background: #18181c; box-shadow: 0 -1px 0 rgba(242, 240, 235, .08); }
+[data-theme="dark"] .li-cta { color: #0d0d0f; }
+[data-theme="dark"] .li-cta:hover { background: #f2f0eb; }
+
+/* the rules bench: grey stage becomes raised ink; the example screens stay real (white) */
+[data-theme="dark"] .bench .cmp { background: #18181c; }
+[data-theme="dark"] .bench .fd { background: rgba(255, 255, 255, .03); }
+[data-theme="dark"] .bench .fd:hover { background: rgba(255, 255, 255, .07); }
+[data-theme="dark"] .bench .fd[aria-selected=true] { background: #18181c; border-color: rgba(242, 240, 235, .5); box-shadow: 0 14px 30px -22px rgba(0, 0, 0, .9); }
+[data-theme="dark"] .bench .sw { background: #3a3833; }
+[data-theme="dark"] .bench .fd[aria-selected=true] .sw::after { background: #0d0d0f; }
+[data-theme="dark"] .bench .tag { background: rgba(255, 255, 255, .08); color: #9a978f; }
+[data-theme="dark"] .bench .kn { color: #0d0d0f; }
+[data-theme="dark"] .bench .ui { --paper: #f2f0eb; --ink: #0d0d0f; --aink: #066f95; --hi: #38d1ff; --muted: #6f6c66; }
+
+/* ==========================================================================
+   Briefs (brief.css + pq-brief.css + cn-brief.css + ch-brief.css)
+   The page goes dark; every exhibit panel keeps its light-mode tokens, so
+   rebuilt charts and mock UI read exactly like the real tools they copy.
+   ========================================================================== */
+[data-theme="dark"] .brief { --muted: #9a978f; }
+[data-theme="dark"] .panel, [data-theme="dark"] .four {
+  --paper: #f2f0eb; --ink: #141414; --muted: #6f6c66; --line: rgba(20, 20, 20, .1);
+  color: var(--ink);
+}
+[data-theme="dark"] .panel { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .04); }
+
+/* reading column */
+[data-theme="dark"] .txt { color: #d6d3cc; }
+[data-theme="dark"] .txt p:not(.lead) { color: #b5b1a9; }
+[data-theme="dark"] .close:hover { background: rgba(242, 240, 235, .08); }
+[data-theme="dark"] .stages li { color: #6f6c66; }
+[data-theme="dark"] .stages li.is-done { color: #9a978f; }
+[data-theme="dark"] .shipped b { color: color-mix(in srgb, var(--red) 78%, #fff); }
+[data-theme="dark"] :focus-visible { outline-color: #38d1ff; }
+
+/* top veil: same eased fade, in ink */
+[data-theme="dark"] .veil {
+  background: linear-gradient(#0d0d0f 0%, #0d0d0ff7 26%, #0d0d0ff0 33.4%, #0d0d0fde 40.8%, #0d0d0fc2 48.2%, #0d0d0fa0 55.6%,
+                              #0d0d0f7c 63%, #0d0d0f57 70.4%, #0d0d0f36 77.8%, #0d0d0f1a 85.2%, #0d0d0f07 92.6%, #0d0d0f00 100%);
+}

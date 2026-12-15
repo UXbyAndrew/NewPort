@@ -38,6 +38,7 @@
   // the look: outlined hexagons on a light wash, thin globe edge, fine arcs
   const LOOK = { shape: 'hex', size: .86, alpha: .8, outline: 1, hi: 0, sea: .14, ocean: ['#eef9f6', '#ebf4f9', '#e4ecfb'], oceanA: .6,
                  glow: 0, rim: 0, edge: .7, arc: .5, pin: .8, stops: [[52, 196, 172], [64, 164, 214], [104, 124, 226]] };
+  if (root.dataset.theme === 'dark') { LOOK.ocean = ['#0b2227', '#0b1c2a', '#101a33']; LOOK.sea = .08; }   // dark mode: a night ocean
   const STOPS = LOOK.stops;  // teal → sky → periwinkle, top to bottom
   const BUCKETS = 16;
   const mix = (a, b, t) => a.map((v, k) => Math.round(v + (b[k] - v) * t));
