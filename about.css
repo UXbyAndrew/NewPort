@@ -50,7 +50,7 @@ main em{font:italic 400 1.08em/1 var(--serif);letter-spacing:-.01em;color:var(--
 .pop p{padding:10px 6px 12px;font:italic 400 20px/1.1 var(--serif);color:var(--ink);text-align:center}
 .after{margin-top:clamp(32px,5vh,52px);font:400 clamp(22px,2.2vw,32px)/1.25 var(--display);color:var(--soft);max-width:26ch}
 
-/* 02 · the bench: pick a rule, see the same task without it and with it */
+/* 03 · the bench: pick a rule, see the same task without it and with it */
 .bench{padding-block:clamp(40px,6vh,80px) clamp(100px,16vh,180px)}
 .bench h2{margin-top:22px;max-width:18ch;font:500 clamp(40px,5.6vw,88px)/.98 var(--display);letter-spacing:-.04em}
 .bench__sub{margin-top:18px;font:400 clamp(19px,1.5vw,23px)/1.35 var(--display);color:var(--soft);max-width:46ch}
@@ -159,7 +159,7 @@ main em{font:italic 400 1.08em/1 var(--serif);letter-spacing:-.01em;color:var(--
   }
 
 
-/* 03 · lead */
+/* 02 · lead */
 .lead{background:#fff;padding:clamp(100px,16vh,180px) 0;text-align:center}
 .lead .eb{justify-content:center}
 .lead blockquote{margin:30px auto 0;max-width:24ch;font:italic 400 clamp(36px,4.8vw,76px)/1.04 var(--serif);letter-spacing:-.01em}
@@ -250,7 +250,7 @@ main em{font:italic 400 1.08em/1 var(--serif);letter-spacing:-.01em;color:var(--
 .js .open .wd>span{display:inline-block;opacity:0;transform:translateY(140%);animation:rise .9s var(--ease) both;animation-delay:calc(.9s + var(--d) * 70ms)}
 .js .open__who{opacity:0;animation:fade .8s ease 1.5s both}
 @keyframes rise{40%{opacity:1}to{transform:none;opacity:1}}@keyframes fade{to{opacity:1}}
-/* 03 · lead goes back to ink, full bleed and square-edged so it doesn't read as the footer */
+/* 02 · lead goes back to ink, full bleed and square-edged so it doesn't read as the footer */
 .lead{background:var(--ink)!important;color:var(--paper)}
 .lead .eb{color:var(--mink)}.lead .eb span{color:var(--hi)}
 .lead blockquote b{color:var(--hi)!important}
