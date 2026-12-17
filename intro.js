@@ -17,11 +17,11 @@
     const fit = () => {
       ai.classList.add('end'); // measure the final layout, without the scale and offsets
       name.style.setProperty('--fs', '100px');
-      // width of the widest line (one line on wide screens, a word per line on phones)
+      // width of the widest line (a word per line)
       const lines = {}; name.querySelectorAll('.l>span').forEach(s => { const r = s.getBoundingClientRect(), k = Math.round(r.top); lines[k] = lines[k] || [1e9, -1e9]; lines[k][0] = Math.min(lines[k][0], r.left); lines[k][1] = Math.max(lines[k][1], r.right); });
       const w = Math.max(...Object.values(lines).map(([a, b]) => b - a));
       const avail = wrap.clientWidth - parseFloat(getComputedStyle(wrap).paddingLeft) * 2;
-      name.style.setProperty('--fs', (100 * avail / w).toFixed(2) + 'px');
+      name.style.setProperty('--fs', Math.min(100 * avail / w, innerHeight * .36).toFixed(2) + 'px'); // two big lines, capped so they fit short screens
       const r = name.getBoundingClientRect(); ai.classList.remove('end');
       const vh = innerHeight;
       ai.style.setProperty('--o2', Math.round(vh / 2 - (r.top + r.height / 2)) + 'px'); // name centred on screen, at 60%
@@ -57,7 +57,7 @@
           const r = s.getBoundingClientRect(), m = x.measureText(t);
           const y = r.top + (m.fontBoundingBoxAscent ?? r.height * .8);
           if (native || !ls) x.fillText(t, r.left, y);
-          else { let px = r.left; for (const ch of t) { x.fillText(ch, px, y); px += x.measureText(ch).width + ls; } }
+          else { let px = r.left; for (const ch of (window.Intl && Intl.Segmenter ? [...new Intl.Segmenter().segment(t)].map(g => g.segment) : Array.from(t))) { x.fillText(ch, px, y); px += x.measureText(ch).width + ls; } }
         });
       };
       draw([...role.querySelectorAll('.l>span')], role);
