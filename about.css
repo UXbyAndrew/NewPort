@@ -171,7 +171,7 @@ main em{font:italic 400 1.08em/1 var(--serif);letter-spacing:-.01em;color:var(--
 .faces img{width:34px;height:34px;border-radius:50%;border:2px solid #fff;margin-left:-8px}
 .faces a{margin-left:12px;align-self:center;font-size:14px;color:var(--aink);font-weight:500}
 
-/* 04 · the pile: prints start stacked, then spread out as you scroll */
+/* 05 · the pile: prints start stacked, then spread out as you scroll */
 .pile{position:relative;height:280svh}
 .pile__stage{position:sticky;top:0;height:100svh;overflow:hidden}
 .pile__h{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:0 var(--g);pointer-events:none}
@@ -183,8 +183,8 @@ main em{font:italic 400 1.08em/1 var(--serif);letter-spacing:-.01em;color:var(--
 .pr figcaption{margin-top:8px;font:italic 400 18px/1.1 var(--serif);color:var(--soft);text-align:center;opacity:var(--o,0)}
 .pr:hover{z-index:20!important}
 
-/* 05 · where I've been: a black pattern-break band with a pixel map (drawn by about.js) */
-.trips{background:var(--ink);color:var(--paper);text-align:center;overflow:hidden;padding:clamp(100px,14vh,170px) 0 clamp(80px,11vh,130px);margin-bottom:clamp(64px,8vw,120px)}
+/* 04 · where I've been: a black pattern-break band with a pixel map (drawn by about.js) */
+.trips{background:var(--ink);color:var(--paper);text-align:center;overflow:hidden;padding:clamp(100px,14vh,170px) 0 clamp(80px,11vh,130px)}
 .trips .eb{justify-content:center;color:var(--mink)}.trips .eb span{color:var(--hi)}
 .trips h2{margin:28px auto 0;max-width:15ch;font:500 clamp(44px,6.6vw,104px)/.98 var(--display);letter-spacing:-.04em}
 .trips h2 em{color:var(--hi)}
@@ -262,7 +262,7 @@ main em{font:italic 400 1.08em/1 var(--serif);letter-spacing:-.01em;color:var(--
 @media (max-width:860px){.say .r,.say .tail{display:block}}
 .say .tail em{font-weight:400}
 @media (prefers-reduced-motion:reduce){.js .open>img,.js .open::after,.js .open .wd>span,.js .open__who{animation:none;opacity:1;transform:none;clip-path:none}.js .open h1{visibility:visible}}
-/* 04 · hover: the print you point at straightens and lifts, the rest of the table quiets down */
+/* 05 · hover: the print you point at straightens and lifts, the rest of the table quiets down */
 .pr{cursor:zoom-in;transition:opacity .7s cubic-bezier(.25,.1,.25,1)}
 .pr img{transition:transform .8s cubic-bezier(.22,1,.36,1),box-shadow .8s cubic-bezier(.22,1,.36,1);backface-visibility:hidden}
 .pr::after{content:"View";transition-duration:.5s!important;position:absolute;left:50%;top:var(--mid,45%);transform:translate(-50%,-50%) scale(.9);padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.78);backdrop-filter:blur(8px);font:500 13px/1 var(--body);color:var(--ink);opacity:0;transition:opacity .3s,transform .45s var(--ease);pointer-events:none}
