@@ -6,7 +6,7 @@
    LAYOUT  no left/right splits; black bands for the testimonial and close */
 @font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url("assets/fonts/InstrumentSerif-Italic.ttf") format("truetype")}
 :root{color-scheme:light;--paper:#f2f0eb;--paper2:#e8e5dd;--ink:#0d0d0f;--soft:#3a3833;--muted:#6f6c66;--mink:#9a978f;--line:rgba(13,13,15,.12);--lineD:rgba(242,240,235,.14);
-  --accent:#0ba2d2;--hi:#38d1ff;--aink:#066f95;--display:"Chillax","Inter",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif;--serif:"Instrument Serif",Georgia,serif;
+  --accent:#0ba2d2;--hi:#38d1ff;--aink:#066f95;--display:"Chillax","Inter",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif;--serif:"Instrument Serif",Georgia,serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
   --g:clamp(16px,4vw,56px);--ease:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
@@ -50,7 +50,7 @@ main em{font:italic 400 1.08em/1 var(--serif);letter-spacing:-.01em;color:var(--
 .pop p{padding:10px 6px 12px;font:italic 400 20px/1.1 var(--serif);color:var(--ink);text-align:center}
 .after{margin-top:clamp(32px,5vh,52px);font:400 clamp(22px,2.2vw,32px)/1.25 var(--display);color:var(--soft);max-width:26ch}
 
-/* 02 · the bench: pick a rule, see the same task without it and with it */
+/* 03 · the bench: pick a rule, see the same task without it and with it */
 .bench{padding-block:clamp(40px,6vh,80px) clamp(100px,16vh,180px)}
 .bench h2{margin-top:22px;max-width:18ch;font:500 clamp(40px,5.6vw,88px)/.98 var(--display);letter-spacing:-.04em}
 .bench__sub{margin-top:18px;font:400 clamp(19px,1.5vw,23px)/1.35 var(--display);color:var(--soft);max-width:46ch}
@@ -159,7 +159,7 @@ main em{font:italic 400 1.08em/1 var(--serif);letter-spacing:-.01em;color:var(--
   }
 
 
-/* 03 · lead */
+/* 02 · lead */
 .lead{background:#fff;padding:clamp(100px,16vh,180px) 0;text-align:center}
 .lead .eb{justify-content:center}
 .lead blockquote{margin:30px auto 0;max-width:24ch;font:italic 400 clamp(36px,4.8vw,76px)/1.04 var(--serif);letter-spacing:-.01em}
@@ -171,8 +171,8 @@ main em{font:italic 400 1.08em/1 var(--serif);letter-spacing:-.01em;color:var(--
 .faces img{width:34px;height:34px;border-radius:50%;border:2px solid #fff;margin-left:-8px}
 .faces a{margin-left:12px;align-self:center;font-size:14px;color:var(--aink);font-weight:500}
 
-/* 04 · the pile: prints start stacked, then spread out as you scroll */
-.pile{position:relative;height:280svh}
+/* 05 · the pile: prints start stacked, then spread out as you scroll */
+.pile{position:relative;height:280svh;margin-bottom:clamp(120px,16vw,220px)}
 .pile__stage{position:sticky;top:0;height:100svh;overflow:hidden}
 .pile__h{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:0 var(--g);pointer-events:none}
 .pile__h .eb{justify-content:center}
@@ -183,19 +183,29 @@ main em{font:italic 400 1.08em/1 var(--serif);letter-spacing:-.01em;color:var(--
 .pr figcaption{margin-top:8px;font:italic 400 18px/1.1 var(--serif);color:var(--soft);text-align:center;opacity:var(--o,0)}
 .pr:hover{z-index:20!important}
 
-/* 05 · experience, as on the homepage (no hover fill or images) */
-.path{padding-block:clamp(96px,12vw,180px)}
-.stitle{margin-top:20px;max-width:14ch;font:500 clamp(40px,6.4vw,104px)/.95 var(--display);letter-spacing:-.035em}
-.ssub{margin-top:24px;max-width:46ch;color:var(--muted);font-size:clamp(17px,1.4vw,20px)}
-.roles{margin-top:clamp(48px,6vw,80px)}
-.role:first-child{border-top:1px solid var(--line)}
-.role{display:grid;grid-template-columns:clamp(180px,30%,420px) minmax(0,1fr) auto;align-items:baseline;gap:8px 24px;padding:32px 24px;border-bottom:1px solid var(--line)}
-.role__co{font:500 clamp(32px,4vw,60px)/1 var(--display);letter-spacing:-.03em}
-.role__title{font-size:18px}
-.role__yr{color:var(--muted);font-variant-numeric:tabular-nums;font-size:15px}
-.role__desc{grid-column:1/-1;max-width:70ch;margin-top:8px;color:var(--muted);font-size:16px}
-.role__desc a{color:var(--aink);font-weight:500;white-space:nowrap}
-@media (max-width:860px){.role{grid-template-columns:1fr auto;padding:24px 0}.role__title{grid-column:1;grid-row:2}.role__yr{grid-column:2;grid-row:1}}
+/* 04 · where I've been: a black pattern-break band with a pixel map (drawn by about.js) */
+.trips{background:var(--ink);color:var(--paper);text-align:center;overflow:hidden;padding:clamp(100px,14vh,170px) 0 clamp(80px,11vh,130px)}
+.trips .eb{justify-content:center;color:var(--mink)}.trips .eb span{color:var(--hi)}
+.trips h2{margin:28px auto 0;max-width:15ch;font:500 clamp(44px,6.6vw,104px)/.98 var(--display);letter-spacing:-.04em}
+.trips h2 em{color:var(--hi)}
+.trips__sub{margin:28px auto 0;max-width:44ch;font:400 clamp(17px,1.5vw,21px)/1.45 var(--display)}
+.trips__map{padding:0 var(--g);margin-top:clamp(44px,6vw,84px)}
+.trips__stage{position:relative;max-width:1300px;margin:0 auto}
+.trips__stage canvas{display:block;width:100%}
+.trips .tg{position:absolute;padding:5px 7px;font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;color:var(--paper);background:rgba(13,13,15,.85);border:1px solid rgba(56,209,255,.5)}
+.trips .tg.r{transform:translateX(-100%)}
+.trips .ph{position:absolute;margin:0}
+.trips .ph img{width:100%;aspect-ratio:1;object-fit:cover;border:3px solid var(--hi);box-shadow:8px 8px 0 rgba(56,209,255,.25)}
+.trips .ph figcaption{margin-top:6px;font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--hi);text-align:left}
+.trips .ln{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.trips .ln line{stroke:var(--hi);stroke-width:1.5;stroke-dasharray:3 4}
+.js .trips .tg,.js .trips .ph,.js .trips .ln{opacity:0;transition:opacity .9s var(--ease)}
+.js .trips.done .tg,.js .trips.done .ph,.js .trips.done .ln{opacity:1}
+.trips__n{margin-top:clamp(40px,5vw,64px);font:500 13px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--hi)}
+.trips__list{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:1000px;margin:22px auto 0;font:500 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.trips__list li{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid var(--lineD)}
+.trips__list i{width:7px;height:7px;background:var(--hi)}
+@media (max-width:600px){.trips__list{font-size:11px;gap:6px}.trips__list li{padding:8px 10px}}
 
 /* close + the same footer line the case studies use */
 .close{background:var(--ink);color:var(--paper);border-radius:28px 28px 0 0;padding:clamp(80px,12vh,140px) 0}
@@ -240,7 +250,7 @@ main em{font:italic 400 1.08em/1 var(--serif);letter-spacing:-.01em;color:var(--
 .js .open .wd>span{display:inline-block;opacity:0;transform:translateY(140%);animation:rise .9s var(--ease) both;animation-delay:calc(.9s + var(--d) * 70ms)}
 .js .open__who{opacity:0;animation:fade .8s ease 1.5s both}
 @keyframes rise{40%{opacity:1}to{transform:none;opacity:1}}@keyframes fade{to{opacity:1}}
-/* 03 · lead goes back to ink, full bleed and square-edged so it doesn't read as the footer */
+/* 02 · lead goes back to ink, full bleed and square-edged so it doesn't read as the footer */
 .lead{background:var(--ink)!important;color:var(--paper)}
 .lead .eb{color:var(--mink)}.lead .eb span{color:var(--hi)}
 .lead blockquote b{color:var(--hi)!important}
@@ -252,7 +262,7 @@ main em{font:italic 400 1.08em/1 var(--serif);letter-spacing:-.01em;color:var(--
 @media (max-width:860px){.say .r,.say .tail{display:block}}
 .say .tail em{font-weight:400}
 @media (prefers-reduced-motion:reduce){.js .open>img,.js .open::after,.js .open .wd>span,.js .open__who{animation:none;opacity:1;transform:none;clip-path:none}.js .open h1{visibility:visible}}
-/* 04 · hover: the print you point at straightens and lifts, the rest of the table quiets down */
+/* 05 · hover: the print you point at straightens and lifts, the rest of the table quiets down */
 .pr{cursor:zoom-in;transition:opacity .7s cubic-bezier(.25,.1,.25,1)}
 .pr img{transition:transform .8s cubic-bezier(.22,1,.36,1),box-shadow .8s cubic-bezier(.22,1,.36,1);backface-visibility:hidden}
 .pr::after{content:"View";transition-duration:.5s!important;position:absolute;left:50%;top:var(--mid,45%);transform:translate(-50%,-50%) scale(.9);padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.78);backdrop-filter:blur(8px);font:500 13px/1 var(--body);color:var(--ink);opacity:0;transition:opacity .3s,transform .45s var(--ease);pointer-events:none}
