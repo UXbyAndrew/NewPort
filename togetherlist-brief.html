@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TogetherList — Andrew Arquines</title>
+  <meta name="description" content="One shared list. Either of us can do the shop.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f2f0eb">
+  <link rel="icon" href="assets/img/memoji.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Open+Sans:wght@400;600&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=chillax@400,500&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="brief.css?v=15">
+  <link rel="stylesheet" href="pq-brief.css?v=16">
+  <link rel="stylesheet" href="tl-brief.css?v=8">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+  <div class="veil" aria-hidden="true"><i></i><i></i></div>
+  <div class="brief">
+    <aside class="side">
+      <a class="close" href="index.html#work" aria-label="Close and go back to the work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
+      <div class="side__id">
+        <h1 class="name"><span class="mark mark--tl" aria-hidden="true"></span>TogetherList</h1>
+        <p class="pitch">One shared list. Either of us can do the shop.</p>
+        <ol class="stages" aria-label="The story">
+          <li data-for="world">The world</li><li data-for="turn">The turn</li><li data-for="ordeal">The ordeal</li><li data-for="return">The return</li><li data-for="ask">Ask me</li>
+        </ol>
+        <dl class="facts">
+          <div><dt>Field</dt><dd>Collaborative grocery shopping</dd></div>
+          <div><dt>Role</dt><dd>Product designer &amp; AI‑assisted developer</dd></div>
+          <div><dt>Timeline</dt><dd>Ongoing since June 2026</dd></div>
+          <div><dt>Year</dt><dd>2026–present</dd></div>
+        </dl>
+      </div>
+    </aside>
+
+    <main class="story">
+      <!-- hero: the notes-app checklist used before TogetherList (status bar cropped) -->
+      <figure class="shot shot--hero shot--phone">
+        <div class="panel img"><div class="phone">
+          <img src="assets/img/togetherlist/notes-before.webp" alt="The grocery checklist we used before: a dark notes app with markdown checkboxes under Protein, Produce and Dairy, most items struck through" width="900" height="1829">
+        </div></div>
+        <figcaption>The list existed. Keeping it current was someone's job.</figcaption>
+      </figure>
+
+      <div class="txt" data-stage="world">
+        <p class="lead">One person was always in charge.</p>
+        <p>My wife and I used a notes app to make grocery checklists, but shopping never felt like a shared task. Sometimes each of us assumed the other had made the list, and we'd arrive at the store asking what we needed. Other couples described similar experiences.</p>
+      </div>
+
+      <!-- A: close crop of the same note. TODO: replace the source tag with the notes app's name once Andrew confirms it -->
+      <figure class="shot shot--crop">
+        <div class="panel img"><div class="crop2">
+          <img src="assets/img/togetherlist/notes-produce.webp" alt="Close-up of the Produce section: checkboxes in plain text, most struck through, two blank dividers and Thai basil still unchecked" width="900" height="747" loading="lazy">
+          <span class="src src--plain">Source · Notes app (name TBC)</span>
+        </div></div>
+        <figcaption><b>Exhibit A</b> The list captured what to buy, but coordinating it still depended on us.</figcaption>
+      </figure>
+
+      <div class="txt" data-stage="turn">
+        <p class="lead">Either of us should be able to shop.</p>
+        <p>I wanted us to be confident that the list reflected what we both needed, regardless of who went to the store. If one of us remembered something during a trip, adding it to the shared list needed to be quicker and more dependable than catching the other person by call or text.</p>
+      </div>
+
+      <!-- B: onboarding in Figma: the pitch, and inviting a co-shopper during setup -->
+      <figure class="shot shot--pair2">
+        <div class="panel img"><div class="pair2">
+          <div class="pair2__col"><p class="pair2__k">Onboarding · 1 of 3</p><img src="assets/img/togetherlist/figma-onboard-1.webp" alt="Onboarding screen: Ditch your notes app. A smarter, shared way to manage your groceries without the clutter." width="375" height="850" loading="lazy"></div>
+          <div class="pair2__col pair2__col--app"><p class="pair2__k">Setup · Step 3 of 3</p><img src="assets/img/togetherlist/figma-invites.webp" alt="Setup screen: Send invites. Who's shopping with you? An email field, and a note that invitees can add items, check off items and view the list." width="375" height="850" loading="lazy"></div>
+          <span class="src src--plain">Source · Figma</span>
+        </div></div>
+        <figcaption><b>Exhibit B</b> The pitch names the habit it replaces. Inviting a co‑shopper is part of setup, not a setting to find later.</figcaption>
+      </figure>
+
+      <div class="txt" data-stage="ordeal">
+        <p class="lead">Make the list useful before making it smarter.</p>
+        <p>I made convenient collaboration the core of the prototype. Both people can manage items, and the shopper can mark them as added to the cart. Price scanning, trip delegation and AI insights were scoped out for now.</p>
+      </div>
+
+      <!-- C: real list screen; pins sit only on controls visible in it -->
+      <figure class="shot shot--d shot--phone">
+        <div class="panel img"><div class="anat anat--tl">
+          <div class="anat__bar phone">
+            <img src="assets/img/togetherlist/list.webp" alt="TogetherList's Family List: items grouped by category, each with a circle to mark it and who added it, and an add bar with an item field, a plus button and a clipboard button" width="900" height="1833" loading="lazy">
+            <span class="pin" style="--x:76%;--y:33.6%;--i:0" aria-hidden="true">1</span>
+            <span class="pin" style="--x:72.3%;--y:84.8%;--i:1" aria-hidden="true">2</span>
+            <span class="pin" style="--x:87.5%;--y:84.8%;--i:2" aria-hidden="true">3</span>
+            <span class="pin" style="--x:9.5%;--y:47.6%;--i:3" aria-hidden="true">4</span>
+          </div>
+          <ol class="anat__key">
+            <li style="--i:0"><b>List items</b>Either collaborator can add, edit or remove an item. Each one shows who added it.</li>
+            <li style="--i:1"><b>Add item</b>Type it, tap plus: one item.</li>
+            <li style="--i:2"><b>Bulk add</b>Paste a longer list at once.</li>
+            <li style="--i:3"><b>Cart action</b>Tap the circle to mark an item as in the basket.</li>
+          </ol>
+          <span class="src src--plain">Source · TogetherList prototype</span>
+        </div></div>
+        <figcaption><b>Exhibit C</b> A change by either collaborator updates the list both use.</figcaption>
+      </figure>
+
+      <div class="txt">
+        <p class="lead">The shopper checks things off. The list keeps up.</p>
+        <p>Tapping an item's circle moves it into In Basket, greyed out but still there. Whoever isn't at the store can see what's already been picked up, without a call or a text.</p>
+      </div>
+
+      <!-- D: items still to get above, the In Basket section below -->
+      <figure class="shot shot--phone">
+        <div class="panel img"><div class="phone">
+          <img src="assets/img/togetherlist/in-basket.webp" alt="The list mid-trip: items still to get at the top, and an In Basket section below with checked items greyed out" width="900" height="1833" loading="lazy">
+          <span class="src src--plain">Source · TogetherList prototype</span>
+        </div></div>
+        <figcaption><b>Exhibit D</b> Checked items drop into In Basket, so the list keeps a record of what's already been picked up.</figcaption>
+      </figure>
+
+      <div class="txt">
+        <p class="lead">A shared list also needs shared context.</p>
+        <p>When one person is shopping, the other may still remember something to add. Every item already shows who added it. I also designed a Collaboration view in Insights that shows how the adding splits between you, and the intended experience notifies the shopper as new items land.</p>
+      </div>
+
+      <!-- E: Collaboration block from the Insights design in Figma (second collaborator's name masked) -->
+      <figure class="shot shot--single">
+        <div class="panel img"><div class="single">
+          <img src="assets/img/togetherlist/figma-collab.webp" alt="Collaboration card from the Insights design: You added 100%, a second collaborator (name hidden) added 80%, and an Invite collaborator button" width="369" height="317" loading="lazy">
+          <span class="src src--plain">Source · Figma</span>
+        </div></div>
+        <figcaption><b>Exhibit E</b> From the design: who's been adding to the list, with an invite one tap away. The percentages are sample design data, and the second name is hidden.</figcaption>
+      </figure>
+
+      <div class="txt">
+        <p class="lead">I chose mobile for the features ahead.</p>
+        <p>I chose a mobile app over a web app because camera access and other native capabilities were hard to reach from the web platform I'd explored. I directed the product, Figma designs, interactions and implementation prompts, using Codex and ChatGPT. After each relevant change, I checked the app on my phone, troubleshot what didn't work and iterated.</p>
+      </div>
+
+      <!-- F: the Home frame from Figma beside the same screen in the coded app (top of the list screen in both) -->
+      <figure class="shot shot--pair2">
+        <div class="panel img"><div class="pair2">
+          <div class="pair2__col"><p class="pair2__k">Figma</p><img src="assets/img/togetherlist/figma-list.webp" alt="The Figma design of the list screen: Weekly Restock, with the list switcher open and sample Thai Basil items" width="375" height="417" loading="lazy"></div>
+          <div class="pair2__col pair2__col--app"><p class="pair2__k">On my phone</p><img src="assets/img/togetherlist/app-list.webp" alt="The same list screen in the coded app: Family List, with real items grouped by category" width="750" height="834" loading="lazy"></div>
+          <span class="src src--plain">Sources · Figma, TogetherList prototype</span>
+        </div></div>
+        <figcaption><b>Exhibit F</b> Same screen, designed and built. The structure carried over intact, and every change got checked on a real phone.</figcaption>
+      </figure>
+
+      <div class="txt" data-stage="return">
+        <p class="lead">Useful data still has to be easy to enter.</p>
+        <p>The prototype also records item details such as shop, price, quantity and notes, then makes shopping and price history available to explore over time. In testing with five people, manually adding prices emerged as a blocker. Testers also wanted to enter the store when adding an item, and suggested scanning prices. Those changes are still open.</p>
+      </div>
+
+      <!-- G: the Edit Item drawer in Figma, four states of the price field -->
+      <figure class="shot shot--steps">
+        <div class="panel img"><div class="steps4">
+          <ol>
+            <li style="--i:0"><p class="pair2__k">1 · No store yet</p><img src="assets/img/togetherlist/figma-price-1.webp" alt="Edit Item drawer with the price field disabled: Select a store first" width="375" height="250" loading="lazy"></li>
+            <li style="--i:1"><p class="pair2__k">2 · Store picked</p><img src="assets/img/togetherlist/figma-price-2.webp" alt="Edit Item drawer with Costco chosen and the price field now open" width="375" height="250" loading="lazy"></li>
+            <li style="--i:2"><p class="pair2__k">3 · Currency</p><img src="assets/img/togetherlist/figma-price-3.webp" alt="Edit Item drawer with a currency picker open: Yen, Pound, Euro, US Dollar" width="375" height="250" loading="lazy"></li>
+            <li style="--i:3"><p class="pair2__k">4 · Price entered</p><img src="assets/img/togetherlist/figma-price-4.webp" alt="Edit Item drawer with a price typed in and an Update button" width="375" height="250" loading="lazy"></li>
+          </ol>
+          <span class="src src--plain">Source · Figma</span>
+        </div></div>
+        <figcaption><b>Exhibit G</b> The price waits on a store, then a currency, then a number. Each step is small. Together they're the manual entry testers called a blocker.</figcaption>
+      </figure>
+
+      <div class="txt">
+        <p class="lead">Prices only pay off over time.</p>
+        <p>Recorded purchases feed Insights and a history for every item. But an item with one price on record has no trend to show yet. That's why making price entry easier comes before making anything smarter.</p>
+      </div>
+
+      <!-- H: Insights from the app (real data) beside the item price history from Figma -->
+      <figure class="shot shot--pair2">
+        <div class="panel img"><div class="pair2">
+          <div class="pair2__col"><p class="pair2__k">Insights · on my phone</p><img src="assets/img/togetherlist/insights.webp" alt="The Insights screen in the app: a weekly summary, a purchases-by-day line chart and a top stores bar chart" width="900" height="1833" loading="lazy"></div>
+          <div class="pair2__col pair2__col--app"><p class="pair2__k">Item history · Figma</p><img src="assets/img/togetherlist/figma-price-history.webp" alt="Designed item history for Croissant: Only 1 price recorded so far, a graph will appear after more price updates, then a list of purchases" width="377" height="804" loading="lazy"></div>
+          <span class="src src--plain">Sources · TogetherList prototype, Figma</span>
+        </div></div>
+        <figcaption><b>Exhibit H</b> Patterns by day and by store on my phone, beside the designed history for one item. Both get richer only if people enter the details.</figcaption>
+      </figure>
+
+      <!-- ASSET NEEDED (The result): current high-res shared-list screen with a representative list and cart state -->
+      <figure class="shot shot--wide shot--need">
+        <div class="panel img"><div class="need">
+          <div class="need__frame" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 6.5l1.5 1.5L9 5.5M5 12.5l1.5 1.5L9 11.5M5 18.5h4M12 7h7M12 13h7M12 19h7"/></svg></div>
+          <div>
+            <span class="need__tag">Asset needed · The result</span>
+            <p class="need__h">The shared list today</p>
+            <p class="need__d">A current, high‑resolution screenshot of the working shared list, with a representative list and cart state.</p>
+          </div>
+        </div></div>
+        <figcaption><b>The result</b> A coded prototype that lets collaborators keep one grocery list current across devices.</figcaption>
+      </figure>
+
+      <div>
+        <ul class="shipped" aria-label="Status">
+          <li><b>Prototype testers</b>5 people</li>
+          <li><b>Shared list</b>Working across people and devices</li>
+          <li><b>Price entry</b>A blocker in testing</li>
+          <li><b>Status</b>Coded prototype</li>
+        </ul>
+        <p class="status-line">Coded prototype · Testing · iOS build paused for time</p>
+      </div>
+
+      <div class="coda">
+        <p class="coda__h"><span>Either of us can do the shop.</span> <span><em>A grocery list shouldn't belong to one person.</em></span></p>
+      </div>
+
+      <section class="ask" data-stage="ask" aria-labelledby="ask-h">
+        <h2 id="ask-h">That's the short version. Pick a thread:</h2>
+        <ul>
+          <li><a href="mailto:uxbyandrew@yahoo.com?subject=TogetherList%3A%20Why%20I%20made%20collaboration%20the%20core">Why I made collaboration the core of TogetherList</a></li>
+          <li><a href="mailto:uxbyandrew@yahoo.com?subject=TogetherList%3A%20Using%20Codex%20without%20giving%20up%20product%20judgement">How I used Codex without giving up product judgement</a></li>
+          <li><a href="mailto:uxbyandrew@yahoo.com?subject=TogetherList%3A%20Turning%20a%20shared%20list%20into%20shopping%20history">Turning a shared list into useful shopping history</a></li>
+          <li><a href="mailto:uxbyandrew@yahoo.com?subject=TogetherList%3A%20What%20I%27d%20test%20next%20about%20entering%20prices">What I'd test next about entering prices</a></li>
+        </ul>
+      </section>
+
+      <footer class="end">
+        <a class="next" href="pods-brief.html">next: pods design system <span aria-hidden="true">→</span></a>
+      </footer>
+    </main>
+  </div>
+  <script src="brief.js?v=15" defer></script>
+</body>
+</html>

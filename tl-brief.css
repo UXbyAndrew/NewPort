@@ -1,0 +1,84 @@
+/* TogetherList brief: on top of brief.css + pq-brief.css (sky panels, cards, pins).
+   Lime (#D1F542) is a fill colour; on the light paper it can't carry text,
+   so text accents use a deep lime ink drawn from the same hue. */
+:root { --lime: #d1f542; --lime-ink: #4d6600; --red: var(--lime-ink); }
+.mark--tl { background: linear-gradient(135deg, var(--lime) 0 50%, #1d2a1a 50% 100%); }
+.stages li.is-on::before { background: var(--lime-ink); }
+.shipped b { color: var(--lime-ink); }
+
+/* coda: the reframe lands on a lime highlight */
+.coda__h span:nth-child(2) { color: var(--ink); }
+.coda__h span:nth-child(2) em { font-style: normal; background: linear-gradient(transparent 58%, var(--lime) 58% 92%, transparent 92%); -webkit-box-decoration-break: clone; box-decoration-break: clone; padding: 0 .06em; }
+
+/* placeholder for an asset Andrew still has to supply: honest and clearly labelled, never a fake screen */
+.need { position: relative; width: 100%; max-width: 640px; margin-inline: auto; display: grid; grid-template-columns: auto 1fr; gap: clamp(16px, 3vw, 32px); align-items: center;
+  padding: clamp(18px, 3vw, 32px) clamp(18px, 3vw, 32px) 40px; background: #fff; border-radius: 12px; text-align: left; font-family: "Open Sans", system-ui, sans-serif; color: #1d2a3a;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .9), 0 0 0 12px rgba(255, 255, 255, .38), 0 0 0 13px rgba(255, 255, 255, .7), 0 40px 70px -30px rgba(20, 70, 110, .45); }
+.need__frame { width: clamp(72px, 12vw, 120px); aspect-ratio: 9 / 19.5; border: 2px dashed #c8cfd6; border-radius: 18px; display: grid; place-items: center; background: repeating-linear-gradient(135deg, #f7f9fa 0 8px, #f0f3f5 8px 16px); }
+.need__frame svg { width: 38%; height: auto; fill: none; stroke: #9aa3ae; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.need--wide .need__frame { aspect-ratio: 4 / 3; width: clamp(110px, 18vw, 180px); border-radius: 10px; }
+.need__tag { display: inline-flex; align-items: center; gap: 7px; margin-bottom: 10px; padding: 5px 9px; border-radius: 4px; background: var(--lime); color: #1d2a1a; font: 600 10.5px/1 "Open Sans", system-ui, sans-serif; letter-spacing: .1em; text-transform: uppercase; }
+.need__h { margin: 0 0 8px; font: 500 clamp(18px, 2.2vw, 24px)/1.2 var(--display); color: #1d2a3a; }
+.need__d { margin: 0; font-size: 13.5px; line-height: 1.5; color: #5a6472; }
+@container story (max-width: 520px) { .need { grid-template-columns: 1fr; } .need__frame { width: 84px; } .need--wide .need__frame { width: 130px; } }
+
+/* B: the shared list, with a plain-language key (pins go on the screenshot once it's supplied) */
+.anat--tl .need { max-width: none; }
+.anat--tl .anat__key li::before { background: var(--lime); color: #1d2a1a; }
+
+/* each placeholder fades in once; B's key items appear one at a time */
+.js .shot--need .need { opacity: 0; transition: opacity 1.1s ease .35s; }
+.js .shot--need.is-in .need { opacity: 1; }
+.js .shot--key .anat__key li { opacity: 0; transform: translateY(8px); transition: opacity .6s ease calc(.7s + var(--i) * .35s), transform .7s var(--soft) calc(.7s + var(--i) * .35s); }
+.js .shot--key.is-in .anat__key li { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .js .shot--need .need, .js .shot--key .anat__key li { opacity: 1; transform: none; transition: none; }
+}
+
+/* the status line under the results strip */
+.status-line { margin: 14px 0 0; font-size: 13px; color: var(--muted); }
+
+/* real phone screenshots: kept phone-sized, centred, inside the frosted frame */
+.story .shot--phone .img { padding: clamp(28px, 5vw, 64px) clamp(16px, 4vw, 48px) clamp(40px, 5vw, 64px); }
+.phone { position: relative; width: 100%; max-width: 340px; margin-inline: auto; }
+.phone img { width: 100%; height: auto; border-radius: 22px !important; background: #fff; }
+.shot--phone .src { right: 16px; bottom: 14px; }
+.shot--phone .src, .shot--phone .phone > .src { position: absolute; }
+.shot--phone .phone > .src { right: 0; bottom: -28px; white-space: nowrap; }
+.anat--tl .anat__key li::before { background: var(--lime); color: #1d2a1a; }
+.anat--tl .pin { --py: -112%; background: var(--lime); color: #1d2a1a; }
+@container story (max-width: 520px) { .anat--tl .anat__bar .pin { --py: -112%; } }
+.anat--tl { position: relative; padding-bottom: 8px; }
+.anat--tl > .src { right: 0; bottom: -26px; }
+
+/* E: Figma frame beside the built screen; the build fades in once after the design */
+.pair2 { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(14px, 3vw, 36px); width: 100%; max-width: 680px; margin-inline: auto; padding-bottom: 30px; }
+.pair2__k { margin: 0 0 20px; font: 600 10.5px/1 "Open Sans", system-ui, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #1d2a3a; }
+.pair2__col--app .pair2__k::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 7px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 1px #9fbf1c; vertical-align: 0; }
+.pair2 img { width: 100%; height: auto; border-radius: 14px !important; background: #fff; }
+.pair2 > .src { right: 0; bottom: 0; }
+.js .shot--pair2 .pair2__col--app { opacity: 0; transition: opacity 1.1s ease .9s; }
+.js .shot--pair2.is-in .pair2__col--app { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .js .shot--pair2 .pair2__col--app { opacity: 1; transition: none; } }
+@container story (max-width: 520px) { .pair2 { grid-template-columns: 1fr; max-width: 300px; gap: 28px; } }
+
+/* A: a close crop of the old note */
+.crop2 { position: relative; width: 100%; max-width: 520px; margin-inline: auto; padding-bottom: 30px; }
+.crop2 img { width: 100%; height: auto; border-radius: 14px !important; }
+.crop2 > .src { right: 0; bottom: 0; }
+
+/* E: a single design crop */
+.single { position: relative; width: 100%; max-width: 420px; margin-inline: auto; padding-bottom: 30px; }
+.single img { width: 100%; height: auto; border-radius: 14px !important; }
+.single > .src { right: 0; bottom: 0; }
+
+/* G: four states of one drawer, appearing one at a time */
+.steps4 { position: relative; width: 100%; padding-bottom: 30px; }
+.steps4 { max-width: 760px; margin-inline: auto; }
+.steps4 ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(22px, 3vw, 36px) clamp(16px, 3vw, 32px); }
+.steps4 img { width: 100%; height: auto; border-radius: 12px !important; background: #fff; }
+.steps4 > .src { right: 0; bottom: 0; }
+@container story (max-width: 560px) { .steps4 ol { grid-template-columns: 1fr; } }
+.js .shot--steps .steps4 li { opacity: 0; transform: translateY(10px); transition: opacity .7s ease calc(.4s + var(--i) * .35s), transform .9s var(--soft) calc(.4s + var(--i) * .35s); }
+.js .shot--steps.is-in .steps4 li { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .js .shot--steps .steps4 li { opacity: 1; transform: none; transition: none; } }
