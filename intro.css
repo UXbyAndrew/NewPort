@@ -1,0 +1,33 @@
+/* About intro: name drops in, drops to the bottom, a line rises, then a ripple hands off to the page. */
+.ai{--k:1;position:fixed;inset:0;z-index:400;background:#0d0d0f;color:#f2f0eb;overflow:clip;pointer-events:none}
+.ai__wrap{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:0 var(--g) clamp(14px,3vh,36px)}
+.ai__role{margin:0 0 clamp(10px,2.2vh,26px);text-align:center;font:500 clamp(17px,1.6vw,24px)/1.3 var(--display);letter-spacing:0;opacity:0;transform:translateY(45px)}
+.ai__role .l{display:block}
+.ai__title{width:100%;opacity:0;transform:translateY(var(--o1,-57vh))}
+.ai__name{margin:0;font:600 var(--fs,11vw)/.86 var(--display);letter-spacing:-.02em;text-transform:uppercase;white-space:nowrap;text-align:center;transform:translateY(var(--o2,-30vh)) scale(.6)}
+.ai.go .ai__title{animation:ai-drop calc(2.8s * var(--k)) cubic-bezier(.69,0,.05,.98) both}
+.ai.go .ai__name{animation:ai-settle calc(1.4s * var(--k)) cubic-bezier(.95,-.02,.38,1) calc(2.9s * var(--k)) both}
+.ai.go .ai__role{animation:ai-rise calc(.75s * var(--k)) cubic-bezier(.16,1,.3,1) calc(4.3s * var(--k)) both}
+.ai.end .ai__title,.ai.end .ai__name,.ai.end .ai__role{animation:none;opacity:1;transform:none}
+@keyframes ai-drop{from{opacity:0;transform:translateY(var(--o1,-57vh))}to{opacity:1;transform:none}}
+@keyframes ai-settle{from{transform:translateY(var(--o2,-30vh)) scale(.6)}to{transform:none}}
+@keyframes ai-rise{from{opacity:0;transform:translateY(45px)}to{opacity:1;transform:none}}
+.ai__gl{position:absolute;inset:0;width:100%;height:100%;visibility:hidden}
+.ai.rip{background:transparent}
+.ai.rip .ai__wrap{visibility:hidden}
+.ai.rip .ai__gl{visibility:visible}
+/* No WebGL: a soft hole opens from the name and the layer blurs away. */
+@property --r{syntax:"<length>";inherits:false;initial-value:0px}
+.ai.rip.css{background:#0d0d0f;-webkit-mask:radial-gradient(circle at var(--cx,50%) var(--cy,80%),transparent var(--r),#000 calc(var(--r) + 18vmax));mask:radial-gradient(circle at var(--cx,50%) var(--cy,80%),transparent var(--r),#000 calc(var(--r) + 18vmax));animation:ai-open 1.4s cubic-bezier(.65,0,.35,1) both}
+.ai.rip.css .ai__wrap{visibility:visible;animation:ai-blur 1.4s ease-in both}
+@keyframes ai-open{to{--r:160vmax}}
+@keyframes ai-blur{to{filter:blur(14px);opacity:0}}
+.ai-skip{position:fixed;z-index:401;right:var(--g);top:clamp(14px,2.4vh,24px);padding:8px 14px;border:1px solid rgba(242,240,235,.28);border-radius:999px;background:transparent;color:#f2f0eb;font:500 13px/1 var(--body);letter-spacing:.06em;cursor:pointer;opacity:0;animation:fade .4s ease 1s both;transition:background .2s,border-color .2s}
+.ai-skip:hover{background:rgba(242,240,235,.1);border-color:rgba(242,240,235,.5)}
+.ai-skip[hidden]{display:none}
+/* Hold the hero's own focus-in until the ripple reaches it. */
+.ai-hold{overflow:hidden}
+.ai-hold .open>img,.ai-hold .open::after,.ai-hold .open .wd>span,.ai-hold .open__who{animation-play-state:paused}
+/* Plays once per visit; reduced motion never sees it. */
+.ai-seen .ai,.ai-seen .ai-skip{display:none}
+@media (prefers-reduced-motion:reduce){.ai,.ai-skip{display:none}}

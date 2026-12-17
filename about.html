@@ -18,12 +18,21 @@
   <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=chillax@300,400,500,600&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=chillax@300,400,500,600&display=swap"></noscript>
   <link rel="preload" href="assets/fonts/InstrumentSerif-Italic.ttf" as="font" type="font/ttf" crossorigin>
-  <script>document.documentElement.classList.add('js')</script>
+  <script>(function(h){h.classList.add('js');var seen;try{seen=sessionStorage.getItem('uxba-intro')}catch(e){}if(seen||matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('ai-seen');else h.classList.add('ai-hold')})(document.documentElement)</script>
   <link rel="stylesheet" href="nav.css?v=202612130840">
   <link rel="stylesheet" href="about.css?v=202612171300">
+  <link rel="stylesheet" href="intro.css?v=202612172010">
 </head>
 
 <body>
+  <div class="ai" aria-hidden="true">
+    <div class="ai__wrap">
+      <p class="ai__role"><span class="l"><span>Hi 🙋‍♂️</span></span></p>
+      <div class="ai__title"><p class="ai__name"><span class="l"><span>Andrew</span></span> <span class="l"><span>Arquines</span></span></p></div>
+    </div>
+    <canvas class="ai__gl"></canvas>
+  </div>
+  <button class="ai-skip" type="button">Skip intro</button>
   <a class="skip" href="#story">Skip to the story</a>
 
   <header class="header">
@@ -225,5 +234,6 @@
 
   <script src="nav.js?v=202612130840" defer></script>
   <script src="about.js?v=202612171300" defer></script>
+  <script src="intro.js?v=202612172010" defer></script>
 </body>
 </html>
