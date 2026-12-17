@@ -194,33 +194,53 @@
   lb.addEventListener('touchend', e => { if (tx0 == null) return; const d = e.changedTouches[0].clientX - tx0; if (Math.abs(d) > 50) step(d < 0 ? 1 : -1); tx0 = null; });
 
 
-  // 05 where I've been: pixel map baked from Natural Earth land (Mercator, lon -128..146, lat 5..70)
+  // 04 where I've been: pixel map baked from Natural Earth land (Mercator, lon -140..165, lat -2..74).
+  // Lit cities are hotspots ("Signal"): hover, tap or tab to one and a pixel ripple pings out from it,
+  // the other cities dim and a card decodes its name, coordinates and local time (photo if there is one).
   const tr = document.querySelector('.trips');
   if (tr) {
-    const ROWS = 55, COLS = 160, B64 = '0/94Y+Af//gAAAf8AAc////////5//7/////////7/9/k7///////wD/8Z8f+AA////4AH+0JAAAAAAAAfPhHQ/wAP////AAPwAGAAAAAAAAEAAfh/AB////4AAeAAQAAAAAAAAAAL8T8AP////gAzgAGAAAAAAAAAAA/xvwD/o//8CB4AAAAAAAAAD/////+////////////////////////+b4D+ADwAB+f//////////////80HgH4AGAAP7///////////////wgeAfAAAAB/f//////////////+A8QA8AAAAP5///////////////wB4ADwAAAA/n///////////////AHwADAAAAD/f//////////////8AfMAAAAAAP8f//////////////wB+wAAAAAg3j///////////z///gD/gAAAAGAeH//////////+P///gP+AAAAAcC5///////////w////g/4AAAABweH//////////+D////v/4AAAAPAw///////////wP///+//wAAABmH////////////4////5//AAAAG9/////////////7//////8AAAAT3/////////////v//////QAAAAP/////////////6f/////BgAAAAH/////////////o/////+PAAAAD//////////////D/////4cAAAAH/////////////0P/////0AAAAAP///fz////////A//////gAAAAA/3/P8////////5D/////IAAAAAz7v8D7////////HP////8AAAAAH+GfgHn///////g4/////gAAAAAfwO///P//////+AD////8AAAAAB+GLP/8//////7wMH////gAAAAAH4Am//z//////DAwf///8AAAAAAPAsR//P//////MGA////4AAAAAAT+AAf///////454D////AAAAAAB/4AB////////geAD///4AAAAAAf/4QH///////+BgAP///AAAAAAB//z6f///////8EAAX//4AAAAAAH////////////wAAA/+AwAAAAAA/////+///////AAAD/wDAAAAAAH/////9//////4AAAF/AEAAAAAA////+/5//////gAAAL8AAAAAAAH////9/+D////9AAAAHwDgAAAAAf////3/8H////AAAAAfDBgAAAAB/////v/gP/P+AAAAAB+cAwAAAAH////+/+Af4f7AAAAAB/gAAAAAAf////9/gB/A/gEAAAAB/wAAAAAB/////z4ADwC/AQAAAAAfAAAAAAH/////vAAPAD+BAAAAAAMAAAAAAf/////gAA8AL4FAAAAAAweQAAAA//////4ABwAnAMAAAAAB7/gAAAB//////gAHACIAIAAAAABf/gAAAH/////8AAGAMADgAAAAAB//wAAAH9////gAAAAYDEAA=';
+    const ROWS = 60, COLS = 160, B64 = 'APgP2wAP//4AAAAAAwAP/9ogGAAA/G3fgA///AAAAAAGAh///zgAAAD/z7/AD//8AAAAAAYHL///+BwAAf/nP8AP//wAAAAADgf////4PwD/////z/////////////////4ffwIf+7/8D//+CAAHwAMP///////8Ag/xn/wH//wAAAfAAI////////yfz/PMfAf/+AAAH+AAZ////////7/n////////////9//3////////AAe/E+P8AP///8ADsACAAAAAAAAAAIERsPwA////gAHgAYAAAAAAAAAAAAPgfAH///+AEYADAAAAAAAAAAAAD+L8B/t//wAeAAAAAAAAAAD///////////////////////////////5eA/ADwAH7////////////////yg8D8AEAA/f///////////////+EDgHwAAAH7////////////////4DwAeAAAA/v////////////////APgA4AAAD+f//////////+X///8AeQAgAAAP5v//////////43///wD5AAAAAA/n//////////BGP///gH+AAAADBcP/////////4A4////gf4AAAAMCz//////////AHh////B/wAAAA4OP/////////8AeB////P/gAAAHgz//////////gBwH///+//AAAA3H///////////4HAP///7/8AAADc////////////gYA//////wAAAB3///////////+BAD/////9AAAAA////////////oAAD/////HAAAAf///////////+gAAP////8cAAAB////////////6AAA/////0AAAAD///f3///////AAAD/////gAAAAH9/l8///////4AAAP////gAAAAH/b+D7///////nAAA////+AAAAAfj3xHn//////wYAAD////gAAAAB8J///f//////BAAAP///8AAAAAPwg3/5/////9YEAAAf///wAAAAAeAzf/z/////xgwAAB////AAAAAAn4A////////jGAAAD///4AAAAAD/gAP//////8LwAAAD///AAAAAAf/AA///////4MAAAAP//4AAAAAD//PX///////gAAAAAf/7gAAAAAP//////////+AAAAAB/4CAAAAAB/////v/////4AAAAAC/gMAAAAAP/////P/////gAAAAAF8AAAAAAB////3+g////8AAAAAAHwDAAAAAH////P/h////oAAAAAAPjDAAAAA////+/+D/z/wAAAAAAA+MBgAAAB////5/wH+P7AAAAAAAA/gAAAAAH////3+APgfwMAAAAAAA/gAAAAAf////PgA8B/AwAAAAAAAfAAAAAD/////4ADwB+BAAAAAAAAMEAAAAH////8AAHAF4AAAAAAAAAw/gAAAP/////AAYATAIAAAAAAAA//AAAA/////8AAwBAAwAAAAAAAAf+AAAB/////gABACAjAAAAAAAAB//AAABo///+AAABsHAAAAAAAAAP/+AAAAA///wAAADw4AAAAAAAAB//4AAAAD//+AAAAHP2gAAAAAAAH//8AAAAP//wAAAAMewwAA';
     const bits = Uint8Array.from(atob(B64), ch => ch.charCodeAt(0));
     const isLand = (r, c) => (bits[(r * COLS + c) >> 3] >> (7 - ((r * COLS + c) & 7))) & 1;
     const merc = l => Math.log(Math.tan(Math.PI / 4 + l * Math.PI / 360));
-    const M0 = merc(5), M1 = merc(70);
+    const M0 = merc(-2), M1 = merc(74);
     // no trip order or home base is implied: cities light up west to east
-    const P = [['Florida',-81.9,28.2],['Chicago',-87.63,41.88],['California',-119.6,36.4],['Cozumel',-86.95,20.42],['Lisbon',-9.14,38.72],['London',-.13,51.5],['Edinburgh',-3.19,55.95],['Dublin',-6.26,53.35],['Galway',-9.05,53.27],['Oslo',10.75,59.91],['Bergen',5.32,60.39],['Amsterdam',4.9,52.37],['Paris',2.35,48.86],['Florence',11.25,43.77],['Rome',12.5,41.9],['Tokyo',139.69,35.69],['Kyoto',135.77,35.01]];
+    const P = [
+      ['Florida','US',-81.9,28.2,'America/New_York'],['Chicago','US',-87.63,41.88,'America/Chicago'],['California','US',-119.6,36.4,'America/Los_Angeles'],['Cozumel','MX',-86.95,20.42,'America/Cancun'],
+      ['Lisbon','PT',-9.14,38.72,'Europe/Lisbon','life-lisbon-800.webp'],['London','GB',-.13,51.5,'Europe/London'],['Edinburgh','GB',-3.19,55.95,'Europe/London'],['Dublin','IE',-6.26,53.35,'Europe/Dublin'],
+      ['Galway','IE',-9.05,53.27,'Europe/Dublin','life-moher-800.webp'],['Oslo','NO',10.75,59.91,'Europe/Oslo'],['Bergen','NO',5.32,60.39,'Europe/Oslo'],['Amsterdam','NL',4.9,52.37,'Europe/Amsterdam'],
+      ['Paris','FR',2.35,48.86,'Europe/Paris'],['Florence','IT',11.25,43.77,'Europe/Rome'],['Rome','IT',12.5,41.9,'Europe/Rome','life-rome-800.webp'],
+      ['Tokyo','JP',139.69,35.69,'Asia/Tokyo','life-tokyo-800.webp'],['Kyoto','JP',135.77,35.01,'Asia/Tokyo','life-kyoto-800.webp']
+    ].map(([n, cc, lon, lat, tz, img]) => ({ n, cc, lon, lat, tz, img })).sort((p, q) => p.lon - q.lon);
     // label offsets in px at a 1300px-wide map: [text, lon, lat, dx, dy, right-aligned]
-    const TAGS = [['Chicago',-87.63,41.88,10,-30],['Florida',-81.9,28.2,12,-6],['California',-119.6,36.4,-16,14],['Cozumel',-86.95,20.42,-12,4,1],['Europe · 11 cities',-2,62,-40,-46],['Tokyo · Kyoto',139,35.5,-12,18,1]];
+    const TAGS = [['Chicago',-87.63,41.88,10,-30],['Florida',-81.9,28.2,12,-6],['California',-119.6,36.4,-16,14],['Cozumel',-86.95,20.42,-12,4,1],['Europe · 11 cities',20,57,14,-12],['Tokyo · Kyoto',139,35.5,-12,18,1]];
     const TAGS_S = [['N. America · 4',-100,33,-10,-50],['Europe · 11',-2,60,-20,-44],['Japan · 2',138,36,-12,14,1]];
     const PH = [['life-lisbon-800.webp','Lisbon',-9.14,38.72,-170,90],['life-rome-800.webp','Rome',12.5,41.9,90,140],['life-kyoto-800.webp','Kyoto',135.77,35.01,-120,-150]];
     const stage = tr.querySelector('.trips__stage'), cv = stage.querySelector('canvas'), x = cv.getContext('2d');
-    let prog = 0, W = 0, k = 1, cols = COLS, rows = ROWS, cell = 1, land = [];
-    const cellOf = (lon, lat) => [Math.floor((lon + 128) / 274 * cols), Math.floor((M1 - merc(lat)) / (M1 - M0) * rows)];
+    let prog = 0, W = 0, k = 1, cols = COLS, rows = ROWS, cell = 1, land = [], hov = -1, t0 = 0, raf = 0;
+    const N = P.length, live = () => prog >= N;
+    const cellOf = (lon, lat) => [Math.floor((lon + 140) / 305 * cols), Math.floor((M1 - merc(lat)) / (M1 - M0) * rows)];
     const ctr = (lon, lat) => { const [c, r] = cellOf(lon, lat); return [(c + .5) * cell, (r + .5) * cell]; };
+    const coord = p => `${Math.abs(p.lat).toFixed(2)}°${p.lat >= 0 ? 'N' : 'S'} ${Math.abs(p.lon).toFixed(2)}°${p.lon >= 0 ? 'E' : 'W'}`;
+    const local = p => new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: p.tz }).format(new Date());
+    const card = document.createElement('div'); card.className = 'sig'; card.setAttribute('aria-live', 'polite');
+    const pc = document.createElement('canvas'); pc.width = 204; pc.height = 136;
+    const imgs = {}; const photo = p => { if (!imgs[p.n]) { imgs[p.n] = new Image(); imgs[p.n].src = 'assets/img/' + p.img; } return imgs[p.n]; };
     const build = () => {
       W = stage.clientWidth; k = W < 700 ? 2 : 1; cols = COLS / k; rows = Math.floor(ROWS / k); cell = W / cols; land = [];
       for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
         let s = 0; for (let i = 0; i < k; i++) for (let j = 0; j < k; j++) s += isLand(r * k + i, c * k + j);
-        if (s * 2 >= k * k) land.push([c, r]);
+        if (s * 2 < k * k) continue;
+        // the crop dissolves at its edges (fade plus a fixed pixel dither) so the map never looks cut off
+        const e = Math.min(1, Math.min(c, cols - 1 - c) / (cols * .06), r / (rows * .24), (rows - 1 - r) / (rows * .16));
+        const a = e * e * (3 - 2 * e), h = ((c * 73856093) ^ (r * 19349663)) >>> 0;
+        if (a < 1 && (h % 997) / 997 > a * 1.25) continue;
+        land.push([c, r, .35 + .65 * a]);
       }
+      P.forEach(p => { [p.c, p.r] = cellOf(p.lon, p.lat); [p.x, p.y] = ctr(p.lon, p.lat); });
       const dpr = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(W * dpr); cv.height = Math.round(rows * cell * dpr);
       cv.style.height = rows * cell + 'px'; x.setTransform(dpr, 0, 0, dpr, 0, 0);
-      stage.querySelectorAll('.tg,.ph,.ln').forEach(n => n.remove());
+      stage.querySelectorAll('.tg,.ph,.ln,.hs').forEach(n => n.remove());
       const wide = W >= 860, s = Math.max(.72, W / 1300);
       for (const [t, lon, lat, dx, dy, r] of (wide ? TAGS : TAGS_S)) { const [a, b] = ctr(lon, lat), e = document.createElement('span');
         e.className = 'tg' + (r ? ' r' : ''); e.textContent = t; e.style.left = a + dx * s + 'px'; e.style.top = b + dy * s + 'px'; stage.append(e); }
@@ -232,25 +252,67 @@
           lines += `<line x1="${a}" y1="${b}" x2="${a + dx * s}" y2="${b + dy * s}"/>`; }
         stage.insertAdjacentHTML('afterbegin', `<svg class="ln">${lines}</svg>`);
       }
+      // a real button on every hotspot, for keyboard and screen readers
+      P.forEach((p, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'hs'; b.setAttribute('aria-label', `${p.n}, ${p.cc}`);
+        b.style.left = p.x + 'px'; b.style.top = p.y + 'px'; b.addEventListener('focus', () => set(i)); b.addEventListener('click', () => set(i)); stage.append(b); });
+      stage.append(card); hov = -1; card.classList.remove('on'); tr.classList.remove('peek');
       draw();
     };
     const sq = (c, r, col, z = 1) => { const g = cell * (k > 1 ? .8 : .75) * z, o = (cell - g) / 2; x.fillStyle = col; x.fillRect(c * cell + o, r * cell + o, g, g); };
-    const draw = () => {
+    const draw = (t = 0) => {
       x.clearRect(0, 0, W, rows * cell);
-      for (const [c, r] of land) sq(c, r, '#2e2e36');
-      const pts = P.map(([, lon, lat]) => cellOf(lon, lat));
-      pts.forEach(([c, r], i) => { if (i >= prog) return;
-        for (let dr = -2; dr <= 2; dr++) for (let dc = -2; dc <= 2; dc++) { const d = Math.abs(dr) + Math.abs(dc); if (d && d <= 2) sq(c + dc, r + dr, `rgba(56,209,255,${d === 1 ? .45 : .18})`); }
-        sq(c, r, '#38d1ff'); });
+      for (const [c, r, a] of land) sq(c, r, `rgba(46,46,54,${a})`);
+      P.forEach((p, i) => { if (i >= prog) return; const al = hov < 0 || i === hov ? 1 : .3;
+        for (let dr = -2; dr <= 2; dr++) for (let dc = -2; dc <= 2; dc++) { const d = Math.abs(dr) + Math.abs(dc); if (d && d <= 2) sq(p.c + dc, p.r + dr, `rgba(56,209,255,${(d === 1 ? .45 : .18) * al})`); }
+        sq(p.c, p.r, `rgba(56,209,255,${al})`); });
+      if (hov < 0) return;
+      const p = P[hov];
+      if (!reduced) for (const off of [0, .35]) { const R = (t - off) * 26 / k; if (R < 0 || R > 24 / k) continue; const fade = 1 - R * k / 24;
+        for (const [c, r, a] of land) if (Math.abs(Math.hypot(c - p.c, r - p.r) - R) < .7) sq(c, r, `rgba(56,209,255,${.6 * fade * a})`); }
+      sq(p.c, p.r, '#fff', reduced ? 1 : .9 * (1 + .6 * Math.max(0, Math.sin(Math.min(t, .5) * Math.PI * 2))));
     };
-    P.sort((p, q) => p[1] - q[1]); const N = P.length;
+    // card: the text decodes from random glyphs, a photo resolves from big pixels to sharp
+    const GL = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+    const scramble = (el, txt, dur) => { if (reduced) { el.textContent = txt; return; } const s0 = performance.now();
+      const f = now => { const q = Math.max(0, Math.min(1, (now - s0) / dur)), n = Math.floor(q * txt.length);
+        el.textContent = txt.slice(0, n) + [...txt.slice(n)].map(ch => ch === ' ' ? ' ' : GL[Math.random() * GL.length | 0]).join('');
+        if (q < 1 && el.isConnected) requestAnimationFrame(f); }; requestAnimationFrame(f); };
+    const pix = (im, q) => { const steps = [6, 10, 18, 34, 68, 204], w = steps[Math.min(5, Math.floor(q * 6))], h = Math.max(1, Math.round(w * 136 / 204));
+      const t = document.createElement('canvas'); t.width = w; t.height = h; const ar = im.naturalWidth / im.naturalHeight, sw = ar > 1.5 ? im.naturalHeight * 1.5 : im.naturalWidth, sh = sw / 1.5;
+      t.getContext('2d').drawImage(im, (im.naturalWidth - sw) / 2, (im.naturalHeight - sh) / 2, sw, sh, 0, 0, w, h);
+      const cx = pc.getContext('2d'); cx.imageSmoothingEnabled = w >= 204; cx.drawImage(t, 0, 0, w, h, 0, 0, 204, 136); };
+    const show = p => { card.innerHTML = ''; const im = p.img && photo(p), hasImg = !!(im && im.complete && im.naturalWidth);
+      if (hasImg) card.append(pc);
+      const l1 = document.createElement('p'), l2 = document.createElement('p'), l3 = document.createElement('p'); l1.className = 'c'; l3.className = 'd'; card.append(l1, l2, l3);
+      scramble(l1, `${p.n}, ${p.cc}`, 380); scramble(l2, coord(p), 520); scramble(l3, `Local time ${local(p)}`, 640);
+      const cw = W < 700 ? 180 : 220, ch = (hasImg ? (cw - 16) * 136 / 204 + 10 : 0) + 74;
+      let lx = p.x - cw / 2, ly = p.y - ch - 22; if (ly < 0) ly = p.y + 22; lx = Math.max(0, Math.min(W - cw, lx));
+      card.style.left = lx + 'px'; card.style.top = ly + 'px'; card.classList.add('on'); return hasImg; };
+    let withImg = false;
+    const loop = now => { const t = Math.max(0, (now - t0) / 1000); draw(t);
+      let more = hov >= 0 && !reduced && t < 1.4;
+      if (hov >= 0 && withImg) { const q = reduced ? 1 : Math.min(1, t / .7); pix(imgs[P[hov].n], q); more = more || q < 1; }
+      raf = more ? requestAnimationFrame(loop) : 0; };
+    function set(i) { if (!live() || i === hov) return; hov = i; t0 = performance.now(); tr.classList.toggle('peek', i >= 0);
+      if (i < 0) card.classList.remove('on'); else withImg = show(P[i]);
+      if (!raf) raf = requestAnimationFrame(loop); }
+    const near = (e, max) => { const b = stage.getBoundingClientRect(), px = e.clientX - b.left, py = e.clientY - b.top; let best = -1, bd = max;
+      P.forEach((p, i) => { const d = Math.hypot(p.x - px, p.y - py); if (d < bd) { bd = d; best = i; } }); return best; };
+    stage.addEventListener('pointermove', e => { if (e.pointerType !== 'touch') set(near(e, W < 700 ? 22 : 16)); });
+    stage.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') set(-1); });
+    stage.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') set(near(e, 26)); });
+    stage.addEventListener('focusout', e => { if (!stage.contains(e.relatedTarget)) set(-1); });
+    document.addEventListener('pointerdown', e => { if (!stage.contains(e.target)) set(-1); });
+    addEventListener('keydown', e => { if (e.key === 'Escape') set(-1); });
+
     if (reduced) { prog = N; tr.classList.add('done'); }
     build();
     let rw = W; new ResizeObserver(() => { if (stage.clientWidth !== rw) { rw = stage.clientWidth; build(); } }).observe(stage);
     if (!reduced) new IntersectionObserver((es, o) => es.forEach(e => { if (!e.isIntersecting) return; o.disconnect();
-      const t0 = performance.now(), dur = 2600;
-      const tick = now => { const p = Math.min(1, (now - t0) / dur); prog = (1 - (1 - p) ** 2) * N; draw();
-        if (p < 1) requestAnimationFrame(tick); else { prog = N; draw(); tr.classList.add('done'); } };
+      const s0 = performance.now(), dur = 2600;
+      const tick = now => { const q = Math.max(0, Math.min(1, (now - s0) / 2600)); prog = (1 - (1 - q) ** 2) * N; draw();
+        if (q < 1) requestAnimationFrame(tick); else { prog = N; draw(); tr.classList.add('done'); } };
       requestAnimationFrame(tick); }), { threshold: .35 }).observe(stage);
   }
+
 }
