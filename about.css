@@ -172,7 +172,7 @@ main em{font:italic 400 1.08em/1 var(--serif);letter-spacing:-.01em;color:var(--
 .faces a{margin-left:12px;align-self:center;font-size:14px;color:var(--aink);font-weight:500}
 
 /* 05 · the pile: prints start stacked, then spread out as you scroll */
-.pile{position:relative;height:280svh}
+.pile{position:relative;height:280svh;margin-bottom:clamp(120px,16vw,220px)}
 .pile__stage{position:sticky;top:0;height:100svh;overflow:hidden}
 .pile__h{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:0 var(--g);pointer-events:none}
 .pile__h .eb{justify-content:center}
