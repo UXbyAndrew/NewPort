@@ -194,16 +194,17 @@
   lb.addEventListener('touchend', e => { if (tx0 == null) return; const d = e.changedTouches[0].clientX - tx0; if (Math.abs(d) > 50) step(d < 0 ? 1 : -1); tx0 = null; });
 
 
-  // 04 where I've been: pixel map baked from Natural Earth land (Mercator, lon -140..165, lat -2..74).
+  // 04 where I've been: pixel map baked from Natural Earth land: the whole world (Miller, lon -169..191, lat -56..83.7),
+  // so every coastline ends in ocean and nothing is cropped.
   // Lit cities are hotspots ("Signal"): hover, tap or tab to one and a pixel ripple pings out from it,
   // the other cities dim and a card decodes its name, coordinates and local time (photo if there is one).
   const tr = document.querySelector('.trips');
   if (tr) {
-    const ROWS = 60, COLS = 160, B64 = 'APgP2wAP//4AAAAAAwAP/9ogGAAA/G3fgA///AAAAAAGAh///zgAAAD/z7/AD//8AAAAAAYHL///+BwAAf/nP8AP//wAAAAADgf////4PwD/////z/////////////////4ffwIf+7/8D//+CAAHwAMP///////8Ag/xn/wH//wAAAfAAI////////yfz/PMfAf/+AAAH+AAZ////////7/n////////////9//3////////AAe/E+P8AP///8ADsACAAAAAAAAAAIERsPwA////gAHgAYAAAAAAAAAAAAPgfAH///+AEYADAAAAAAAAAAAAD+L8B/t//wAeAAAAAAAAAAD///////////////////////////////5eA/ADwAH7////////////////yg8D8AEAA/f///////////////+EDgHwAAAH7////////////////4DwAeAAAA/v////////////////APgA4AAAD+f//////////+X///8AeQAgAAAP5v//////////43///wD5AAAAAA/n//////////BGP///gH+AAAADBcP/////////4A4////gf4AAAAMCz//////////AHh////B/wAAAA4OP/////////8AeB////P/gAAAHgz//////////gBwH///+//AAAA3H///////////4HAP///7/8AAADc////////////gYA//////wAAAB3///////////+BAD/////9AAAAA////////////oAAD/////HAAAAf///////////+gAAP////8cAAAB////////////6AAA/////0AAAAD///f3///////AAAD/////gAAAAH9/l8///////4AAAP////gAAAAH/b+D7///////nAAA////+AAAAAfj3xHn//////wYAAD////gAAAAB8J///f//////BAAAP///8AAAAAPwg3/5/////9YEAAAf///wAAAAAeAzf/z/////xgwAAB////AAAAAAn4A////////jGAAAD///4AAAAAD/gAP//////8LwAAAD///AAAAAAf/AA///////4MAAAAP//4AAAAAD//PX///////gAAAAAf/7gAAAAAP//////////+AAAAAB/4CAAAAAB/////v/////4AAAAAC/gMAAAAAP/////P/////gAAAAAF8AAAAAAB////3+g////8AAAAAAHwDAAAAAH////P/h////oAAAAAAPjDAAAAA////+/+D/z/wAAAAAAA+MBgAAAB////5/wH+P7AAAAAAAA/gAAAAAH////3+APgfwMAAAAAAA/gAAAAAf////PgA8B/AwAAAAAAAfAAAAAD/////4ADwB+BAAAAAAAAMEAAAAH////8AAHAF4AAAAAAAAAw/gAAAP/////AAYATAIAAAAAAAA//AAAA/////8AAwBAAwAAAAAAAAf+AAAB/////gABACAjAAAAAAAAB//AAABo///+AAABsHAAAAAAAAAP/+AAAAA///wAAADw4AAAAAAAAB//4AAAAD//+AAAAHP2gAAAAAAAH//8AAAAP//wAAAAMewwAA';
+    const ROWS = 88, COLS = 180, B64 = 'AAAAAAAAAAP/AAAAAAAAAAAAAAAAAAAAAAAAA//Bf/gAAAAAAAAAAAAAAAAAAAAAAAH/+///7AAAAAAAAAAAAAAAAAAAAAAAb//////AAAAAToABgAAAAAAAAAAAAA//n///8AAPwAAAADwAAAAAAAAAAAAMf+P///4AA+AAAAAA+AAAAAAAAAAADGv+////wAAdAAAAAAOAAAAAAAAAAAYA34f///4AAIAAAAAAHAAAAAAAAAAB9vdoP///wAAAAAAeAB/4AAAAAAAAAAPz/4Af//4AAAAABwAP/4AHsAAAAAADwAZAAP//4AAAAADAAP/4AAAAAAAAAD8z78AH//wAAAAAGBB///uBAAAAAAAD/z3+AH//wAAAAAMBv///+D4AAABwAAf4z/gH//wAAAIAGD///////wAgH/wZP85/4H//gAAD+AAz///////4OAf////5+z4D//AAAP/gB//////////gP//////y+D/wAAAP/7///////////4P//////h/D/gCAAf/////////////+f//////j6D+AfAA/fP///////////uD/////9w8B8AeAB+/////////////AP/////4AcB8AAAD9/////////////Af/////wHgA4AAAH5///////////v4AP+////gDwAIAAAH8///////////HQADwH///wH+AAAACG4//////////AMAABwD///4D/AAAAHB5/////////+AcAACAA///+D/AAAADDx/////////4A8AAAAAf///3/wAAAPBv/////////4A4AAAAAP///3/4AAAfn///////////AwAAAAAP/////4AAADv///////////AQAAAAAH/////YAAAAf///////////gAAAAAAD////8cAAAD////////////AAAAAAAD////8EAAAB///////////9AAAAAAAD/////AAAAA//9f///////4AAAAAAAD////wAAAAP/v4P///////xgAAAAAAD////gAAAAPwz5H///////CAAAAAAAD////AAAAAPhL////////+DAAAAAAAB///+AAAAAPgJv///////GCAAAAAAAB///+AAAAAPfRP///////yGAAAAAAAA///8AAAAAH/AA///////i+AAAAAAAAf//4AAAAAP/gA///////hwAAAAAAAAP//wAAAAAf/73///////gAAAAAAAAAH/8wAAAAAf//////////wAAAAAAAAAH/AQAAAAA/////v/////gAAAAAAAAAC/AIAAAAB////fx/////AAAAAAAAAABfAAAAAAB////f+D////QAAAAAAAAAAfAcAAAAD////v/B///8AAAAAAAAAAAPGCAAAAD////v/Afx/QAAAAAAAAAAAH+AwAAAD////3+Afh/QQAAAAAAAAAAB+AAAAAD////z4AfA/gwAAAAAAAAAAAPgAAAAD////7gAeAfgQAAAAAAAAAAABgAAAAD////+AAOAPgAAAAAAAAAAAABh/AAAB/////wAMADgIAAAAAAAAAAAAf/gAAA/////wAGAIAMAAAAAAAAAAAAD/wAAAf////gACAMAMAAAAAAAAAAAAD/+AAAIH///gAAA0HAAAAAAAAAAAAAH/+AAAAB///AAAAePAAAAAAAAAAAAAP//AAAAB//8AAAAMfCAAAAAAAAAAAAP//wAAAB//4AAAAGew0AAAAAAAAAAAP//+AAAA//4AAAAHOwfgAAAAAAAAAAP///gAAA//wAAAADAAH0AAAAAAAAAAH///gAAAf/wAAAAA8ADwAAAAAAAAAAH///gAAAf/4AAAAAAoBMAAAAAAAAAAD///AAAAf/4AAAAAAAxAAAAAAAAAAAD//+AAAAf/4wAAAAAB5gAAAAAAAAAAB//+AAAA//5wAAAAAH5gAAAAAAAAAAA//+AAAA//zgAAAAAf/wAAAAAAAAAAAf/+AAAAf/jgAAAAAf/wAAAAAAAAAAAf/8AAAAf/DgAAAAD//4AAAAAAAAAAAf/4AAAAP/DgAAAAH//8AAAAAAAAAAAf/gAAAAP/DAAAAAH//+AAAAAAAAAAAf/AAAAAP+AAAAAAH//+AAAAAAAAAAAf/AAAAAH+AAAAAAD//+AAAAAAAAAAAf+AAAAAH8AAAAAAD//+AAAAAAAAAAAf+AAAAAH4AAAAAAD8f+AAAAAAAAAAA/8AAAAADgAAAAAADgP8AAAAAAAAAAA/wAAAAAAAAAAAAAAAD8AEAAAAAAAAA/wAAAAAAAAAAAAAAAD4ADAAAAAAAAA/AAAAAAAAAAAAAAAAAAACAAAAAAAAB+AAAAAAAAAAAAAAAAAYAOAAAAAAAAA8AAAAAAAAAAAAAAAAAYAIAAAAAAAAB8AAAAAAAAAAAAAAAAAAAwAAAAAAAAB4AAAAAAAAAAAAAAAAAAAwAAAAAAAAB8AAAAAAAAAAAAAAAAAAAAAAAAAAAAB4AAAAAAAAAAAAAAAAAAAAAAAAAAAABwAAAAAAAAAAAAAAAAAAAAAAAAAAAABwAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAA';
     const bits = Uint8Array.from(atob(B64), ch => ch.charCodeAt(0));
     const isLand = (r, c) => (bits[(r * COLS + c) >> 3] >> (7 - ((r * COLS + c) & 7))) & 1;
-    const merc = l => Math.log(Math.tan(Math.PI / 4 + l * Math.PI / 360));
-    const M0 = merc(-2), M1 = merc(74);
+    const merc = l => 1.25 * Math.log(Math.tan(Math.PI / 4 + .4 * l * Math.PI / 180));
+    const M0 = merc(-56), M1 = merc(83.7);
     // no trip order or home base is implied: cities light up west to east
     const P = [
       ['Florida','US',-81.9,28.2,'America/New_York'],['Chicago','US',-87.63,41.88,'America/Chicago'],['California','US',-119.6,36.4,'America/Los_Angeles'],['Cozumel','MX',-86.95,20.42,'America/Cancun'],
@@ -214,12 +215,12 @@
     ].map(([n, cc, lon, lat, tz, img]) => ({ n, cc, lon, lat, tz, img })).sort((p, q) => p.lon - q.lon);
     // label offsets in px at a 1300px-wide map: [text, lon, lat, dx, dy, right-aligned]
     const TAGS = [['Chicago',-87.63,41.88,10,-30],['Florida',-81.9,28.2,12,-6],['California',-119.6,36.4,-16,14],['Cozumel',-86.95,20.42,-12,4,1],['Europe · 11 cities',20,57,14,-12],['Tokyo · Kyoto',139,35.5,-12,18,1]];
-    const TAGS_S = [['N. America · 4',-100,33,-10,-50],['Europe · 11',-2,60,-20,-44],['Japan · 2',138,36,-12,14,1]];
-    const PH = [['life-lisbon-800.webp','Lisbon',-9.14,38.72,-170,90],['life-rome-800.webp','Rome',12.5,41.9,90,140],['life-kyoto-800.webp','Kyoto',135.77,35.01,-120,-150]];
+    const TAGS_S = [['N. America · 4',-165,12,0,0],['Europe · 11',-42,42,0,0],['Japan · 2',168,14,0,0,1]];
+    const PH = [['life-lisbon-800.webp','Lisbon',-9.14,38.72,-110,135],['life-rome-800.webp','Rome',12.5,41.9,90,140],['life-kyoto-800.webp','Kyoto',135.77,35.01,-120,-150]];
     const stage = tr.querySelector('.trips__stage'), cv = stage.querySelector('canvas'), x = cv.getContext('2d');
     let prog = 0, W = 0, k = 1, cols = COLS, rows = ROWS, cell = 1, land = [], hov = -1, t0 = 0, raf = 0;
     const N = P.length, live = () => prog >= N;
-    const cellOf = (lon, lat) => [Math.floor((lon + 140) / 305 * cols), Math.floor((M1 - merc(lat)) / (M1 - M0) * rows)];
+    const cellOf = (lon, lat) => [Math.floor((lon + 169) / 360 * cols), Math.floor((M1 - merc(lat)) / (M1 - M0) * rows)];
     const ctr = (lon, lat) => { const [c, r] = cellOf(lon, lat); return [(c + .5) * cell, (r + .5) * cell]; };
     const coord = p => `${Math.abs(p.lat).toFixed(2)}°${p.lat >= 0 ? 'N' : 'S'} ${Math.abs(p.lon).toFixed(2)}°${p.lon >= 0 ? 'E' : 'W'}`;
     const local = p => new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: p.tz }).format(new Date());
@@ -231,11 +232,7 @@
       for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
         let s = 0; for (let i = 0; i < k; i++) for (let j = 0; j < k; j++) s += isLand(r * k + i, c * k + j);
         if (s * 2 < k * k) continue;
-        // the crop dissolves at its edges (fade plus a fixed pixel dither) so the map never looks cut off
-        const e = Math.min(1, Math.min(c, cols - 1 - c) / (cols * .06), r / (rows * .24), (rows - 1 - r) / (rows * .16));
-        const a = e * e * (3 - 2 * e), h = ((c * 73856093) ^ (r * 19349663)) >>> 0;
-        if (a < 1 && (h % 997) / 997 > a * 1.25) continue;
-        land.push([c, r, .35 + .65 * a]);
+        land.push([c, r, 1]);
       }
       P.forEach(p => { [p.c, p.r] = cellOf(p.lon, p.lat); [p.x, p.y] = ctr(p.lon, p.lat); });
       const dpr = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(W * dpr); cv.height = Math.round(rows * cell * dpr);
