@@ -13,25 +13,34 @@
     const cv = ai.querySelector('.ai__gl');
     let started = false, ripping = false, holdT;
 
-    // Fit the name to the full width, then work out where "centre of the screen" is for the two drops.
+    // Fit the name to 90% of the viewport width on one line, then work out where "centre of the screen" is.
+    // Measured on a hidden copy, so it can re-run at any time (late web font, resize) without touching the animation.
+    const probe = name.cloneNode(true);
+    probe.style.cssText = 'position:absolute;left:0;top:0;visibility:hidden;transform:none;animation:none;width:max-content;--fs:100px';
+    probe.classList.add('ai__probe'); ai.append(probe);
     const fit = () => {
-      ai.classList.add('end'); // measure the final layout, without the scale and offsets
-      name.style.setProperty('--fs', '100px');
-      // width of the widest line (always one line)
-      const lines = {}; name.querySelectorAll('.l>span').forEach(s => { const r = s.getBoundingClientRect(), k = Math.round(r.top); lines[k] = lines[k] || [1e9, -1e9]; lines[k][0] = Math.min(lines[k][0], r.left); lines[k][1] = Math.max(lines[k][1], r.right); });
-      const w = Math.max(...Object.values(lines).map(([a, b]) => b - a));
-      const avail = innerWidth * .9; // the name is always 90% of the viewport width, on one line
-      name.style.setProperty('--fs', (100 * avail / w).toFixed(2) + 'px');
-      const r = name.getBoundingClientRect(); ai.classList.remove('end');
-      const vh = innerHeight;
-      ai.style.setProperty('--o2', Math.round(vh / 2 - (r.top + r.height / 2)) + 'px'); // name centred on screen, at 60%
+      if (ripping) return;
+      const w = probe.getBoundingClientRect().width;
+      name.style.setProperty('--fs', (100 * innerWidth * .9 / w).toFixed(2) + 'px');
+      const vh = innerHeight, pb = parseFloat(getComputedStyle(wrap).paddingBottom) || 0;
+      // the name sits at the bottom of the wrap; layout size ignores transforms
+      ai.style.setProperty('--o2', Math.round(vh / 2 - (vh - pb - name.offsetHeight / 2)) + 'px'); // name centred on screen, at 60%
       ai.style.setProperty('--o1', Math.round(-vh * .57) + 'px'); // and the whole title starts well above that
     };
 
     const go = () => { if (started) return; started = true; fit(); requestAnimationFrame(() => ai.classList.add('go')); };
-    const fontsReady = document.fonts ? Promise.race([document.fonts.load('600 100px Chillax'), new Promise(r => setTimeout(r, 1200))]) : Promise.resolve();
-    fontsReady.then(go);
-    addEventListener('resize', () => { if (!started) fit(); });
+    // Chillax arrives through a late-loading stylesheet, so wait (briefly) until its face has actually loaded.
+    const hasChillax = () => !document.fonts || [...document.fonts].some(f => f.family.replace(/["']/g, '') === 'Chillax' && f.status === 'loaded');
+    const t0 = performance.now();
+    const wait = () => {
+      if (hasChillax() || performance.now() - t0 > 1500) return go();
+      if (document.fonts) document.fonts.load('600 100px Chillax').catch(() => {});
+      setTimeout(wait, 50);
+    };
+    wait();
+    // If the font lands after we've started, or the window changes size, fit again.
+    if (document.fonts) document.fonts.addEventListener('loadingdone', fit);
+    addEventListener('resize', fit);
 
     role.addEventListener('animationend', () => { holdT = setTimeout(ripple, 450 * pace); });
     const toSkip = () => { clearTimeout(holdT); ripple(); };
