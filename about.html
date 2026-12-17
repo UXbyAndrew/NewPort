@@ -20,7 +20,7 @@
   <link rel="preload" href="assets/fonts/InstrumentSerif-Italic.ttf" as="font" type="font/ttf" crossorigin>
   <script>document.documentElement.classList.add('js')</script>
   <link rel="stylesheet" href="nav.css?v=202612130840">
-  <link rel="stylesheet" href="about.css?v=202612142215">
+  <link rel="stylesheet" href="about.css?v=202612170710">
 </head>
 
 <body>
@@ -169,22 +169,35 @@
     </div>
   </section>
 
-  <section class="path" aria-labelledby="pt-h">
+  <section class="trips" data-nav-dark aria-labelledby="tr-h">
     <div class="wrap">
-      <p class="eb"><span>(05)</span> Experience</p>
-      <h2 id="pt-h" class="stitle" data-r>Leaving an impact.</h2>
-      <p class="ssub" data-r>I've had the delight of working with, leading, and mentoring some amazing people while improving the metrics that matter.</p>
+      <p class="eb"><span>(05)</span> Where I've been</p>
+      <h2 id="tr-h" data-r>Seventeen cities, one <em>curious</em> eye.</h2>
+      <p class="trips__sub" data-r>Three continents, ten countries. Every place shows me another way people shop, wait, find their way and get things done.</p>
     </div>
-    <ul class="roles wrap">
-      <li class="role" data-r><span class="role__co">Elari</span><span class="role__title">Senior Product Designer</span><span class="role__yr">2026–Current</span>
-        <p class="role__desc">Led product operating model adoption and design across spend management solutions and agentic discovery, improving process and design communication across teams.</p></li>
-      <li class="role" data-r><span class="role__co">PODS</span><span class="role__title">Senior UX Designer</span><span class="role__yr">2025–2026</span>
-        <p class="role__desc">Defined reusable components, layout guidance, and interaction patterns for the PODS design system, improving consistency across design teams. <a href="pods-brief.html">Read the case study →</a></p></li>
-      <li class="role" data-r><span class="role__co">Cirkul</span><span class="role__title">Lead UX Designer</span><span class="role__yr">2023–2025</span>
-        <p class="role__desc">Led UX for the homepage and shopping experience, built the email template system, and brought WCAG accessibility standards to the site. <a href="cirkul-homepage-brief.html">Read the case study →</a></p></li>
-      <li class="role" data-r><span class="role__co">SKILLZ</span><span class="role__title">UX Designer</span><span class="role__yr">2018–2023</span>
-        <p class="role__desc">Redesigned core information architecture, user flows, and product experiences, simplifying complex surfaces and improving usability.</p></li>
-    </ul>
+    <div class="trips__map" aria-hidden="true"><div class="trips__stage"><canvas></canvas></div></div>
+    <div class="wrap">
+      <p class="trips__n">17 cities &middot; 10 countries &middot; 3 continents</p>
+      <ul class="trips__list" aria-label="Places I've been">
+        <li><i aria-hidden="true"></i>Florida</li>
+        <li><i aria-hidden="true"></i>Chicago</li>
+        <li><i aria-hidden="true"></i>California</li>
+        <li><i aria-hidden="true"></i>Cozumel</li>
+        <li><i aria-hidden="true"></i>Lisbon</li>
+        <li><i aria-hidden="true"></i>London</li>
+        <li><i aria-hidden="true"></i>Edinburgh</li>
+        <li><i aria-hidden="true"></i>Dublin</li>
+        <li><i aria-hidden="true"></i>Galway</li>
+        <li><i aria-hidden="true"></i>Oslo</li>
+        <li><i aria-hidden="true"></i>Bergen</li>
+        <li><i aria-hidden="true"></i>Amsterdam</li>
+        <li><i aria-hidden="true"></i>Paris</li>
+        <li><i aria-hidden="true"></i>Florence</li>
+        <li><i aria-hidden="true"></i>Rome</li>
+        <li><i aria-hidden="true"></i>Tokyo</li>
+        <li><i aria-hidden="true"></i>Kyoto</li>
+      </ul>
+    </div>
   </section>
 
   <section id="contact" class="close" data-nav-dark aria-labelledby="cl-h">
@@ -211,6 +224,6 @@
 <div class="pop" aria-hidden="true"><img alt=""><p></p></div>
 
   <script src="nav.js?v=202612130840" defer></script>
-  <script src="about.js?v=202612142215" defer></script>
+  <script src="about.js?v=202612170710" defer></script>
 </body>
 </html>
