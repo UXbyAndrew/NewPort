@@ -1,11 +1,11 @@
-/* About intro prototype. Timings follow the reference: drop in 2.8s, hold 0.1s, drop to the bottom 1.4s,
+/* About intro. Plays once per browser session. Timings follow the reference: drop in 2.8s, hold 0.1s, drop to the bottom 1.4s,
    line rises at 4.3s. Then a WebGL ripple, blurred at its front, opens from the name onto the page.
    ?pace=0.6 plays the name sequence faster. No dependencies. */
 {
   const root = document.documentElement;
   const ai = document.querySelector('.ai'), skip = document.querySelector('.ai-skip');
   const release = () => { root.classList.remove('ai-hold'); };
-  if (!ai || matchMedia('(prefers-reduced-motion: reduce)').matches) { ai && ai.remove(); skip && skip.remove(); release(); }
+  if (!ai || root.classList.contains('ai-seen') || matchMedia('(prefers-reduced-motion: reduce)').matches) { ai && ai.remove(); skip && skip.remove(); release(); }
   else {
     const pace = Math.min(2, Math.max(.3, parseFloat(new URLSearchParams(location.search).get('pace')) || 1));
     ai.style.setProperty('--k', pace);
@@ -86,6 +86,7 @@
 
     const ripple = () => {
       if (ripping) return; ripping = true; skip.hidden = true;
+      try { sessionStorage.setItem('uxba-intro', '1'); } catch (e) {}
       ai.classList.add('end');
       const nr = name.getBoundingClientRect();
       const cx = nr.left + nr.width / 2, cy = nr.top + nr.height / 2;

@@ -1,4 +1,4 @@
-/* About intro prototype: name drops in, drops to the bottom, a line rises, then a ripple hands off to the page. */
+/* About intro: name drops in, drops to the bottom, a line rises, then a ripple hands off to the page. */
 .ai{--k:1;position:fixed;inset:0;z-index:400;background:#0d0d0f;color:#f2f0eb;overflow:clip;pointer-events:none}
 .ai__wrap{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:0 var(--g) clamp(14px,3vh,36px)}
 .ai__role{margin:0 0 clamp(10px,2.2vh,26px);text-align:center;font:500 clamp(17px,1.6vw,24px)/1.3 var(--display);letter-spacing:0;opacity:0;transform:translateY(45px)}
@@ -28,4 +28,6 @@
 /* Hold the hero's own focus-in until the ripple reaches it. */
 .ai-hold{overflow:hidden}
 .ai-hold .open>img,.ai-hold .open::after,.ai-hold .open .wd>span,.ai-hold .open__who{animation-play-state:paused}
+/* Plays once per visit; reduced motion never sees it. */
+.ai-seen .ai,.ai-seen .ai-skip{display:none}
 @media (prefers-reduced-motion:reduce){.ai,.ai-skip{display:none}}
