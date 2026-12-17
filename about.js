@@ -312,4 +312,13 @@
       requestAnimationFrame(tick); }), { threshold: .15 }).observe(stage);
   }
 
+
+  // "Say hello" copies the email instead of opening a mail app
+  document.querySelectorAll('[data-copy]').forEach(b => { const label = b.textContent;
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(b.dataset.copy); } catch (e) { location.href = 'mailto:' + b.dataset.copy; return; }
+      b.textContent = 'Copied ✓'; b.classList.add('is-copied'); clearTimeout(b._t);
+      b._t = setTimeout(() => { b.textContent = label; b.classList.remove('is-copied'); }, 2000);
+    }); });
+
 }
