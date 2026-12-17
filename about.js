@@ -162,7 +162,7 @@
     Object.assign(f.style, { left: t.left + 'px', top: t.top + 'px', width: t.width + 'px', height: t.height + 'px' }); document.body.append(f);
     const s = src.width / t.width, dx = (src.left + src.width / 2) - (t.left + t.width / 2), dy = (src.top + src.height / 2) - (t.top + t.height / 2);
     const small = `translate(${dx}px,${dy}px) rotate(${r}deg) scale(${s})`, big = 'none';
-    const go = () => { const a = f.animate([{ transform: toViewer ? small : big }, { transform: toViewer ? big : small }], { duration: toViewer ? 900 : 800, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'forwards' });
+    const go = () => { const a = f.animate([{ transform: toViewer ? small : big }, { transform: toViewer ? big : small }], { duration: toViewer ? 600 : 550, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'forwards' });
       a.onfinish = () => { if (toViewer) { lbImg.style.opacity = 1; requestAnimationFrame(() => requestAnimationFrame(() => { f.remove(); lbImg.style.opacity = ''; res(); })); } else { f.remove(); res(); } }; };
     (f.decode ? f.decode() : Promise.resolve()).catch(() => {}).then(go);
   });
@@ -264,7 +264,7 @@
         sq(p.c, p.r, `rgba(56,209,255,${al})`); });
       if (hov < 0) return;
       const p = P[hov];
-      if (!reduced) for (const off of [0, .35]) { const R = (t - off) * 26 / k; if (R < 0 || R > 24 / k) continue; const fade = 1 - R * k / 24;
+      if (!reduced) for (const off of [0, .2]) { const R = (t - off) * 40 / k; if (R < 0 || R > 24 / k) continue; const fade = 1 - R * k / 24;
         for (const [c, r, a] of land) if (Math.abs(Math.hypot(c - p.c, r - p.r) - R) < .7) sq(c, r, `rgba(56,209,255,${.6 * fade * a})`); }
       sq(p.c, p.r, '#fff', reduced ? 1 : .9 * (1 + .6 * Math.max(0, Math.sin(Math.min(t, .5) * Math.PI * 2))));
     };
@@ -281,14 +281,14 @@
     const show = p => { card.innerHTML = ''; const im = p.img && photo(p), hasImg = !!(im && im.complete && im.naturalWidth);
       if (hasImg) card.append(pc);
       const l1 = document.createElement('p'), l2 = document.createElement('p'), l3 = document.createElement('p'); l1.className = 'c'; l3.className = 'd'; card.append(l1, l2, l3);
-      scramble(l1, `${p.n}, ${p.cc}`, 380); scramble(l2, coord(p), 520); scramble(l3, `Local time ${local(p)}`, 640);
+      scramble(l1, `${p.n}, ${p.cc}`, 200); scramble(l2, coord(p), 260); scramble(l3, `Local time ${local(p)}`, 320);
       const cw = W < 700 ? 180 : 220, ch = (hasImg ? (cw - 16) * 136 / 204 + 10 : 0) + 74;
       let lx = p.x - cw / 2, ly = p.y - ch - 22; if (ly < 0) ly = p.y + 22; lx = Math.max(0, Math.min(W - cw, lx));
       card.style.left = lx + 'px'; card.style.top = ly + 'px'; card.classList.add('on'); return hasImg; };
     let withImg = false;
     const loop = now => { const t = Math.max(0, (now - t0) / 1000); draw(t);
-      let more = hov >= 0 && !reduced && t < 1.4;
-      if (hov >= 0 && withImg) { const q = reduced ? 1 : Math.min(1, t / .7); pix(imgs[P[hov].n], q); more = more || q < 1; }
+      let more = hov >= 0 && !reduced && t < .9;
+      if (hov >= 0 && withImg) { const q = reduced ? 1 : Math.min(1, t / .35); pix(imgs[P[hov].n], q); more = more || q < 1; }
       raf = more ? requestAnimationFrame(loop) : 0; };
     function set(i) { if (!live() || i === hov) return; hov = i; t0 = performance.now(); tr.classList.toggle('peek', i >= 0);
       if (i < 0) card.classList.remove('on'); else withImg = show(P[i]);
@@ -306,10 +306,10 @@
     build();
     let rw = W; new ResizeObserver(() => { if (stage.clientWidth !== rw) { rw = stage.clientWidth; build(); } }).observe(stage);
     if (!reduced) new IntersectionObserver((es, o) => es.forEach(e => { if (!e.isIntersecting) return; o.disconnect();
-      const s0 = performance.now(), dur = 2600;
-      const tick = now => { const q = Math.max(0, Math.min(1, (now - s0) / 2600)); prog = (1 - (1 - q) ** 2) * N; draw();
+      const s0 = performance.now(), dur = 900;
+      const tick = now => { const q = Math.max(0, Math.min(1, (now - s0) / dur)); prog = (1 - (1 - q) ** 2) * N; draw();
         if (q < 1) requestAnimationFrame(tick); else { prog = N; draw(); tr.classList.add('done'); } };
-      requestAnimationFrame(tick); }), { threshold: .35 }).observe(stage);
+      requestAnimationFrame(tick); }), { threshold: .15 }).observe(stage);
   }
 
 }

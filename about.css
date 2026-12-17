@@ -199,7 +199,7 @@ main em{font:italic 400 1.08em/1 var(--serif);letter-spacing:-.01em;color:var(--
 .trips .ph figcaption{margin-top:6px;font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--hi);text-align:left}
 .trips .ln{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .trips .ln line{stroke:var(--hi);stroke-width:1.5;stroke-dasharray:3 4}
-.js .trips .tg,.js .trips .ph,.js .trips .ln{opacity:0;transition:opacity .9s var(--ease)}
+.js .trips .tg,.js .trips .ph,.js .trips .ln{opacity:0;transition:opacity .4s var(--ease)}
 .js .trips.done .tg,.js .trips.done .ph,.js .trips.done .ln{opacity:1}
 .trips .hs{position:absolute;z-index:3;width:22px;height:22px;margin:-11px 0 0 -11px;padding:0;border:0;border-radius:4px;background:none;cursor:pointer}
 .trips .hs:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
@@ -230,7 +230,7 @@ main em{font:italic 400 1.08em/1 var(--serif);letter-spacing:-.01em;color:var(--
 .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:0;padding:24px max(var(--g),calc((100% - 1440px)/2 + var(--g))) 72px;font-size:14px;background:var(--ink);color:var(--mink);border-top:1px solid var(--lineD)}
 .foot a:hover{color:var(--paper)}
 
-.js [data-r]{opacity:0;transform:translateY(18px);transition:opacity .9s var(--ease),transform 1s var(--ease)}
+.js [data-r]{opacity:0;transform:translateY(18px);transition:opacity .5s var(--ease),transform .55s var(--ease)}
 .js [data-r].in{opacity:1;transform:none}
 
 @media (max-width:860px){
@@ -253,13 +253,13 @@ main em{font:italic 400 1.08em/1 var(--serif);letter-spacing:-.01em;color:var(--
 /* page-load moment: the photo opens out from a card, then the words rise */
 .js .open{background:var(--paper)}
 .js .open{background:#0d0d0f}
-.js .open>img{animation:focus-in 1.8s var(--ease) .1s both}
-.js .open::after{animation:fade 1.2s ease .2s both;opacity:0}
+.js .open>img{animation:focus-in 1s var(--ease) both}
+.js .open::after{animation:fade .7s ease .1s both;opacity:0}
 @keyframes focus-in{from{transform:scale(1.18);filter:blur(22px);opacity:0}60%{opacity:1}to{transform:none;filter:none;opacity:1}}
 .js .open .wd{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .12em .24em 0;margin:0 -.12em -.24em 0}
 .js .open h1:not(.split){visibility:hidden}
-.js .open .wd>span{display:inline-block;opacity:0;transform:translateY(140%);animation:rise .9s var(--ease) both;animation-delay:calc(.9s + var(--d) * 70ms)}
-.js .open__who{opacity:0;animation:fade .8s ease 1.5s both}
+.js .open .wd>span{display:inline-block;opacity:0;transform:translateY(140%);animation:rise .6s var(--ease) both;animation-delay:calc(.35s + var(--d) * 40ms)}
+.js .open__who{opacity:0;animation:fade .5s ease .8s both}
 @keyframes rise{40%{opacity:1}to{transform:none;opacity:1}}@keyframes fade{to{opacity:1}}
 /* 02 · lead goes back to ink, full bleed and square-edged so it doesn't read as the footer */
 .lead{background:var(--ink)!important;color:var(--paper)}
