@@ -194,23 +194,23 @@
   lb.addEventListener('touchend', e => { if (tx0 == null) return; const d = e.changedTouches[0].clientX - tx0; if (Math.abs(d) > 50) step(d < 0 ? 1 : -1); tx0 = null; });
 
 
-  // 05 where I've been: pixel map baked from Natural Earth land (Mercator, lon -128..146, lat 5..70)
+  // 05 where I've been: pixel map baked from Natural Earth land (Mercator, lon -140..165, lat -2..74)
   const tr = document.querySelector('.trips');
   if (tr) {
-    const ROWS = 55, COLS = 160, B64 = '0/94Y+Af//gAAAf8AAc////////5//7/////////7/9/k7///////wD/8Z8f+AA////4AH+0JAAAAAAAAfPhHQ/wAP////AAPwAGAAAAAAAAEAAfh/AB////4AAeAAQAAAAAAAAAAL8T8AP////gAzgAGAAAAAAAAAAA/xvwD/o//8CB4AAAAAAAAAD/////+////////////////////////+b4D+ADwAB+f//////////////80HgH4AGAAP7///////////////wgeAfAAAAB/f//////////////+A8QA8AAAAP5///////////////wB4ADwAAAA/n///////////////AHwADAAAAD/f//////////////8AfMAAAAAAP8f//////////////wB+wAAAAAg3j///////////z///gD/gAAAAGAeH//////////+P///gP+AAAAAcC5///////////w////g/4AAAABweH//////////+D////v/4AAAAPAw///////////wP///+//wAAABmH////////////4////5//AAAAG9/////////////7//////8AAAAT3/////////////v//////QAAAAP/////////////6f/////BgAAAAH/////////////o/////+PAAAAD//////////////D/////4cAAAAH/////////////0P/////0AAAAAP///fz////////A//////gAAAAA/3/P8////////5D/////IAAAAAz7v8D7////////HP////8AAAAAH+GfgHn///////g4/////gAAAAAfwO///P//////+AD////8AAAAAB+GLP/8//////7wMH////gAAAAAH4Am//z//////DAwf///8AAAAAAPAsR//P//////MGA////4AAAAAAT+AAf///////454D////AAAAAAB/4AB////////geAD///4AAAAAAf/4QH///////+BgAP///AAAAAAB//z6f///////8EAAX//4AAAAAAH////////////wAAA/+AwAAAAAA/////+///////AAAD/wDAAAAAAH/////9//////4AAAF/AEAAAAAA////+/5//////gAAAL8AAAAAAAH////9/+D////9AAAAHwDgAAAAAf////3/8H////AAAAAfDBgAAAAB/////v/gP/P+AAAAAB+cAwAAAAH////+/+Af4f7AAAAAB/gAAAAAAf////9/gB/A/gEAAAAB/wAAAAAB/////z4ADwC/AQAAAAAfAAAAAAH/////vAAPAD+BAAAAAAMAAAAAAf/////gAA8AL4FAAAAAAweQAAAA//////4ABwAnAMAAAAAB7/gAAAB//////gAHACIAIAAAAABf/gAAAH/////8AAGAMADgAAAAAB//wAAAH9////gAAAAYDEAA=';
+    const ROWS = 60, COLS = 160, B64 = 'APgP2wAP//4AAAAAAwAP/9ogGAAA/G3fgA///AAAAAAGAh///zgAAAD/z7/AD//8AAAAAAYHL///+BwAAf/nP8AP//wAAAAADgf////4PwD/////z/////////////////4ffwIf+7/8D//+CAAHwAMP///////8Ag/xn/wH//wAAAfAAI////////yfz/PMfAf/+AAAH+AAZ////////7/n////////////9//3////////AAe/E+P8AP///8ADsACAAAAAAAAAAIERsPwA////gAHgAYAAAAAAAAAAAAPgfAH///+AEYADAAAAAAAAAAAAD+L8B/t//wAeAAAAAAAAAAD///////////////////////////////5eA/ADwAH7////////////////yg8D8AEAA/f///////////////+EDgHwAAAH7////////////////4DwAeAAAA/v////////////////APgA4AAAD+f//////////+X///8AeQAgAAAP5v//////////43///wD5AAAAAA/n//////////BGP///gH+AAAADBcP/////////4A4////gf4AAAAMCz//////////AHh////B/wAAAA4OP/////////8AeB////P/gAAAHgz//////////gBwH///+//AAAA3H///////////4HAP///7/8AAADc////////////gYA//////wAAAB3///////////+BAD/////9AAAAA////////////oAAD/////HAAAAf///////////+gAAP////8cAAAB////////////6AAA/////0AAAAD///f3///////AAAD/////gAAAAH9/l8///////4AAAP////gAAAAH/b+D7///////nAAA////+AAAAAfj3xHn//////wYAAD////gAAAAB8J///f//////BAAAP///8AAAAAPwg3/5/////9YEAAAf///wAAAAAeAzf/z/////xgwAAB////AAAAAAn4A////////jGAAAD///4AAAAAD/gAP//////8LwAAAD///AAAAAAf/AA///////4MAAAAP//4AAAAAD//PX///////gAAAAAf/7gAAAAAP//////////+AAAAAB/4CAAAAAB/////v/////4AAAAAC/gMAAAAAP/////P/////gAAAAAF8AAAAAAB////3+g////8AAAAAAHwDAAAAAH////P/h////oAAAAAAPjDAAAAA////+/+D/z/wAAAAAAA+MBgAAAB////5/wH+P7AAAAAAAA/gAAAAAH////3+APgfwMAAAAAAA/gAAAAAf////PgA8B/AwAAAAAAAfAAAAAD/////4ADwB+BAAAAAAAAMEAAAAH////8AAHAF4AAAAAAAAAw/gAAAP/////AAYATAIAAAAAAAA//AAAA/////8AAwBAAwAAAAAAAAf+AAAB/////gABACAjAAAAAAAAB//AAABo///+AAABsHAAAAAAAAAP/+AAAAA///wAAADw4AAAAAAAAB//4AAAAD//+AAAAHP2gAAAAAAAH//8AAAAP//wAAAAMewwAA';
     const bits = Uint8Array.from(atob(B64), ch => ch.charCodeAt(0));
     const isLand = (r, c) => (bits[(r * COLS + c) >> 3] >> (7 - ((r * COLS + c) & 7))) & 1;
     const merc = l => Math.log(Math.tan(Math.PI / 4 + l * Math.PI / 360));
-    const M0 = merc(5), M1 = merc(70);
+    const M0 = merc(-2), M1 = merc(74);
     // no trip order or home base is implied: cities light up west to east
     const P = [['Florida',-81.9,28.2],['Chicago',-87.63,41.88],['California',-119.6,36.4],['Cozumel',-86.95,20.42],['Lisbon',-9.14,38.72],['London',-.13,51.5],['Edinburgh',-3.19,55.95],['Dublin',-6.26,53.35],['Galway',-9.05,53.27],['Oslo',10.75,59.91],['Bergen',5.32,60.39],['Amsterdam',4.9,52.37],['Paris',2.35,48.86],['Florence',11.25,43.77],['Rome',12.5,41.9],['Tokyo',139.69,35.69],['Kyoto',135.77,35.01]];
     // label offsets in px at a 1300px-wide map: [text, lon, lat, dx, dy, right-aligned]
-    const TAGS = [['Chicago',-87.63,41.88,10,-30],['Florida',-81.9,28.2,12,-6],['California',-119.6,36.4,-16,14],['Cozumel',-86.95,20.42,-12,4,1],['Europe · 11 cities',-2,62,-40,-46],['Tokyo · Kyoto',139,35.5,-12,18,1]];
+    const TAGS = [['Chicago',-87.63,41.88,10,-30],['Florida',-81.9,28.2,12,-6],['California',-119.6,36.4,-16,14],['Cozumel',-86.95,20.42,-12,4,1],['Europe · 11 cities',20,57,14,-12],['Tokyo · Kyoto',139,35.5,-12,18,1]];
     const TAGS_S = [['N. America · 4',-100,33,-10,-50],['Europe · 11',-2,60,-20,-44],['Japan · 2',138,36,-12,14,1]];
     const PH = [['life-lisbon-800.webp','Lisbon',-9.14,38.72,-170,90],['life-rome-800.webp','Rome',12.5,41.9,90,140],['life-kyoto-800.webp','Kyoto',135.77,35.01,-120,-150]];
     const stage = tr.querySelector('.trips__stage'), cv = stage.querySelector('canvas'), x = cv.getContext('2d');
     let prog = 0, W = 0, k = 1, cols = COLS, rows = ROWS, cell = 1, land = [];
-    const cellOf = (lon, lat) => [Math.floor((lon + 128) / 274 * cols), Math.floor((M1 - merc(lat)) / (M1 - M0) * rows)];
+    const cellOf = (lon, lat) => [Math.floor((lon + 140) / 305 * cols), Math.floor((M1 - merc(lat)) / (M1 - M0) * rows)];
     const ctr = (lon, lat) => { const [c, r] = cellOf(lon, lat); return [(c + .5) * cell, (r + .5) * cell]; };
     const build = () => {
       W = stage.clientWidth; k = W < 700 ? 2 : 1; cols = COLS / k; rows = Math.floor(ROWS / k); cell = W / cols; land = [];
@@ -237,7 +237,13 @@
     const sq = (c, r, col, z = 1) => { const g = cell * (k > 1 ? .8 : .75) * z, o = (cell - g) / 2; x.fillStyle = col; x.fillRect(c * cell + o, r * cell + o, g, g); };
     const draw = () => {
       x.clearRect(0, 0, W, rows * cell);
-      for (const [c, r] of land) sq(c, r, '#2e2e36');
+      // the crop dissolves at its edges (fade plus a fixed pixel dither) so the map never looks cut off
+      for (const [c, r] of land) {
+        const e = Math.min(1, Math.min(c, cols - 1 - c) / (cols * .06), r / (rows * .24), (rows - 1 - r) / (rows * .16));
+        const a = e * e * (3 - 2 * e), h = ((c * 73856093) ^ (r * 19349663)) >>> 0;
+        if (a < 1 && (h % 997) / 997 > a * 1.25) continue;
+        sq(c, r, `rgba(46,46,54,${.35 + .65 * a})`);
+      }
       const pts = P.map(([, lon, lat]) => cellOf(lon, lat));
       pts.forEach(([c, r], i) => { if (i >= prog) return;
         for (let dr = -2; dr <= 2; dr++) for (let dc = -2; dc <= 2; dc++) { const d = Math.abs(dr) + Math.abs(dc); if (d && d <= 2) sq(c + dc, r + dr, `rgba(56,209,255,${d === 1 ? .45 : .18})`); }
