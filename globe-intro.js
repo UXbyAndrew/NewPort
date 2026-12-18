@@ -244,7 +244,15 @@
     // arcs from each city to Tampa Bay, then the pins themselves
     const fade = 1 - seg(t, 2.1, 2.6);
     if (fade > 0) {
-      const pr = base * 1.05 * LOOK.pin;
+      const pr = Math.max(4.5, base * 1.05 * LOOK.pin);
+      // a pin: white rim with a soft drop shadow, the colour inside, a white centre
+      const badge = (x, y, r, c) => {
+        ctx.shadowColor = 'rgba(30, 50, 90, .28)'; ctx.shadowBlur = r * 1.6; ctx.shadowOffsetY = r * .3;
+        ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(x, y, r * 1.4, 0, Math.PI * 2); ctx.fill();
+        ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+        ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(x, y, r * .42, 0, Math.PI * 2); ctx.fill();
+      };
       PINS.forEach(pin => {
         const s = out(seg(t, T.arcs[0] + pin.i * .07, T.arcs[0] + pin.i * .07 + .9));
         if (s <= 0) return;
@@ -259,7 +267,14 @@
           started ? ctx.lineTo(pp.x, pp.y) : ctx.moveTo(pp.x, pp.y);
           started = true; last = pp;
         }
-        ctx.globalAlpha = .85 * fade; ctx.strokeStyle = pin.c; ctx.lineWidth = Math.max(1, pr * .22 * LOOK.arc / LOOK.pin); ctx.lineCap = 'round';
+        // a soft white casing under each arc keeps it readable over the filled cells
+        const lw = Math.max(2, pr * .3 * LOOK.arc / LOOK.pin);
+        ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        ctx.globalAlpha = .9 * fade; ctx.strokeStyle = '#fff'; ctx.lineWidth = lw + 4;
+        ctx.shadowColor = 'rgba(255,255,255,.9)'; ctx.shadowBlur = 8;
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+        ctx.globalAlpha = fade; ctx.strokeStyle = pin.c; ctx.lineWidth = lw;
         ctx.stroke();
         if (last && s < 1) { ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(last.x, last.y, ctx.lineWidth * 1.4, 0, Math.PI * 2); ctx.fill(); }
         const pp = project(Math.sin(pin.lat * RAD), Math.cos(pin.lat * RAD), pin.lon * RAD);
@@ -268,20 +283,18 @@
           ctx.globalAlpha = fade * .5 * (1 - pulse); ctx.fillStyle = pin.c;
           ctx.beginPath(); ctx.arc(pp.x, pp.y, pr * (1 + 2.2 * pulse), 0, Math.PI * 2); ctx.fill();
           ctx.globalAlpha = fade;
-          ctx.beginPath(); ctx.arc(pp.x, pp.y, pr, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(pp.x, pp.y, pr * .42, 0, Math.PI * 2); ctx.fill();
+          badge(pp.x, pp.y, pr, pin.c);
         }
       });
       // home: brightens as the arcs arrive
       const hp = project(Math.sin(HOME.lat * RAD), Math.cos(HOME.lat * RAD), HOME.lon * RAD);
       const glow = seg(t, 1.2, 2.0);
       if (hp.z > 0 && glow > 0) {
-        const hr = base * 1.5 * LOOK.pin * (1 + .25 * Math.sin(t * 7)), halo = ctx.createRadialGradient(hp.x, hp.y, 0, hp.x, hp.y, hr * 4);
+        const hr = Math.max(6, base * 1.5 * LOOK.pin) * (1 + .25 * Math.sin(t * 7)), halo = ctx.createRadialGradient(hp.x, hp.y, 0, hp.x, hp.y, hr * 4);
         halo.addColorStop(0, 'rgba(255,255,255,.9)'); halo.addColorStop(.3, 'rgba(20,200,255,.45)'); halo.addColorStop(1, 'rgba(20,200,255,0)');
         ctx.globalAlpha = glow * fade; ctx.fillStyle = halo;
         ctx.beginPath(); ctx.arc(hp.x, hp.y, hr * 4, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = HOME_C; ctx.beginPath(); ctx.arc(hp.x, hp.y, hr, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(hp.x, hp.y, hr * .45, 0, Math.PI * 2); ctx.fill();
+        badge(hp.x, hp.y, hr, HOME_C);
       }
     }
 
