@@ -35,6 +35,18 @@
         a.appendChild(r);
     })(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv=');
   </script>
+  <!-- Google Analytics (GA4). Loads only on the live domain, so previews don't count as visits. -->
+  <script>
+    if (/(^|\.)andrewarquines\.com$/.test(location.hostname)) {
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function(){dataLayer.push(arguments);};
+      var gaTag = document.createElement('script'); gaTag.async = true;
+      gaTag.src = 'https://www.googletagmanager.com/gtag/js?id=G-TFQX9T21FS';
+      document.head.appendChild(gaTag);
+      gtag('js', new Date());
+      gtag('config', 'G-TFQX9T21FS');
+    }
+  </script>
 </head>
 <body>
   <div class="veil" aria-hidden="true"><i></i><i></i></div>
